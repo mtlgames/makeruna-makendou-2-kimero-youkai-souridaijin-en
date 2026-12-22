@@ -1,0 +1,160 @@
+id	addr	bytes	fonts	where	jp
+00	CC5D	8	kana	blank; scene A	□□
+01	CC6D	50	kana,c0	before fight 1 f0	ワーイ！Ｊリーグだぁー！{nl}パフーッ！パフーッ！
+02	CC9F	48	kana,c0	before fight 2 f0	ねえねえ。変なおじさん。{nl}タコやきたべるー？
+03	CCCF	44	kana,c0	before fight 3 f0	ドロさん。私・・・。{nl}おなかすいたァー！
+04	CCFB	90	kana,c0	before fight 4 f0	かっちょいー！ねえねえ{nl}ドロさん。このおっきい{nl}ロボットのおもちゃ{nl}もらってもいいー？
+05	CD55	38	kana,c0	before fight 5 f0	わぁーっ！きれーな{nl}ゆうやけー！！
+06	CD7B	40	kana,c0	before fight 6 f0	ひょっとして？おじさん{nl}オカマさん？
+07	CDA3	68	kana,c0	before fight 7 f0	わーい！遊園地だァー！{nl}あとでジェットコースター{nl}のーろおっと！
+08	CDE7	62	kana,c0	before fight 8 f0	すっげー！このお城、空に{nl}うかんでるー。{nl}かっちょいー！！
+09	CE25	46	kana,c0	before fight 9 f0; versus 1P f0	悪い妖怪には、ぜったいに{nl}負けないからね！
+0A	CE53	26	kana,c0	before fight 9 f0	あー！ムシしたなー！！
+0B	CE6D	36	kana,-,c0	versus 2P f0	私はダレの挑戦でも{nl}受けるのだ！
+0C	CE91	40	kana,c0	won fight 1 f0; versus win f0	わはははは・・・。{nl}正義は勝つのだ！
+0D	CEB9	34	kana,-,c0	continue? f0	このまま負けたく{nl}ないよーっ！
+0E	CEDB	38	kana,-,c0	continue: yes f0	こんどは、負けない{nl}からねーっ！！
+0F	CF01	20	kana,-,c0	continue: no f0	もうしなァーい！
+10	CF15	68	kana,-,c1	before fight 1 f1	妖怪総理大臣の座は、{nl}このオレが、かならず{nl}ゲットしてみせるぜ！
+11	CF59	28	kana,-,c1	before fight 1 f1	オレの話を、きけぇーっ！
+12	CF75	52	kana,c1	versus 1P f1	オレのスーパーシュートで{nl}あの世までふっとびな！
+13	CFA9	40	kana,-,c1	versus 2P f1	フィールドの魔術師とは{nl}オレの事さ！
+14	CFD1	62	kana,c1	lost fight 1 f1; versus win f1	みたか！これが{nl}エースストライカーの{nl}スーパーシュートだ！
+15	D00F	92	kana,-,c2	before fight 2 f2; versus 2P f2	ワイが日本一のギャグ王{nl}マッキー様や。{nl}お笑いの恐さと面白さを{nl}たっぷりと教えたるでぇ！
+16	D06B	62	kana,-,c2	before fight 2 f2	おお！こりゃすまんな{nl}・・・って{nl}人の話をきけ！ボケー！！
+17	D0A9	40	kana,c2	versus 1P f2	ワイのお笑いは・・・{nl}きっついでぇ！
+18	D0D1	38	kana,c2	lost fight 2 f2; versus win f2	お笑いを、なめたら{nl}あかんでぇー！
+19	D0F7	122	kana,-,c3	before fight 3 f3; versus 2P f3	私は・・・美しい・・・。{nl}そして美しいものがすき。{nl}だから、あなたも美しく{nl}してあげる。血の色で{nl}そめてさしあげるわ。
+1A	D171	50	kana,-,c3	before fight 3 f3	・・・おねがいだから{nl}人の話をきいてね・・・。
+1B	D1A3	48	kana,c3	versus 1P f3	私の芸術を、あなたに{nl}うけとめられるかしら？
+1C	D1D3	68	kana,c3	lost fight 3 f3; versus win f3	美しさは、強さ・・・{nl}だから私は、この世で{nl}一番強いのよ・・・。
+1D	D217	78	kana,-,c4	before fight 4 f4	ガオーーーン！！おろかな{nl}人間よ！パワーアップした{nl}おれのすがたをみよ！！
+1E	D265	48	kana,-,c4	before fight 4 f4	ガオーーーン！おれを{nl}バカにするなァーー！！
+1F	D295	74	kana,c4	lost fight 4 f4	ガオーーーン！おれの{nl}身体を、ながれるオイルは{nl}血よりもアツイのだ！！
+20	D2DF	82	kana,-,c5	before fight 5 f5; versus 2P f5	主婦だからって{nl}あまくみると恐いリン。{nl}家事できたえた技を{nl}みせてあげるリン！
+21	D331	74	kana,-,c5	before fight 5 f5	あなた学校で、人の話は{nl}ちゃんとききなさいって{nl}おそわらなかったリン？
+22	D37B	24	kana,c5	versus 1P f5	母の力を見せるリン！
+23	D393	50	kana,c5	lost fight 5 f5; versus win f5	生活かかってるんですもの{nl}負けられないリン！！
+24	D3C5	92	kana,-,c6	before fight 6 f6	なーに？こむすめ。{nl}あたしとやるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。
+25	D421	60	kana,-,c6	before fight 6 f6	むきーっ！おじさんって{nl}言ったわね！{nl}ゆるさないわよ！！
+26	D45D	86	kana,-,c6	versus 2P f6	なーに？このあたしと{nl}やるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。
+27	D4B3	60	kana,c6	versus 1P f6	あーら？あたしと戦う{nl}なんて１０年は・や・い{nl}わよーん。
+28	D4EF	82	kana,c6	lost fight 6 f6	どうかしら。あたしの{nl}技の味は？こむすめには{nl}ちょっとハードすぎた{nl}かしらん。
+29	D541	86	kana,-,c7	before fight 7 f7; versus 2P f7	すべての妖怪たちを{nl}退治するまでおれは戦う！{nl}おれは！孤独のヒーロー！{nl}マケンカー
+2A	D599	28	kana,-,c7	before fight 7 f7	人の話をきけーーーぇ！！
+2B	D5B5	88	kana,c7	lost fight 7 f7	まっていろ妖怪ども。{nl}おれが妖怪総理大臣に{nl}なって、おまえたちを{nl}ほろぼしてやる！！
+2C	D60D	24	kana,c7	versus 1P f7	お前を退治してやる！
+2D	D625	66	kana,c7	versus win f7	まっていろ妖怪ども。{nl}おれが、おまえたちを{nl}ほろぼしてやる！！
+2E	D667	100	kana,-,c8	before fight 8 f8	あら？舞じゃないのね。{nl}あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！
+2F	D6CB	62	kana,-,c8	before fight 8 f8	きーーーっ！この私を{nl}無視したわね！{nl}ゆるさなくってよ！！
+30	D709	76	kana,-,c8	versus 2P f8	あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！
+31	D755	86	kana,c8	versus 1P f8	おーほほほほほ・・・。{nl}光栄に思いなさい。{nl}私と戦えるなんてめったに{nl}無いことよ。
+32	D7AB	66	kana,c8	lost fight 8 f8; versus win f8	安心なさい。私の球ひろい{nl}として、一生つかって{nl}さしあげるわ。
+33	D7ED	18	kana,-,c9	before fight 9 f9	・・・・・・。
+34	D7FF	22	kana,c9	versus win f9	滅ぶがよい・・・。
+35	D815	66	kana,c9	versus 1P f9	我に、はむかうおろか者よ{nl}その罪を自らの死で{nl}あがなうがよい！
+36	D857	58	kana,-,c9	versus 2P f9	身のほど知らずとは、{nl}お前のような者の事を{nl}言うのだ。
+37	D891	48	kana,c9	lost fight 9 f9	ふははははは・・・・{nl}滅びろ！人間たちよ！！
+38	D8C1	48	kana,c0	won fight 2 f0	えー？もう終りー！{nl}変なおじさん、よわーい！
+39	D8F1	36	kana,c0	won fight 3 f0	マッカダッシュは、{nl}無敵なのだ！
+3A	D915	60	kana,c0	won fight 4 f0	あーびっくりした。{nl}今回は、ちょっと{nl}あぶなかったなー。
+3B	D951	28	kana,c0	won fight 5 f0	よーし！次いってみよー！
+3C	D96D	42	kana,c0	won fight 6 f0	やっぱりオカマさん{nl}だったのか・・・？
+3D	D997	62	kana,c0	won fight 7 f0	ねえドロさん！はやく{nl}ジェットコースターのりに{nl}いこう！！
+3E	D9D5	40	kana,c0	won fight 8 f0	魔剣道は、ぜったいに{nl}負けないのだ！
+3F	D9FD	46	kana,c0	won fight 9 f0	やったーーーーっ！{nl}かっちぃーーーーっ！！
+40	DA2B	44	kana,s1	scene 1	妖怪総理大臣・・・{nl}決定トーナメント！？
+41	DA57	88	kana,s1	scene 1	妖怪総理大臣・・・{nl}決定トーナメント！？{nl}い・や・だ！私は{nl}ぜったいに出ないからね！
+42	DAAF	12	kana,s1	scene 1	舞さん。
+43	DABB	82	kana,s1	scene 1	舞さん。悪い妖怪が総理に{nl}なったら人間と妖怪の{nl}戦争になってしまうの{nl}ですよ。
+44	DB0D	28	kana,s1	scene 1	あなた妖怪刑事でしょう。
+45	DB29	96	kana,s1	scene 1	あなた妖怪刑事でしょう。{nl}そうならないように自分で{nl}なんとかしなさいよ。{nl}私は知らないわよ！
+46	DB89	18	kana,s1	scene 1	わかりました。
+47	DB9B	50	kana,s1	scene 1	わかりました。では彼女に{nl}出てもらいましょう。
+48	DBCD	40	kana,s1	scene 1	おねーちゃん！いって{nl}くんねーっ！！
+49	DBF5	28	kana,s1	scene 1	なんで光が出てくんのよ！
+4A	DC11	50	kana,s1	scene 1	というわけで光さんを{nl}しばらく、おかりします。
+4B	DC43	54	kana,s1	scene 1	じゃーねー！おねーちゃん{nl}おみやげかってくるからね
+4C	DC79	36	kana,s1	scene 1	こらーっ！まちなさい！{nl}光ーっ！
+4D	DC9D	126	kana,s1	scene 1	こらーっ！まちなさい！{nl}光ーっ！おぼえてなさいよ{nl}ドロさん！こんな事して{nl}ただですむとおもったら{nl}大マチガイだからねーっ！
+4E	DD1B	20	kana,s1	scene 1	それじゃ光さん。
+4F	DD2F	86	kana,s1	scene 1	それじゃ光さん。その{nl}マイリヤガランを使って{nl}魔剣道２号に変身してみて{nl}ください。
+50	DD85	24	kana,s1	scene 1	うん！いっくよーっ！
+51	DD9D	62	kana,s1	scene 1	うん！いっくよーっ！{nl}マイリヤガラン！{nl}魔剣道ーーーっ！！
+52	DDDB	20	kana,s1	scene 1	かっちぃーっ！！
+53	DDEF	68	kana,c6	versus win f6	どうかしら。あたしの{nl}技の味は？ちょっと{nl}ハードすぎたかしらん。
+54	DE33	58	kana,s1	scene 1	妖怪総理大臣・・・{nl}決定トーナメント！？{nl}い・や・だ！
+55	DE6D	64	kana,s1	scene 1	こらーっ！まちなさい！{nl}光ーっ！おぼえてなさいよ{nl}ドロさん！
+56	DEAD	24	intro	scene 0	■妖怪総理大臣・・・
+57	DEC5	44	intro	scene 0	それは、日本妖怪の頂点に{nl}君臨する妖怪。
+58	DEF1	46	intro	scene 0	魔界を統括し人間界との{nl}パイプ役を勤める。
+59	DF1F	66	intro	scene 0	だが今、人間に対し悪意を{nl}抱く者が、総理の座を{nl}ねらっていた。
+5A	DF61	62	intro	scene 0	全立候補者による{nl}格闘トーナメントそれが{nl}選挙方法である。
+5B	DF9F	46	kana,s2	scene 4	ねぇドロさん。この変な{nl}バスなあに・・・？
+5C	DFCD	52	kana,s2	scene 4	次の試合場へつれていって{nl}くれる妖怪バスですよ。
+5D	E001	104	kana,s2	scene 4	次の試合場へつれていって{nl}くれる妖怪バスですよ。{nl}それよりも、だいぶレベル{nl}アップしましたね。光さん
+5E	E069	40	kana,s2	scene 4	うん！この調子で{nl}がんばりまぁーす！
+5F	E091	24	kana,s2	scene 4	その意気です光さん。
+60	E0A9	104	kana,s2	scene 4	その意気です光さん。{nl}でも油断は禁物ですよ。{nl}この先、レベルの高い{nl}妖怪達が待ち受けて{nl}いますから。
+61	E111	60	kana,s2	scene 4	私はダレのちょうせんでも{nl}うけるっ！{nl}ダァーーーーッ！！
+62	E14D	68	kana,s2	scene 4	この娘に、こんな重大な{nl}任務を、まかせて{nl}大丈夫だろうか・・・？
+63	E191	24	kana,s3	scene 7	すごいですよ光さん。
+64	E1A9	72	kana,s3	scene 7	すごいですよ光さん。{nl}あと二人倒せば、あなたが{nl}妖怪総理大臣ですよ。
+65	E1F1	24	kana,s3	scene 7	やったー！かっちい！
+66	E209	22	kana,s3	scene 7	そうは、させん！！
+67	E21F	22	kana,s3	scene 7	お前は、俺が倒す！
+68	E235	62	kana,s3	scene 7	お前は、俺が倒す！{nl}俺の目的は・・・{nl}誰にも邪魔させん！！
+69	E273	34	kana,s4	scene 9	やったー！！{nl}わーい！わーい！
+6A	E295	82	kana,s4	scene 9	やったー！！{nl}わーい！わーい！{nl}ドロさん。悪い妖怪を{nl}ぜーんぶやっつけたよー！
+6B	E2E7	24	kana,s4	scene 9	さすがです。光さん。
+6C	E2FF	72	kana,s4	scene 9	さすがです。光さん。{nl}舞さんの妹というのは{nl}だてじゃなかったですね。
+6D	E347	54	kana,s4	scene 9	これで妖怪さんも、人間も{nl}みんな平和にくらせるね。
+6E	E37D	10	kana,s4	scene 9	はい。
+6F	E387	76	kana,s4	scene 9	はい。さて任務も無事に{nl}終ったし帰りましょう。{nl}舞さんが、待ってますよ。
+70	E3D3	10	kana,s4	scene 9	うん！
+71	E3DD	20	kana,s4	scene 9	ふふふふふ・・・
+72	E3F1	70	kana,s4	scene 9	ふふふふふ・・・{nl}その程度の奴らを倒して{nl}勝ったつもりか？人間よ。
+73	E437	74	kana,s4	scene 9	我が弟を、倒したという力{nl}どれほどのものかと楽しみ{nl}にしておれば・・・
+74	E481	120	kana,s4	scene 9	我が弟を、倒したという力{nl}どれほどのものかと楽しみ{nl}にしておれば・・・{nl}やはり人間は皆、生きる{nl}価値のない生き物よ。
+75	E4F9	28	kana,s4	scene 9	滅するがよい！人間よ！！
+76	E515	16	kana,s5	scene A	バカな・・・
+77	E525	34	kana,s5	scene A	バカな・・・{nl}この俺が負けた？
+78	E547	78	kana,s5	scene A	バカな・・・{nl}この俺が負けた？{nl}格闘妖怪の頂点に{nl}君臨する、この俺が・・・
+79	E595	104	kana,s5	scene A	バカな・・・{nl}この俺が負けた？{nl}格闘妖怪の頂点に{nl}君臨する、この俺が・・・{nl}人間ごときに負けたァ！？
+7A	E5FD	26	kana,s5	scene A	なぜだぁーーーーっ！！
+7B	E617	40	kana,s5	scene A	マケンポーの兄が首謀者{nl}だったのか。
+7C	E63F	72	kana,s5	scene A	マケンポーの兄が首謀者{nl}だったのか。格闘妖怪の{nl}頂点に立つ種族として
+7D	E687	124	kana,s5	scene A	マケンポーの兄が首謀者{nl}だったのか。格闘妖怪の{nl}頂点に立つ種族として{nl}弟が舞さんに倒された事が{nl}許せなかったんでしょう。
+7E	E703	20	kana,s5	scene A	光っ！ドロさん！
+7F	E717	10	kana,s5	scene A	ゲッ！
+80	E721	22	kana,s5	scene A	まっ・・舞さん！！
+81	E737	54	kana,s5	scene A	ひょ、ひょっとして・・・{nl}おねーちゃんが最終ボス？
+82	E76D	48	kana,s5	scene A	私を妖怪といっしょに{nl}するなぁーーーーっ！！
+83	E79D	22	kana,s5	scene A	ひぇーーーーっ！！
+84	CC65	8	intro	scene 0; scene C; scene D; scene E	■■
+85	E7B3	18	ending	scene C; scene E	■■■ところで
+86	E7C5	42	ending	scene C; scene E	■■新総理となった{nl}■■光の初仕事は、
+87	E7EF	66	ending	scene C; scene E	「妖怪さんと人間さんは、{nl}友達だ」法の施行だった{nl}・・・とさ。
+88	E831	58	staff	scene D	ＭＡＫＥＲＵＮＡ！ＭＡＫＥＮＤＯ2■ＡＬＬ■ＳＴＡＦＦ
+89	E86B	88	staff	scene D	■■■■ＥＸＥＣＴＩＶＥ■ＰＲＯＤＵＣＥＲ{nl}■■■■■■■■ＹＵＫＩＯ■ＫＡＫＥＨＩ
+8A	E8C3	74	staff	scene D	■■■■ＰＲＯＤＵＣＥＲ{nl}■■■■■■■■ＫＡＮＡＹＡＭＡ■68000
+8B	E90D	88	staff	scene D	■■■■ＣＨＡＲＡＣＴＥＲ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■■■ＡＮＯ■ＳＨＩＭＩＺＵ
+8C	E965	110	staff	scene D	■■■ＰＲＯＧＲＡＭＥＲ{nl}■■■■■■■ＮＩＣＥ■ＧＵＹ{nl}■■■■■■■ＨＩＲＯＳＨＩ■ＴＡＫＡＨＡＳＨＩ
+8D	E9D3	102	staff	scene D	■■■ＣＧ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■ＫＯＴＡＲＯ{nl}■■■■■■ＫＹＯＫＯ■ＹＯＳＨＩＮＡＧＡ
+8E	EA39	96	staff	scene D	■■■■■ＡＳＳＩＳＴＡＮＴ■ＰＬＡＮＮＥＲ{nl}■■■■■■■■■ＭＯＭＩＩ■ＫＵＳＡＫＡＢＥ
+8F	EA99	90	staff	scene D	■■■■■■■ＳＯＵＮＤ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■■■■■■ＯＰＵＳ■ＣＯＲＰ.
+90	EAF3	274	staff	scene D	ＣＡＳＴ{nl}■■■■ＭＡＫＥＮＤＯ■■■ＭＩＫＡ■ＫＡＮＡＩ{nl}■■■■ＭＡＫＥＮＲＯ■■■ＭＩＫＡ■ＫＡＮＡＩ{nl}■■■■ＭＡＤＯＮＮＡ■■■ＣＨＩＬＤ■ＡＫＩＥ{nl}■■■■ＭＡＲＩＲＩＮ■■■ＢＵＮＮＹ■ＴＯＭＩＫＡＷＡ{nl}■■■■ＭＡＳＯＣＣＥＲ■■ＫＯＩＣＨＩ■ＩＷＡＴＡ
+91	EC05	250	staff	scene D	ＣＡＳＴ{nl}■■■■ＭＡＫＫＥＹ■■■■ＴＡＤ{nl}■■■■ＭＡＣＨＯ■■■■■ＡＤＵＬＴ■ＡＫＩＯ{nl}■■■■ＭＡＫＥＮＰＯ■■■ＡＤＵＬＴ■ＡＫＩＯ{nl}■■■■ＭＡＫＥＮＫＡ■■■ＦＵＪＩＯ■ＷＡＴＡＲＩ{nl}■■■■ＪＵＤＧＥ■■■■■ＪＵＮ■ＥＮＯＫＩ
+92	ECFF	126	staff	scene D	■■■■ＴＥＳＴ■ＰＬＡＹＥＲ{nl}■■■■■■■■ＪＵＮＩＣＨＩ■ＳＡＴＯ{nl}■■■■■■■■ＣＯＮＧＡ■ＭＡＮ(ＦＵＰＡＣ)
+93	ED7D	180	staff	scene D	■■ＳＰＥＣＩＡＬ■ＴＨＡＮＫＳ{nl}■■■■■■ＴＯＭＯ■ＡＯＫＩ{nl}■■■■■■ＭＩＹＵＫＩ■ＴＡＫＡＤＡ{nl}■■■■■■ＰＡＣ(ＦＵＰＡＣ){nl}■■■■■■ＰＥＡＣＨ(ＦＵＰＡＣ)
+94	EE31	168	staff	scene D	■■ＳＰＥＣＩＡＬ■ＴＨＡＮＫＳ{nl}■■■■■■ＳＵＣＣＥＳＳ■ＣＯＲＰ.{nl}■■■■■■ＡＫＩＲＡ■ＫＩＴＡＺＡＷＡ{nl}■■■■■■ＡＮＤ■ＭＡＮＹ■ＯＴＨＥＲＳ・・・
+95	EED9	110	staff	scene D	■■ＴＨＡＮＫ■ＹＯＵ■ＦＯＲ■ＰＬＡＹＩＮＧ{nl}■■ＳＥＥ■ＹＯＵ■ＮＥＸＴ■ＧＡＭＥ{nl}■■ＴＨＥ■ＥＮＤ
+96	EF47	18	kana	extra screen	おまけのおわび
+97	EF59	30	kana	extra screen	これでせいいっぱいなんです
+98	EF77	20	kana	extra screen	ゆるしてください
+99	EF8B	16	kana	extra screen	えっ！だめ？
+9A	EF9B	24	kana	extra screen	そんなこといわないで
+9B	EFB3	20	kana	extra screen	おねがいしますよ
+9C	EFC7	30	kana	extra screen	つぎは□ちゃんとしますから
+9D	EFE5	18	kana	extra screen	やくそくします
+9E	EFF7	74	kana	extra screen end	もういっかいするなら{nl}すたーと{nl}ここでやめるなら{nl}せれくとを{nl}おしてね

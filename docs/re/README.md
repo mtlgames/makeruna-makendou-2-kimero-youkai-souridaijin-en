@@ -1,15 +1,14 @@
 # Reverse-engineering notes
 
-One file per subsystem (text engine, pointers, compression, font, graphics). Mark every finding with how far it is
-proven, so a later session doesn't build on a guess:
+Every finding is marked **verified** (and how) or **guess** (and why). Promote a guess before code depends on it. Addresses are for the dump in `rom.sha1`.
 
-- **verified** - and how: a decoded known string, a corrupt-and-boot test, a breakpoint hit on the drawing path, a
-  passing roundtrip test. Name the test or savestate.
-- **guess** - and why it seems likely (byte pattern, another game, an earlier patch's notes). Promote it to verified
-  before code depends on it.
-
-Addresses are for the dump in `rom.sha1` unless a note says otherwise.
+No earlier translation, disassembly or notes for this game were found (web search, 2026-12-23). The PlayStation version (1995) is a separate port, not a source for this one.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `engine.md` | boot flow, story order, cutscene scripts, quote tables, video layout | verified; energy addresses missing |
+| `text.md` | message boxes, menu windows, fight calls, fonts, free space | verified; free space is a candidate list |
+| `graphics.md`, `graphics.tsv` | packed tile format, block pointers, list of Japanese drawn as graphics | verified; stage 4 board only partly read |
+| `strings.tsv` | all 159 messages with font set, place and text | made by `tools/scenescript.py --tsv`; don't edit |
+
+Tools: `msgtext.py`, `windows.py`, `battletext.py`, `scenescript.py` (text); `fontset.py`, `fontsheet.py` (fonts); `packtiles.py`, `packscan.py`, `findtiles.py` (graphics); `da65.py` (disassembly).

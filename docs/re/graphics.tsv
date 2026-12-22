@@ -1,0 +1,14 @@
+id	jp	file_ranges	block	notes
+logo	負けるな！魔剣道２	0DC800-0DE4C5	0DC800 x120 ($05:923A entry A)	whole block; some tiles repeat
+card	まけるな！まけんどお２	193DC8-1948EF	193DC8 x80 (scenes 2 3 5 6 8)	whole block
+tenasure	天晴	191D8A-193DC8	191D8A x180 (scene 1)	letters in the sunburst, about tiles D0-120 of the block
+oshimai	おしまい	1CA6F5-1CAE3A	1C8000 x280 (scenes C E)	70 tiles
+bus	ヘロリン	1A866B-1A86ED 1A8831-1A88C7 1A8A73-1A8B01	1A8000 x1E0 (scene 4)	12 tiles, plate is slanted
+plate_1p	じぶん	0D8000-0D8389	0D8000 (packed, sprites)	tiles 0-5 over 10-15 of the first 32, 48x16 px
+plate_2p	てき	0D8000-0D8389	0D8000 (packed, sprites)	tiles 8-D over 18-1D (hex) of the same 32, 48x16 px
+oyoshi	およし	15035C-1503A2 1504A9-150573 1505B6-15093D 150A38-150ABF	150000 x3C0 (stage 2)	two sizes; some tiles repeat
+kani	かに天国	150661-150677 150755-15076E 151858-1519C0 151BE4-151C73 151F0F-151FFC 15220A-152277	150000 x3C0 (stage 2)	board shared with its frame
+kuimakuri	くいまくり	153322-153460 1534F3-1535D2	150000 x3C0 (stage 2)	red cells, 20 tiles
+ranger	レンジャーショウ	17BBEF-17BCA6 17BD0F-17BD32 17BD9F-17BE88	178000 x3C0 (stage 7)	left poster
+makeranger	マケラレンジャー	17BBEF-17BC4C 17BD0F-17BD32 17BD9F-17BE17 17E0B7-17E115 17E1F1-17E249	178000 x3C0 (stage 7)	shares tiles with ranger: split them
+board	...禁止	162FE4-16304B 163108-163191 163274-163303 163526-163552 16369F-16373A 1638C8-163930 163C33-163C71 163DC9-163E69 164007-164063 16436E-1643B1 164527-1645C5 164745-1647A4 164ABE-164B02 164CB1-164D01	160000 x380 (stage 4)	tilted about 17 degrees

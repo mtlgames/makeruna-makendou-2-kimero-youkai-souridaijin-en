@@ -14,3 +14,4 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D6 | 2026-12-23 | Specs and plans | need approval, pre-approved | Pre-approved; keep going through checkpoints. Owner's harness answer. |
 | D7 | 2026-12-23 | Existing saves / savestates | user's saves, none | None provided; build the debug tool as usual. Owner's harness answer. |
 | D8 | 2026-12-23 | Review agent | this agent, other | claude:claude-opus-5-6:high (harness setting, wins over any other entry), run through `scripts/review_agent.py`. |
+| D9 | 2026-12-23 | Title and foe names | *Kendo Rage 2*; Makeruna! Makendo 2; English puns for the foes; ROM spellings | Agent default, owner may overrule: "Makeruna! Makendo 2" and the Latin names the ROM itself shows in fights (MASOCCER, MAKKEY, ...), same rule as game 1's D9. The logo is redrawn in English letters. |
