@@ -1,5 +1,4 @@
 """The English build: it writes only where it may, no jump lands inside a hook, and no text the game can reach is Japanese."""
-import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +26,12 @@ NOT_JUMPS = {0x00248E: "operand of LDA $62", 0x002C8C: "operand of REP #$10", 0x
              0x00354A: "operand of LDA $00C1B0,X", 0x0075EA: "operand of LDA $1000,X", 0x007726: "operand of STA $1000,Y",
              0x00772E: "end of the old settings code, which only the hook's own table reached",
              0x108660: "picture data", 0x1CA894: "picture data", 0x1CD892: "picture data", 0x1CD897: "picture data"}
+# operation codes with a three-byte address
+LONG = {0x22, 0x5C, *range(0x0F, 0x100, 0x10)}
+# the same for bytes that only look like a long address in the old text
+NOT_READERS = {0x00F804: "operand of STA $CF, then LDA #$80", 0x03029A: "table of 16-bit addresses that go up",
+               # records of 10 bytes: colours in the ROM, their place in a buffer ($DB00, $DB20: 16 colours apart), speed, count
+               0x0286BB: "colour fade", 0x0286C5: "colour fade", 0x028867: "colour fade", 0x028871: "colour fade"}
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +48,7 @@ def hooks(tmp_path_factory):
     for fill in (0, 0xFF):
         path = tmp_path_factory.mktemp("asm") / "fill.sfc"
         path.write_bytes(bytes([fill]) * english.SIZE)
-        subprocess.run([english.ASAR, "--fix-checksum=off", "--no-title-check", ROOT / "asm" / "text.asm", path], check=True)
+        english.assemble(path, english.value_table(english.english(SCRIPT), repack.unpack(R)), "--no-title-check")
         written |= {i for i, byte in enumerate(path.read_bytes()) if byte != fill}
     spans = []
     for at in sorted(written):
@@ -56,9 +61,9 @@ def hooks(tmp_path_factory):
 
 def test_writes_stay_in_their_places(rom, hooks):
     allowed = [repack.MESSAGES, repack.WINDOWS, repack.CALLS, *hooks,
-               (0x02F000, 0x02FF80),  # free space of the fight text's bank (docs/re/text.md)
+               english.POOLS["calls"],
                (0x007FDC, 0x007FE0),  # checksum
-               (len(R), english.SIZE)]
+               (english.SHEETS, english.SHEETS + english.SHEET * msgtext.COUNT)]
     allowed += [(at, at + size) for at, size in ((msgtext.TABLE, 2 * msgtext.COUNT), (windows.TABLE, 8 * windows.COUNT),
                                                  (battletext.TABLE, 2 * battletext.COUNT))]
     allowed.append((0x0C3C60, 0x0C3C60 + 16 * (0x61 - 0x26)))  # menu letters in the kana's place
@@ -96,8 +101,16 @@ def test_no_jump_lands_inside_a_hook(hooks):
     assert {f"{at:06X}": f"{to:06X}" for at, to in found.items() if at not in NOT_JUMPS} == {}
 
 
+def test_no_code_names_an_old_text_address(rom):
+    """Every byte of the code banks read as if it took a long address: one in the old text is listed. 16-bit addresses are not scanned."""
+    old = {at for span in (repack.MESSAGES, repack.WINDOWS, repack.CALLS) for at in range(*span)}
+    found = {at: to for at in range(0x040000)
+             if rom[at] in LONG and rom[at + 2] & 0x80 and (to := repack.picture_at(rom, at - 1)) in old}
+    assert {f"{at:06X}": f"{to:06X}" for at, to in found.items() if at not in NOT_READERS} == {}
+
+
 def test_no_japanese_in_reach(rom):
-    """Every message, menu line and call the tables of the built ROM point at, against what the script says."""
+    """Every message, menu line, setting and call the tables of the built ROM point at, against what the script says."""
     texts = english.english(SCRIPT)
     assert not [i for i in texts if not SCRIPT[i]["en"]]
     shared, table = msgtext.encode(english.cells(), {}), msgtext.pointers(rom)
@@ -122,6 +135,20 @@ def test_no_japanese_in_reach(rom):
             else:
                 assert item == old[ids[0]][n], name
     assert seen == sum(i[0] == "W" for i in texts)
+    load = rom.index(0xBF, 0x75F5, 0x7741)  # LDA Values,X in the settings code, then BMI
+    assert rom[load + 4] == 0x30
+    slot, seen = repack.picture_at(rom, load - 1), 0
+    for code, settings in repack.unpack(R)["values"].items():
+        for n, was in enumerate(settings):
+            name, codes = f"V{code:04X}.{n}", [repack.w(rom, slot + 2 * k) for k in range(english.VALUE)] + [0xFFFF]
+            end = codes.index(0xFFFF)
+            assert set(codes[end:]) == {0xFFFF}, name
+            if name in texts:
+                assert "".join(panel.get(c, "?") for c in codes[:end]) == SCRIPT[name]["en"], name
+            else:
+                assert codes[:end] == was, name
+            slot, seen = slot + 2 * english.VALUE, seen + 1
+    assert seen == sum(i[0] == "V" for i in SCRIPT)
     letters = {0x3800 | c: ch for ch, c in english.call_codes().items()} | {0: " "}
     for i in range(battletext.COUNT):
         if f"C{i:02X}" in texts:

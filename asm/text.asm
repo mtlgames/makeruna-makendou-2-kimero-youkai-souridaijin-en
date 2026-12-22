@@ -133,7 +133,7 @@ Word:
 Times:
 	db 30, 60, 99, $80
 Values:						; tools/english.py value_table()
-	incbin "../build/values.bin"
+	incbin "!values"		; a file, named by assemble() there
 assert pc() <= $00F741
 
 ; ---- versus and extra lists: the portrait stands beside the wider list of fighters

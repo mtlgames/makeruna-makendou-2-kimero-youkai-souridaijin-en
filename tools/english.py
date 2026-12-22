@@ -301,6 +301,16 @@ def value_table(texts, parts):
     return out
 
 
+def assemble(path, values, *options):
+    """Put asm/text.asm onto the ROM at `path`. `values`: value_table(), in a file of its own beside it, as builds may run side by side."""
+    table = path.with_suffix(".values").resolve()
+    table.write_bytes(values)
+    try:
+        subprocess.run([ASAR, "--fix-checksum=off", *options, f"-Dvalues={table.as_posix()}", ROOT / "asm" / "text.asm", path], check=True)
+    finally:
+        table.unlink()
+
+
 def build(data, script, out, markers=False):
     """Write the English ROM to `out`. ValueError lists every line that can't be drawn or doesn't fit."""
     texts, parts = english(script, markers), repack.unpack(data)
@@ -318,10 +328,9 @@ def build(data, script, out, markers=False):
             rom[at:at + SHEET] = sheet(lines, script[f"M{i:02X}"]["box"] != "win27")
     out.parent.mkdir(exist_ok=True)
     out.unlink(missing_ok=True)  # a failed build must not leave the last one
-    (ROOT / "build" / "values.bin").write_bytes(value_table(texts, parts))
     work = out.with_suffix(".tmp")
     work.write_bytes(rom)
-    subprocess.run([ASAR, "--fix-checksum=off", ROOT / "asm" / "text.asm", work], check=True)
+    assemble(work, value_table(texts, parts))
     built, total = snes_checksum(work.read_bytes())
     work.unlink()
     out.write_bytes(built)

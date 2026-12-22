@@ -93,8 +93,8 @@ Fill runs with a few stray bits (EPROM noise). Verified with `tools/trap.py` (20
 |---|---|---|
 | `017041`-`018000` (`$02:F041` up) | 4,031 | same bank as the message and window text |
 | `01A340`-`01FFC0` (`$03`) | 23,680 | after the cutscene scripts |
-| `02F000`-`02FF80` (`$05`) | 3,968 | same bank as the fight text |
+| `02F000`-`02FF80` (`$05`) | 3,968 | same bank as the fight text. The English build has the calls in `02F000`-`02F800` (`POOLS` in `tools/english.py`) |
 | `1E2300`-`1E8000` | 23,808 | |
 | `1E9240`-`200000` | 93,632 | biggest block |
 | `1C5000`-`1C8000`, `1D3E00`-`1D8000`, `1DC860`-`1E0000` | 43,424 | more stray bits than the others: use last |
-| past `200000` | up to 2 MiB | the ROM can grow to 4 MiB (LoROM, no SRAM) |
+| past `200000` | up to 2 MiB | the ROM can grow to 4 MiB (LoROM, no SRAM). The English build has the message sheets in `200000`-`29F000` and the message code from `2A0000` (`$D4:8000`, `asm/text.asm`); free from `2A8000` |
