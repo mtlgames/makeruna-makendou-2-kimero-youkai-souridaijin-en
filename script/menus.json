@@ -655,7 +655,8 @@
   "scene": "window 1A",
   "box": "win1A",
   "jp": "きょく　{8001 0A80}",
-  "en": ""
+  "en": "",
+  "notes": "four letters before the number, like SE and its blanks in the line below, keep the numbers in one column"
  },
  {
   "id": "W1A.01",
@@ -669,7 +670,8 @@
   "scene": "window 1C",
   "box": "win1C",
   "jp": "なんいど　　{8006}",
-  "en": ""
+  "en": "",
+  "notes": "13 letters with the longest of V8006.0-V8006.3; LEVEL leaves the most room"
  },
  {
   "id": "W1C.01",
@@ -683,7 +685,8 @@
   "scene": "window 1C",
   "box": "win1C",
   "jp": "ボタン　　　小パンチ{8002 0000}",
-  "en": ""
+  "en": "",
+  "notes": "ボタン (buttons) only heads this row and the four below; the English rows have no room for it, the button names say it"
  },
  {
   "id": "W1C.03",

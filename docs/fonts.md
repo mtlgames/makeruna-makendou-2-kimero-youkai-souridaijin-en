@@ -5,5 +5,6 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/dialogue.bdf` | Ark Pixel Font 12px proportional latin, https://github.com/TakWolf/ark-pixel-font/releases/tag/2026.11.10 (copied from `../makeruna-makendou-en`) | OFL 1.1 (`fonts/OFL.txt`) | yes | message boxes, intro, ending | ASCII only; W redrawn 7 px wide |
+
+Menus and fight calls use the game's own capitals, taken from the player's dump at build time; `tools/english.py` adds the punctuation (`MARKS`) and doubles the height for the calls.

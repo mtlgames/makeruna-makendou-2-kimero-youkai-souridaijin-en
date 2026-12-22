@@ -1,0 +1,45 @@
+# The boxes English text lands in, measured on the marker build (python build.py --markers). Gate: tools/widthgate.py.
+# group	wrap	limit	shot	note. The limits are the ones of tools/english.py; every marker is exactly that long.
+# Messages: pixels a line, 5 lines. All others: letters of 8 px, one line.
+quote	px	188	docs/boxes/messages.png	fight quotes and continue screen (window 1F)
+win26	px	188	docs/boxes/messages.png	scenes
+win27	px	188	docs/boxes/messages.png	intro and ending, no box
+win2C	px	188	docs/boxes/messages.png	extra mode; the box is 16 px wider than the text
+win06	none	10	docs/boxes/menus.png	versus and extra lists, both players
+win08	none	8	docs/boxes/menus.png	fighters, beside the portrait
+win21	none	8	docs/boxes/menus.png	fighters with the ninth
+win0A	none	13	docs/boxes/menus.png	buttons, player 1 and config; the button letter counts
+win0B	none	13	docs/boxes/windows.png	buttons, player 2
+win0C	none	7	docs/boxes/menus.png	handicap
+win0E	none	13	docs/boxes/menus.png	stages
+win23	none	13	docs/boxes/menus.png	stages with the ninth
+win14	none	7	docs/boxes/menus.png	sound mode, versus and config
+win16	none	10	docs/boxes/menus.png	config list
+win17	none	11	docs/boxes/menus.png	difficulty, versus and config
+win1A	none	11	docs/boxes/menus.png	sound test; the number takes 5
+win1C	none	13	docs/boxes/menus.png	config summary; the setting at the end counts at its longest
+win20	none	14	docs/boxes/menus.png	title menu
+value8006	none	10	docs/boxes/menus.png	difficulty in win1C: 13 together with its label
+value8008	none	10	docs/boxes/menus.png	sound in win1C: 13 together with its label
+C0A	none	10	docs/boxes/calls.png	end of a round
+C0B	none	10	docs/boxes/calls.png	draw
+C0C	none	8	docs/boxes/calls.png	perfect; also a row of the bonus list, where the number starts at the tenth letter
+C0E	none	8	docs/boxes/calls.png	bonus list
+C0F	none	8	docs/boxes/calls.png	bonus list
+C10	none	8	docs/boxes/calls.png	bonus list
+C11	none	8	docs/boxes/calls.png	bonus list
+C12	none	5	docs/boxes/calls.png	word before the round number
+C13	none	1	docs/boxes/calls.png	round number
+C14	none	1	docs/boxes/calls.png	round number
+C15	none	1	docs/boxes/calls.png	round number
+C16	none	1	docs/boxes/calls_all.png	round number 4, same place as the others; from the string viewer
+C17	none	10	docs/boxes/calls.png	start of a round, centred over the round number
+C18	none	11	docs/boxes/calls_all.png	level up, one second before the two lines below; from the string viewer
+C19	none	16	docs/boxes/calls.png	level reached, the number follows
+C1A	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; from the string viewer
+C1B	none	20	docs/boxes/calls.png	what the level raised
+C1C	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; from the string viewer
+C1D	none	10	docs/boxes/calls.png	pause
+C1E	none	16	docs/boxes/calls.png	a second player joins
+C1F	none	12	docs/boxes/calls.png	versus: rush total
+C20	none	1	docs/boxes/calls.png	versus: letter before the player's number

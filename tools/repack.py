@@ -92,31 +92,34 @@ def fill(out, pool, blobs):
 def pack(data, parts):
     """The ROM with `parts` in place of its own; text keeps the dump's order in its pool and every pointer is rewritten."""
     out, blobs = bytearray(data), []
+    pools = {"messages": MESSAGES, "windows": WINDOWS, "calls": CALLS} | parts.get("pools", {})
     addrs = msgtext.pointers(data)
-    for i in sorted(range(len(addrs)), key=addrs.__getitem__):
+    same = {i: m for i, m in enumerate(parts["messages"]) if isinstance(m, int)}  # an id in place of a text: shares that message
+    for i in sorted(set(range(len(addrs))) - set(same), key=addrs.__getitem__):
         if i in STRAY:
             blobs.append(("stray", STRAY[i]))
         blobs.append((i, msgtext.encode(*parts["messages"][i])))
-    places = fill(out, MESSAGES, blobs)
+    places = fill(out, pools["messages"], blobs)
     for i in range(len(addrs)):
-        out[msgtext.TABLE + 2 * i:msgtext.TABLE + 2 * i + 2] = words([places[i] - BANK])
+        out[msgtext.TABLE + 2 * i:msgtext.TABLE + 2 * i + 2] = words([places[same.get(i, i)] - BANK])
 
     blobs = [(key, pack_window_text(*text)) for key, text in parts["window_texts"].items()]
     blobs += [(key, data[BANK + key:BANK + key + size]) for key, size in UNUSED_WINDOWS.items()]
-    places = fill(out, WINDOWS, sorted(blobs))
+    places = fill(out, pools["windows"], sorted(blobs))
     for i, (pos, width, height, frame, key) in enumerate(parts["windows"]):
         at = windows.TABLE + 8 * i
         out[at:at + 8] = words([pos]) + bytes([width, height]) + words([frame, places[key] - BANK])
 
     addrs = [addr for _, addr, _, _ in battletext.entries(data)]
-    places = fill(out, CALLS, [(i, bytes([parts["calls"][i][0] << 7 | len(parts["calls"][i][1])])
+    places = fill(out, pools["calls"], [(i, bytes([parts["calls"][i][0] << 7 | len(parts["calls"][i][1])])
                                 + words(parts["calls"][i][1])) for i in sorted(range(len(addrs)), key=addrs.__getitem__)])
     for i in range(len(addrs)):
         out[battletext.TABLE + 2 * i:battletext.TABLE + 2 * i + 2] = words([places[i] - battletext.BANK])
 
-    for code, (at, count, size) in VALUES.items():
+    for code, values in parts["values"].items():
+        at, count, size = VALUES[code]
         out[at:at + 2 * count * size] = b"\xff" * (2 * count * size)
-        for i, value in enumerate(parts["values"][code]):
+        for i, value in enumerate(values):
             if len(value) > size:
                 raise ValueError(f"value {code:04X}.{i}: {len(value) - size} codes too many")
             blob = words(value + [1] * (size - len(value)))  # 1 = the panel's space

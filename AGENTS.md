@@ -4,7 +4,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Commands (run from repo root)
 - Fresh clone: `git config core.hooksPath tools/hooks`; fetch the tools (Paths); copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`
-- Build:    `python -X utf8 build.py`        -> build/makendou2_en.sfc (checks the dump against `rom.sha1` first)
+- Build:    `python -X utf8 build.py`        -> build/makendou2_en.sfc (checks the dump against `rom.sha1` first; a line without English shows `[id]` and filler; `--markers` does that for all lines, -> build/marker.sfc)
+- Boxes:    `python -X utf8 tools/widthgate.py`  (every box measured, all English fits; limits live in `tools/english.py`, shots in `docs/boxes.tsv`)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/makendou2_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/makendou2_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 8000` (stops by itself at the scene, see `final.png`; scenes: `tools/debug/scenes.tsv`; options and string viewers: header of `warp.lua`; never ask the user to play to a scene)

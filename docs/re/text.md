@@ -14,7 +14,7 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 
 ## Script files
 
-`script/*.json`, written once by `tools/extract.py` (it never touches a file that exists). `build.py` puts `en` in, or `jp` while `en` is empty. `tests/test_extract.py` proves that `jp` gives the dump's bytes back and that every byte of the text ranges has an owner.
+`script/*.json`, written once by `tools/extract.py` (it never touches a file that exists). `build.py` puts `en` in, or a marker while `en` is empty. `tests/test_extract.py` proves that `jp` gives the dump's bytes back and that every byte of the text ranges has an owner.
 
 | Id | File | What |
 |---|---|---|
@@ -25,7 +25,22 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 
 - `{nl}` = next row. `　` = the font's blank cell. `■` = the other, see-through blank. `{8002 0060}` = a menu code with its operand. `{0094}` = a tile with no letter of its own.
 - `dup` = the id of the full text when a box fills up in steps: those messages stay in one batch and share their rows.
-- `box` names what limits the text: `winNN` = window id, `quote` = fight quote box, `call`, `name`, `value8006`-`value8008`. No `max` yet: phase 5 measures the boxes.
+- `box` names what limits the text: `winNN` = window id, `quote` = fight quote box, `call`, `name`, `value8006`-`value8008`.
+
+- Limits are not in the script: `tools/english.py` has them (`LINE`, `ROWS`, `LISTS`, `CALLS`, `VALUE`) and `tools/batches.py` shows and checks them.
+
+## English engine - verified
+
+`tools/english.py` puts the text in, then assembles `asm/text.asm`. The ROM grows to 4 MiB. A line without English shows `[id]` and filler, so the build is a marker ROM until all lines are done.
+
+- **Messages: one ready-made sheet of tiles each.** No text in this game holds a variable, so the build draws every message in a proportional font: 5 lines of 188 px, 16 px apart, into 4 KB at `$C0:8000 + id * $1000` (LoROM: 8 a bank, `$C0`-`$D3`). All pointers of `$02:CB1F` go to one list of 5 x 12 cells, which shows tiles `100`-`1FF` (VRAM word `6800`, the old kana). Staff roll `88`-`95` and the blanks `00`, `84` are the original ones.
+- `$00:F080` (open a window) jumps to `Message` in `$D4:8000`: for windows 1F, 26, 27, 2C it sends the sheet in 4 parts of 1 KB, one a frame, on DMA channel 3 (structure `$00C8`), then goes on. Not channel 5: scene 4's waves drive it by HDMA (`$01:A278`) and three of the four parts got lost. Channel 3's only other user near a box is the countdown digit of the continue screen (`$01:CD1D`), in the same task. A box therefore comes 4 frames later than in the original; rows that stay the same don't flicker.
+- Paper is colour 2 in a box, 0 without one (window 27: intro and ending).
+- **Menus:** capitals and digits of the game's own font, 8x8. The panel set lacked 11 letters and all punctuation: drawn into the kana tiles `26`-`38`. New window places in `LAYOUT`, text column and cursor length in `LISTS`. Player 1 may use columns 1-15, player 2 columns 16-30. Window 1C is redrawn every frame, so nothing may overlap it.
+- Windows 1D and 1E also cut the holes for the fighters' portraits (`$00:F009` clears them): they move together with the portraits (`$01:DAD7`, `$01:DBD4`, `$01:DCB1` = x).
+- **Settings words** (8006-8008): new routine at `$00:F5F5`, 10 slots of 10 letters, `FFFF` ends a shorter word.
+- **Fight calls:** the same capitals at twice the height with a shadow, one column a letter. The game draws a call's second row with tile + 2, so letters lie in pairs: upper a, upper b, lower a, lower b. Tiles `54`-`8B` and `C0`-`F7`, the same in font sets 00 and 06. Calls move by changing the place in the code (list in `asm/text.asm`); 0D and 21 are the blanks that wipe a call.
+- **Versus fights use font set 06** (`$00:BDA8`): there tiles `8C`-`A7` are 人抜き, Ｐ, ＲＵＳＨ, 合計. So call 1F reads ＲＵＳＨ合計 and call 20 Ｐ, and `$01:8ED3` writes 人抜き ("wins in a row") behind the count over each energy bar, now WIN.
 
 ## Message boxes - verified
 
@@ -56,7 +71,7 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 | 8007 | `$00:F692`, setting `$0788` | `$00:F6E1`: 30, 60, 99, ∞ | 2 codes | 2 |
 | 8008 | `$00:F6F1`, setting `$7F:001F` | `$00:F731`: ステレオ, モノラル | 4 codes | 4 (`$F70A`) |
 
-- Longer English needs those three routines changed (stride, letter count, address); the bank's free tail starts at `$00:F741`, not trapped yet.
+- The English build replaces all three routines and their words (§English engine); the bank's free tail from `$00:F741` is not used.
 - Font: set 02, tiles from `0C3A00`. A-Z and 0-9 are there twice: see-through (02-25) and on the panel (6B-83: 0-9 and A B C E L M N O P R S T V X Y only; `tbl/jp.tbl` writes them as fullwidth digits and small letters). The panel set lacks D F G H I J K Q U W Z.
 - Windows 00-05, 2B: Latin debug menus (level debug, key config, sound test, animation test), reachable by a debug flag. Leave them.
 - Windows 1F, 26, 27, 2A, 2C are message boxes: their text header stops at byte +6, so it is 7 bytes.
@@ -68,7 +83,7 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 - Entry = count byte, then map words (`+ $07BF`). Bit 7 of the count = 16x16 glyphs of 4 tiles in a row (t, t+1 over t+2, t+3), 0000 = blank.
 - Names are already Latin: MAKENDO, MASOCCER, MAKKEY, MADONNA, GAREKKY, MARIRIN, MACHO, MAKENKA, MAKENRO, MAKENPO. They are the official spellings (glossary).
 - 勝負！ (17) seen at the start of fight 1. Entry 0D and 21 are blanks the length of a name and a line.
-- Glyphs: font set 00, `0C3C80`-`0C5340`. Only the used kanji are there, so English needs redrawn tiles in this set.
+- Glyphs: font set 00, `0C3C80`-`0C5340`; versus fights: set 06, which replaces tiles `8C`-`BF`.
 
 ## Free space
 

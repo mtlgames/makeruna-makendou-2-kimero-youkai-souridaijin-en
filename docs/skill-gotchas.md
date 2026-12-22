@@ -9,4 +9,9 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md: a viewer that logs "159 strings" can still draw the wrong ones (repeated ids, wrong font page, half a two-row string): read its sheet against the extracted text before trusting it.
 - emulator-qa.md: a Mesen read callback on `snesPrgRom` takes file offsets, covers every mirror and also fires for DMA reads (pc = the DMA start code), so one hook proves free space; compare proof shots as well.
 - pipeline.md §Extract: an unexplained control code can print text from a table nobody listed (config values here, 10 strings in bank 0): compare a screenshot of each window with its decoded string before calling the text list complete.
+- pipeline.md §Marker: when no message holds a variable, draw each one as a ready-made tile sheet at build time and only send it by DMA (4 KB a message, ROM grown to 4 MiB): no VWF code, any font, a width check with the real glyphs.
+- platform-snes.md §Engine patching: a DMA channel no DMA code uses can still be an HDMA channel in one scene: also search the writes to `$43x0`/`$43x1` with X as index and the bits ORed into the `$420C` shadow. Only one scene of 109 showed it.
+- emulator-qa.md §Debug tool: let the warp script compare each message's tiles in video memory with the ROM and refuse to land on a mismatch: a half-sent sheet then fails the scene list instead of waiting for someone to read the shot.
+- pipeline.md §Recon: a font set used by one mode only can put other letters into the same tiles: decode each string with the font set of the screen that shows it (call 1F read 魔剣時間, versus fights show ＲＵＳＨ合計).
+- platform-snes.md §Assemblers: asar sizes `lda #!DEFINE` by the digits of the value (`10`, `$C0` give 8 bits, even after `rep #$30`): write `lda.w #!DEFINE`.
 - pipeline.md §Extract: kana drawn as letter + dakuten code reads best composed: map the code to U+3099/U+309A and normalise NFC on decode, NFD on encode; it roundtrips.

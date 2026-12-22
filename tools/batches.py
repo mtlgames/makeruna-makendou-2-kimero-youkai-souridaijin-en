@@ -31,10 +31,14 @@ import json
 import re
 import sys
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
+import english
+import fonts
+
 ROOT = Path(__file__).resolve().parents[1]
-TL = ROOT / "work/tl"
+TL= ROOT / "work/tl"
 SCRIPT = ROOT / "script"
 GLOSSARY = ROOT / "glossary.md"
 MAX_ENTRIES = 150
@@ -130,7 +134,11 @@ def entry_key(entry):
 
 
 def limit_label(entry):
-    return f"{entry['max']}" if entry.get("max") else ""
+    if "box" not in entry:  # the selftest's entries
+        return f"{entry.get('max', '')}"
+    if entry["id"][0] == "M":
+        return f"{english.ROWS} lines of {english.LINE} px (about 32 letters)"
+    return f"{most} capitals" if (most := english.limit(entry)) else ""
 
 
 def lines(en):
@@ -139,15 +147,21 @@ def lines(en):
 
 
 def width(line, entry):
-    """One line's width: replace with pixel widths from the measured font for VWF text (per entry["box"])."""
-    return len(line.encode()) if WIDTH_UNIT == "bytes" else len(line)
+    """One line's width: pixels in a message, letters anywhere else."""
+    return fonts.width("".join(c for c in line if encodable(c))) if entry.get("id", "M")[0] == "M" else len(line)
+
+
+@cache
+def setting_widths():
+    """{menu code: letters of the longest word it can draw}: some lines of window 1C end in one."""
+    return english.value_widths({e["id"]: e["en"] or e["jp"] for _, _, entries in docs() for e in entries})
 
 
 def width_problems(entry, en):
-    """Over the box's real limit; add lines per page here when boxes have a page limit."""
-    if entry.get("max") and max(width(line, entry) for line in lines(en)) > entry["max"]:
-        return [f"over the {entry['max']} limit"]
-    return []
+    """What the build would refuse: too wide, too many lines, letters the font lacks (tools/english.py)."""
+    if "box" not in entry:  # the selftest's entries
+        return [f"over the {entry['max']} limit"] if len(TOKEN.sub("", en)) > entry.get("max", 999) else []
+    return english.problems(entry, en, setting_widths())
 
 
 def story(synopsis):
@@ -519,7 +533,7 @@ def fit(text, box=None, key=None):
     for line in lines(text):
         print(f"{width(line, entry):5}  {line}")
     bad = problems(entry, text, glossary()) if key else width_problems(entry, text) + stub(text)
-    print(f"limit {entry.get('max') or 'none'}: " + ("; ".join(bad) or "OK"))
+    print(f"limit {limit_label(entry) if entry else 'none'}: " + ("; ".join(bad) or "OK"))
     return 1 if bad else 0
 
 

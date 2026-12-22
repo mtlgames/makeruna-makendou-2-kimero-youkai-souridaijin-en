@@ -90,8 +90,22 @@ if not s then error("warp.lua: no scene " .. tostring(SCENE)) end
 local reached, hits, flag_was = false, 0, nil
 local pages = s.finish and -99 or 0 -- boxes drawn; with `finish`, only those after the fight count
 
+-- English build (4 MiB): is the message's sheet of tiles (tools/english.py) whole in video memory? Every id at $00:F2F3.
+local bad_sheet = false
+local function check_sheet()
+  local id, win = r(0x07FD), r(0x07C9)
+  if emu.read(0x7FD7, prg) ~= 0x0C or (win ~= 0x1F and win ~= 0x26 and win ~= 0x27 and win ~= 0x2C) then return end
+  for i = 0, 0xFFF do
+    if emu.read(0xD000 + i, vram) ~= emu.read(0x200000 + id * 0x1000 + i, prg) then
+      bad_sheet = true
+      return L.log(string.format("BAD SHEET %02X byte %03X f%d", id, i, L.frame))
+    end
+  end
+  L.log(string.format("SHEET %02X ok", id))
+end
+
 local function land(why)
-  if reached then return end
+  if reached or bad_sheet then return end
   reached = L.frame
   L.log(string.format("REACHED %s f%d (%s)", SCENE, L.frame, why))
 end
@@ -182,6 +196,7 @@ end
 -- Message boxes ($07FD = id) and fight calls ($07B7 = id * 2)
 if not s.viewer then
   L.on_exec(0x00F2F3, 0x00F2F3, function()
+    check_sheet()
     if r(0x07FD) == 0 then return end -- blanks the box
     pages = pages + 1
     L.log(string.format("MSG %02X page %d f%d", r(0x07FD), pages, L.frame))
@@ -262,12 +277,17 @@ if s.viewer then
     due = L.frame + 6
   end
   if s.viewer == "messages" then
-    local at = s.own and 0x00F080 or 0x01C168
+    local at = s.own and 0x019FD7 or 0x01C15D -- a few instructions before the call of $00:F000 (docs/skill-gotchas.md)
     L.on_exec(at, at, start)
-    -- $00:F097 and $00:F2EE read the window id and the message id
-    if not s.own then L.on_exec(0x00F097, 0x00F097, function() if k > 0 then w(0x07C9, window_of(list[k])) end end) end
-    L.on_exec(0x00F2EE, 0x00F2EE, function() if k > 0 then w(0x07FD, tonumber(list[k].id, 16)) end end)
-    L.on_exec(0x00F2F3, 0x00F2F3, drawn)
+    local function ids()
+      if k == 0 then return end
+      if not s.own then w(0x07C9, window_of(list[k])) end
+      w(0x07FD, tonumber(list[k].id, 16))
+    end
+    L.on_exec(0x00F080, 0x00F080, ids) -- the English build reads them here, the original at $00:F097 and $00:F2EE
+    L.on_exec(0x00F097, 0x00F097, ids)
+    L.on_exec(0x00F2EE, 0x00F2EE, ids)
+    L.on_exec(0x00F2F3, 0x00F2F3, function() if k > 0 and not due then check_sheet() end; drawn() end)
   elseif s.viewer == "windows" then
     L.on_exec(0x01D0BA, 0x01D0BA, start)
     L.on_exec(0x00F097, 0x00F097, function()

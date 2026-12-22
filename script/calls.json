@@ -134,7 +134,8 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "本目",
-  "en": ""
+  "en": "",
+  "notes": "round number: the English word stands before the figure (C13-C16), so ROUND here and 1 there"
  },
  {
   "id": "C13",
@@ -184,7 +185,7 @@
   "box": "call",
   "jp": "レベルが　になった！",
   "en": "",
-  "notes": "the blank holds the new level"
+  "notes": "the English ends with the level: the game draws the number after it"
  },
  {
   "id": "C1A",
@@ -226,14 +227,16 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "魔剣時間",
-  "en": ""
+  "en": "",
+  "notes": "really ＲＵＳＨ合計 (total of rushes): only versus fights show it, and their font set 06 has other letters in these tiles"
  },
  {
   "id": "C20",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "気",
-  "en": ""
+  "en": "",
+  "notes": "really Ｐ, as in P1 and P2 of the rush total (font set 06, see C1F): the player's number follows"
  },
  {
   "id": "C21",
