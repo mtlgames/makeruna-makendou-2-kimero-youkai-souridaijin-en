@@ -38,12 +38,13 @@ def cell_to_code(cell):
 
 
 def slot_maps(pages, slots):
-    """{code: char} for one scene's font set."""
+    """{code: char} for one scene's font set. The set's own space (□ with the box background, else the clear ■) is "　"."""
     out = {}
     for base, name in zip((0, 0x200, 0x280), slots):
         for cell, ch in ({} if name == "-" else pages[name]).items():  # "-" = page not used
             out[base + (cell if name in ("menu", "staff") else cell_to_code(cell))] = ch
-    return out
+    space = "□" if "□" in out.values() else "■"
+    return {code: "　" if ch == space else ch for code, ch in out.items()}
 
 
 def decode(data, pos, codes):

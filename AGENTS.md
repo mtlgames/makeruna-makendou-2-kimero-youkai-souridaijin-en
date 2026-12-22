@@ -14,7 +14,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Paths
 - Original ROM: `rom/Makeruna! Makendou 2 - Kimero! Youkai Souridaijin (Japan).sfc` (2 MiB LoROM/FastROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). All three via `python -X utf8 tools/skill.py fetch_emu.py <mesen|asar|flips> --version <tag>`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/` (format set in phase 4). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/*.json` (format: `docs/re/text.md` §Script files). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 - First game in the series, same cast: sibling repo `../makeruna-makendou-en` (its `glossary.md` and `docs/re/` are the starting point for names and engine).
 
 ## Rulings

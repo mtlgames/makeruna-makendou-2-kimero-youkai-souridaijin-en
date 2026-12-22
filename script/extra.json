@@ -1,0 +1,65 @@
+[
+ {
+  "id": "M96",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "おまけのおわび",
+  "en": ""
+ },
+ {
+  "id": "M97",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "これでせいいっぱいなんです",
+  "en": ""
+ },
+ {
+  "id": "M98",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "ゆるしてください",
+  "en": ""
+ },
+ {
+  "id": "M99",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "えっ！だめ？",
+  "en": ""
+ },
+ {
+  "id": "M9A",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "そんなこといわないで",
+  "en": ""
+ },
+ {
+  "id": "M9B",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "おねがいしますよ",
+  "en": ""
+ },
+ {
+  "id": "M9C",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "つぎは　ちゃんとしますから",
+  "en": ""
+ },
+ {
+  "id": "M9D",
+  "scene": "extra screen",
+  "box": "win2C",
+  "jp": "やくそくします",
+  "en": ""
+ },
+ {
+  "id": "M9E",
+  "scene": "extra screen end",
+  "box": "win2C",
+  "jp": "もういっかいするなら{nl}すたーと{nl}ここでやめるなら{nl}せれくとを{nl}おしてね",
+  "en": ""
+ }
+]

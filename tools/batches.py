@@ -21,7 +21,7 @@
     python -X utf8 tools/batches.py terms                 names and term families in 2+ batches missing from glossary.md
 
 Copied from the skill's assets/batches.py. Fit the ADAPTER section to this game's text format; the rest is shared.
---selftest exercises the shipped ADAPTER's format ([n], [var], max): refit its fixture or drop it once you fit yours.
+--selftest exercises the shared part with codes of its own ([n], [var]), not this game's ADAPTER.
 Batch TSV: id, speaker, form, limit, JP. Output: work/tl/bNNN.out.tsv, id<TAB>English, every id once, same order
 (or bNNN.out.json, one {"id": "English"} object in the same order).
 """
@@ -39,16 +39,16 @@ SCRIPT = ROOT / "script"
 GLOSSARY = ROOT / "glossary.md"
 MAX_ENTRIES = 150
 STUB = 6  # a multi-line entry's last line shorter than this is an orphaned word
-JAPANESE = re.compile(r"[぀-ヿ一-鿿]")
+JAPANESE = re.compile(r"[぀-ヿ一-鿿ｦ-ﾟ]")  # half-width kana: the title menu's letters
 BLANK = " 　"
 
 # ---- ADAPTER: this game's text format ----
-TOKEN = re.compile(r"\[[^\]\n]*\]")  # control codes and placeholders; must survive translation
-FREE = {"[n]"}  # layout codes the English may place freely; one ending in ":" frees every argument ("{pause:")
-VARIABLE = r"\[var[^\]]*\]"  # a number the game draws: "1st" comes out as "1th"
+TOKEN = re.compile(r"\{[^}\n]*\}")  # control codes and placeholders; must survive translation
+FREE = {"{nl}", "{0094}"}  # layout codes the English may place freely ({0094} = a letter of コンフィグ on the title menu)
+VARIABLE = r"\{800[0-37][^}]*\}"  # a number the game draws: "1st" comes out as "1th"
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text: EN keeps JP's conversions in order
 HONORIFICS = {}  # per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped
-NEWLINE = "\\n"  # how the script writes a line break inside en, e.g. "[nl]"
+NEWLINE = "{nl}"  # how the script writes a line break inside en, e.g. "[nl]"
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)
 LISTS = set()  # box groups whose line breaks separate records (place lists, "NAME LVn" rows): EN keeps JP's line count
@@ -625,7 +625,8 @@ def main(argv):
 
 def _selftest():
     import tempfile
-    global ROOT, TL, SCRIPT, GLOSSARY
+    global ROOT, TL, SCRIPT, GLOSSARY, TOKEN, FREE, VARIABLE
+    TOKEN, FREE, VARIABLE = re.compile(r"\[[^\]\n]*\]"), {"[n]"}, r"\[var[^\]]*\]"  # the fixture's own codes
     with tempfile.TemporaryDirectory() as d:
         ROOT = Path(d)
         TL, SCRIPT, GLOSSARY = ROOT / "work/tl", ROOT / "script", ROOT / "glossary.md"

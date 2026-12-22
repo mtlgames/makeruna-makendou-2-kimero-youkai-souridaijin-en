@@ -18,7 +18,7 @@ def entries(data):
             word = data[BANK + addr + 1 + 2 * k] | data[BANK + addr + 2 + 2 * k] << 8
             tile = word & 0x3FF
             if word == 0:
-                text += "＿"
+                text += "　"
             elif n & 0x80:
                 assert word >> 10 == 0x0E and tile % 4 == 0, f"{addr:04X}: {word:04X}"
                 text += GLYPHS[(tile - 0x54) // 4]
@@ -26,6 +26,12 @@ def entries(data):
                 text += chr(ord("A") + tile - 0x0C)
         out.append((i, addr, 1 + 2 * (n & 0x7F), text))
     return out
+
+
+def encode(text, big):
+    """The tilemap words of entries()' text."""
+    return [0 if ch == "　" else 0x3854 + 4 * GLYPHS.index(ch) if big else 0x300C + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".index(ch)
+            for ch in text]
 
 
 if __name__ == "__main__":

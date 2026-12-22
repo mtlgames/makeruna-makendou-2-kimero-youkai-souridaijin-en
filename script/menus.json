@@ -1,0 +1,962 @@
+[
+ {
+  "id": "W00.00",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "ＬＥＶＥＬ",
+  "en": ""
+ },
+ {
+  "id": "W00.01",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "ＤＥＢＵＧ",
+  "en": ""
+ },
+ {
+  "id": "W00.02",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "Ｋ　ＣＦＧ",
+  "en": ""
+ },
+ {
+  "id": "W00.03",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "Ｓ　ＴＳＴ",
+  "en": ""
+ },
+ {
+  "id": "W00.04",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "Ｓ　ＭＯＤ",
+  "en": ""
+ },
+ {
+  "id": "W00.05",
+  "scene": "window 00",
+  "box": "win00",
+  "jp": "ＥＸＩＴ",
+  "en": ""
+ },
+ {
+  "id": "W01.00",
+  "scene": "window 01",
+  "box": "win01",
+  "jp": "　ＮＡＭＥ　　{8003 0BB5}",
+  "en": ""
+ },
+ {
+  "id": "W01.01",
+  "scene": "window 01",
+  "box": "win01",
+  "jp": "　ＰＯＳＥ　　{8003 0BB2}",
+  "en": ""
+ },
+ {
+  "id": "W01.02",
+  "scene": "window 01",
+  "box": "win01",
+  "jp": "　ＣＯＬＯＲ　{8003 0B98}",
+  "en": ""
+ },
+ {
+  "id": "W02.00",
+  "scene": "window 02, 1D, 1E",
+  "box": "win02",
+  "jp": "ＳＰＵＮＣＨ　{8002 0000}",
+  "en": ""
+ },
+ {
+  "id": "W02.01",
+  "scene": "window 02, 1D, 1E",
+  "box": "win02",
+  "jp": "ＬＰＵＮＣＨ　{8002 0002}",
+  "en": ""
+ },
+ {
+  "id": "W02.02",
+  "scene": "window 02, 1D, 1E",
+  "box": "win02",
+  "jp": "ＳＫＩＣＫ　　{8002 0004}",
+  "en": ""
+ },
+ {
+  "id": "W02.03",
+  "scene": "window 02, 1D, 1E",
+  "box": "win02",
+  "jp": "ＬＫＩＣＫ　　{8002 0006}",
+  "en": ""
+ },
+ {
+  "id": "W02.04",
+  "scene": "window 02, 1D, 1E",
+  "box": "win02",
+  "jp": "ＭＡＧＩＣ　　{8002 0008}",
+  "en": ""
+ },
+ {
+  "id": "W03.00",
+  "scene": "window 03, 04",
+  "box": "win03",
+  "jp": "ＢＧＭ　　　　　　{8003 0B32}",
+  "en": ""
+ },
+ {
+  "id": "W03.01",
+  "scene": "window 03, 04",
+  "box": "win03",
+  "jp": "Ｓ　Ｅ　　　　　　{8003 0B33}",
+  "en": ""
+ },
+ {
+  "id": "W05.00",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ1ＡＮＭ　{8003 0BAB}",
+  "en": ""
+ },
+ {
+  "id": "W05.01",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ1ＮＯ　　{8003 0BB5}",
+  "en": ""
+ },
+ {
+  "id": "W05.02",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ1ＣＯＬ　{8003 0B98}",
+  "en": ""
+ },
+ {
+  "id": "W05.03",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ1ＭＧＣ　{8003 0B9C}",
+  "en": ""
+ },
+ {
+  "id": "W05.04",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ2ＮＯ　　{8003 0BB7}",
+  "en": ""
+ },
+ {
+  "id": "W05.05",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ2ＣＯＬ　{8003 0B9A}",
+  "en": ""
+ },
+ {
+  "id": "W05.06",
+  "scene": "window 05",
+  "box": "win05",
+  "jp": "Ｐ2ＭＧＣ　{8003 0B9E}",
+  "en": ""
+ },
+ {
+  "id": "W06.00",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "キャラ　じぶん",
+  "en": ""
+ },
+ {
+  "id": "W06.01",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "キャラ　てき",
+  "en": ""
+ },
+ {
+  "id": "W06.02",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "ボタンせってい",
+  "en": ""
+ },
+ {
+  "id": "W06.03",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "ハンデ",
+  "en": ""
+ },
+ {
+  "id": "W06.04",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "ｃｏｍなんいど",
+  "en": ""
+ },
+ {
+  "id": "W06.05",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "ステージ",
+  "en": ""
+ },
+ {
+  "id": "W06.06",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "じかん",
+  "en": ""
+ },
+ {
+  "id": "W06.07",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "ｖｓきりかえ",
+  "en": ""
+ },
+ {
+  "id": "W06.08",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "サウンドモード",
+  "en": ""
+ },
+ {
+  "id": "W06.09",
+  "scene": "window 06, 07",
+  "box": "win06",
+  "jp": "おしまい",
+  "en": ""
+ },
+ {
+  "id": "W08.00",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "まけんどう",
+  "en": ""
+ },
+ {
+  "id": "W08.01",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マサッカー",
+  "en": ""
+ },
+ {
+  "id": "W08.02",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マッキー",
+  "en": ""
+ },
+ {
+  "id": "W08.03",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マドンナー",
+  "en": ""
+ },
+ {
+  "id": "W08.04",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マリリン",
+  "en": ""
+ },
+ {
+  "id": "W08.05",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マッチョ",
+  "en": ""
+ },
+ {
+  "id": "W08.06",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マケンカー",
+  "en": ""
+ },
+ {
+  "id": "W08.07",
+  "scene": "window 08, 09",
+  "box": "win08",
+  "jp": "マケンロー",
+  "en": ""
+ },
+ {
+  "id": "W0A.00",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "小パンチ　{8002 0000}",
+  "en": ""
+ },
+ {
+  "id": "W0A.01",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "大パンチ　{8002 0002}",
+  "en": ""
+ },
+ {
+  "id": "W0A.02",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "小キック　{8002 0004}",
+  "en": ""
+ },
+ {
+  "id": "W0A.03",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "大キック　{8002 0006}",
+  "en": ""
+ },
+ {
+  "id": "W0A.04",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "まほう　　{8002 0008}",
+  "en": ""
+ },
+ {
+  "id": "W0A.05",
+  "scene": "window 0A, 19",
+  "box": "win0A",
+  "jp": "おしまい",
+  "en": ""
+ },
+ {
+  "id": "W0B.00",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "小パンチ　{8002 0060}",
+  "en": ""
+ },
+ {
+  "id": "W0B.01",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "大パンチ　{8002 0062}",
+  "en": ""
+ },
+ {
+  "id": "W0B.02",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "小キック　{8002 0064}",
+  "en": ""
+ },
+ {
+  "id": "W0B.03",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "大キック　{8002 0066}",
+  "en": ""
+ },
+ {
+  "id": "W0B.04",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "まほう　　{8002 0068}",
+  "en": ""
+ },
+ {
+  "id": "W0B.05",
+  "scene": "window 0B",
+  "box": "win0B",
+  "jp": "おしまい",
+  "en": ""
+ },
+ {
+  "id": "W0C.00",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "よわい",
+  "en": ""
+ },
+ {
+  "id": "W0C.01",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　１　",
+  "en": ""
+ },
+ {
+  "id": "W0C.02",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　２　",
+  "en": ""
+ },
+ {
+  "id": "W0C.03",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　３　",
+  "en": ""
+ },
+ {
+  "id": "W0C.04",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　４　",
+  "en": ""
+ },
+ {
+  "id": "W0C.05",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　５　",
+  "en": ""
+ },
+ {
+  "id": "W0C.06",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　６　",
+  "en": ""
+ },
+ {
+  "id": "W0C.07",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　７　",
+  "en": ""
+ },
+ {
+  "id": "W0C.08",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "　８　",
+  "en": ""
+ },
+ {
+  "id": "W0C.09",
+  "scene": "window 0C, 0D",
+  "box": "win0C",
+  "jp": "つよい",
+  "en": ""
+ },
+ {
+  "id": "W0E.00",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "まけんどうｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.01",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マサッカーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.02",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マッキー　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.03",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マドンナーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.04",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マリリン　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.05",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マッチョ　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.06",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マケンカーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W0E.07",
+  "scene": "window 0E, 0F",
+  "box": "win0E",
+  "jp": "マケンローｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W10.00",
+  "scene": "window 10, 11, 18",
+  "box": "win10",
+  "jp": "３０",
+  "en": ""
+ },
+ {
+  "id": "W10.01",
+  "scene": "window 10, 11, 18",
+  "box": "win10",
+  "jp": "６０",
+  "en": ""
+ },
+ {
+  "id": "W10.02",
+  "scene": "window 10, 11, 18",
+  "box": "win10",
+  "jp": "９９",
+  "en": ""
+ },
+ {
+  "id": "W10.03",
+  "scene": "window 10, 11, 18",
+  "box": "win10",
+  "jp": "○○",
+  "en": ""
+ },
+ {
+  "id": "W12.00",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "１ｐ　　　　　２ｐ　",
+  "en": ""
+ },
+ {
+  "id": "W12.01",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "　",
+  "en": ""
+ },
+ {
+  "id": "W12.02",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "ｍａｎ　ｖｓ　ｍａｎ",
+  "en": ""
+ },
+ {
+  "id": "W12.03",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "ｍａｎ　ｖｓ　ｃｏｍ",
+  "en": ""
+ },
+ {
+  "id": "W12.04",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "ｃｏｍ　ｖｓ　ｍａｎ",
+  "en": ""
+ },
+ {
+  "id": "W12.05",
+  "scene": "window 12, 13",
+  "box": "win12",
+  "jp": "ｃｏｍ　ｖｓ　ｃｏｍ",
+  "en": ""
+ },
+ {
+  "id": "W14.00",
+  "scene": "window 14, 15, 1B",
+  "box": "win14",
+  "jp": "ステレオ",
+  "en": ""
+ },
+ {
+  "id": "W14.01",
+  "scene": "window 14, 15, 1B",
+  "box": "win14",
+  "jp": "モノラル",
+  "en": ""
+ },
+ {
+  "id": "W16.00",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "ゲームなんいど",
+  "en": ""
+ },
+ {
+  "id": "W16.01",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "じかん",
+  "en": ""
+ },
+ {
+  "id": "W16.02",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "ボタンせってい",
+  "en": ""
+ },
+ {
+  "id": "W16.03",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "サウンドテスト",
+  "en": ""
+ },
+ {
+  "id": "W16.04",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "サウンドモード",
+  "en": ""
+ },
+ {
+  "id": "W16.05",
+  "scene": "window 16",
+  "box": "win16",
+  "jp": "おしまい",
+  "en": ""
+ },
+ {
+  "id": "W17.00",
+  "scene": "window 17, 28, 29",
+  "box": "win17",
+  "jp": "へなちょこモード",
+  "en": ""
+ },
+ {
+  "id": "W17.01",
+  "scene": "window 17, 28, 29",
+  "box": "win17",
+  "jp": "まだまだモード",
+  "en": ""
+ },
+ {
+  "id": "W17.02",
+  "scene": "window 17, 28, 29",
+  "box": "win17",
+  "jp": "ひどいモード",
+  "en": ""
+ },
+ {
+  "id": "W17.03",
+  "scene": "window 17, 28, 29",
+  "box": "win17",
+  "jp": "もうしないモード",
+  "en": ""
+ },
+ {
+  "id": "W1A.00",
+  "scene": "window 1A",
+  "box": "win1A",
+  "jp": "きょく　{8001 0A80}",
+  "en": ""
+ },
+ {
+  "id": "W1A.01",
+  "scene": "window 1A",
+  "box": "win1A",
+  "jp": "ｓｅ　　{8001 0A81}",
+  "en": ""
+ },
+ {
+  "id": "W1C.00",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "なんいど　　{8006}",
+  "en": ""
+ },
+ {
+  "id": "W1C.01",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "じかん　　　{8007}",
+  "en": ""
+ },
+ {
+  "id": "W1C.02",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "ボタン　　　小パンチ{8002 0000}",
+  "en": ""
+ },
+ {
+  "id": "W1C.03",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "　　　　　　大パンチ{8002 0002}",
+  "en": ""
+ },
+ {
+  "id": "W1C.04",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "　　　　　　小キック{8002 0004}",
+  "en": ""
+ },
+ {
+  "id": "W1C.05",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "　　　　　　大キック{8002 0006}",
+  "en": ""
+ },
+ {
+  "id": "W1C.06",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "　　　　　　まほう　{8002 0008}",
+  "en": ""
+ },
+ {
+  "id": "W1C.07",
+  "scene": "window 1C",
+  "box": "win1C",
+  "jp": "サウンド　　{8008}",
+  "en": ""
+ },
+ {
+  "id": "W20.00",
+  "scene": "window 20",
+  "box": "win20",
+  "jp": "〈ｽﾄｰﾘｰﾓｰﾄﾞ〉",
+  "en": ""
+ },
+ {
+  "id": "W20.01",
+  "scene": "window 20",
+  "box": "win20",
+  "jp": "〈ﾀｲｾﾝ　ﾓｰﾄﾞ〉",
+  "en": ""
+ },
+ {
+  "id": "W20.02",
+  "scene": "window 20",
+  "box": "win20",
+  "jp": "〈ｺ{0094}ﾌｨｸﾞﾓｰﾄﾞ〉",
+  "en": "",
+  "notes": "reads コンフィグモード"
+ },
+ {
+  "id": "W21.00",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "まけんどう",
+  "en": ""
+ },
+ {
+  "id": "W21.01",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マサッカー",
+  "en": ""
+ },
+ {
+  "id": "W21.02",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マッキー",
+  "en": ""
+ },
+ {
+  "id": "W21.03",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マドンナー",
+  "en": ""
+ },
+ {
+  "id": "W21.04",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マリリン",
+  "en": ""
+ },
+ {
+  "id": "W21.05",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マッチョ",
+  "en": ""
+ },
+ {
+  "id": "W21.06",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マケンカー",
+  "en": ""
+ },
+ {
+  "id": "W21.07",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マケンロー",
+  "en": ""
+ },
+ {
+  "id": "W21.08",
+  "scene": "window 21, 22",
+  "box": "win21",
+  "jp": "マケンポー",
+  "en": ""
+ },
+ {
+  "id": "W23.00",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "まけんどうｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.01",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マサッカーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.02",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マッキー　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.03",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マドンナーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.04",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マリリン　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.05",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マッチョ　ｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.06",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マケンカーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.07",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マケンローｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W23.08",
+  "scene": "window 23, 24",
+  "box": "win23",
+  "jp": "マケンポーｓｔ",
+  "en": ""
+ },
+ {
+  "id": "W25.00",
+  "scene": "window 25",
+  "box": "win25",
+  "jp": "©1995　ＤＡＴＡＭ　ＰＯＬＹＳＴＡＲ",
+  "en": ""
+ },
+ {
+  "id": "W2B.00",
+  "scene": "window 2B",
+  "box": "win2B",
+  "jp": "ＤＩＳＰ　ＤＥＢＵＧ　ＭＯＤＥ",
+  "en": ""
+ },
+ {
+  "id": "W2B.01",
+  "scene": "window 2B",
+  "box": "win2B",
+  "jp": "ＤＩＳＰ　ＮＯ　　　　{8003 0AB5}",
+  "en": ""
+ },
+ {
+  "id": "V8006.0",
+  "scene": "window 1C, difficulty now set",
+  "box": "value8006",
+  "jp": "へなちょこ",
+  "en": ""
+ },
+ {
+  "id": "V8006.1",
+  "scene": "window 1C, difficulty now set",
+  "box": "value8006",
+  "jp": "まだまだ",
+  "en": ""
+ },
+ {
+  "id": "V8006.2",
+  "scene": "window 1C, difficulty now set",
+  "box": "value8006",
+  "jp": "ひどい",
+  "en": ""
+ },
+ {
+  "id": "V8006.3",
+  "scene": "window 1C, difficulty now set",
+  "box": "value8006",
+  "jp": "もうしない",
+  "en": ""
+ },
+ {
+  "id": "V8007.0",
+  "scene": "window 1C, time now set",
+  "box": "value8007",
+  "jp": "３０",
+  "en": ""
+ },
+ {
+  "id": "V8007.1",
+  "scene": "window 1C, time now set",
+  "box": "value8007",
+  "jp": "６０",
+  "en": ""
+ },
+ {
+  "id": "V8007.2",
+  "scene": "window 1C, time now set",
+  "box": "value8007",
+  "jp": "９９",
+  "en": ""
+ },
+ {
+  "id": "V8007.3",
+  "scene": "window 1C, time now set",
+  "box": "value8007",
+  "jp": "○{4068}",
+  "en": ""
+ },
+ {
+  "id": "V8008.0",
+  "scene": "window 1C, sound now set",
+  "box": "value8008",
+  "jp": "ステレオ",
+  "en": ""
+ },
+ {
+  "id": "V8008.1",
+  "scene": "window 1C, sound now set",
+  "box": "value8008",
+  "jp": "モノラル",
+  "en": ""
+ }
+]

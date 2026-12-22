@@ -1,13 +1,31 @@
 # Text
 
-Four text systems, all in banks `$02` and `$05`, all 16-bit BG3 tile codes, no compression. File offset = `(bank & 7F) * 8000 + (addr - 8000)`.
+Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, no compression. File offset = `(bank & 7F) * 8000 + (addr - 8000)`.
 
 | System | Table | Count | Tool |
 |---|---|---|---|
 | Message boxes (story, fight quotes, intro, ending, staff roll) | `$02:CB1F` | 159 | `tools/msgtext.py`, `docs/re/strings.tsv` |
 | Menu windows | `$02:C000` | 45 | `tools/windows.py` |
+| Settings shown in the config window | `$00:F65A`, `$00:F6E1`, `$00:F731` | 10 | `VALUES` in `tools/repack.py` |
 | Fight names and judge's calls | `$85:8028` | 34 | `tools/battletext.py` |
 | HUD, PUSH START, `©1995` | Latin already | | |
+
+`tools/textscan.py` looks for more text of these shapes in the whole ROM: every hit outside the ranges was read (2026-12-23), all tile lists or picture data. It can't see strings of 1-2 letters or letters built by code.
+
+## Script files
+
+`script/*.json`, written once by `tools/extract.py` (it never touches a file that exists). `build.py` puts `en` in, or `jp` while `en` is empty. `tests/test_extract.py` proves that `jp` gives the dump's bytes back and that every byte of the text ranges has an owner.
+
+| Id | File | What |
+|---|---|---|
+| `M00`-`M9E` | `quotes`, `scene0`-`sceneD`, `extra` | message by hex id |
+| `W08.03` | `menus` | item 03 of the list first used by window 08 (`scene` names all its windows) |
+| `V8006.1` | `menus` | setting 1 printed by menu code 8006 |
+| `C17` | `calls` | fight name or call by hex id |
+
+- `{nl}` = next row. `　` = the font's blank cell. `■` = the other, see-through blank. `{8002 0060}` = a menu code with its operand. `{0094}` = a tile with no letter of its own.
+- `dup` = the id of the full text when a box fills up in steps: those messages stay in one batch and share their rows.
+- `box` names what limits the text: `winNN` = window id, `quote` = fight quote box, `call`, `name`, `value8006`-`value8008`. No `max` yet: phase 5 measures the boxes.
 
 ## Message boxes - verified
 
@@ -29,8 +47,17 @@ Four text systems, all in banks `$02` and `$05`, all 16-bit BG3 tile codes, no c
 ## Menu windows - verified
 
 - Window table entry, 8 bytes: `[tilemap offset: 2][width][height][address: 2][text address: 2]`. The middle address (`C178`, `C168`) is probably the frame (guess). Text header, 8 bytes: start, column step, row step (words), `columns-1`, `rows-1`; then per item `[length][00]` and codes = 8x8 tile numbers.
-- Codes `8000`-`8003` + operand word (not counted in the length) print a number from that WRAM address. `8004` / `8005` = dakuten / handakuten on the row above. `8006` / `8007` print the current difficulty / time (config screen, id 1C).
-- Font: set 02, tiles from `0C3A00`. A-Z, 0-9 and lowercase stand-ins are there already.
+- Codes `8000`-`8003` + operand word (not counted in the length) print a number from that WRAM address. `8004` / `8005` = dakuten / handakuten on the row above. Handlers: jump table `$00:F41F`, 9 entries. `8002` prints the letter of the button set there (`$00:F4CD`, tiles in the table at `$00:F50E`).
+- `8006` / `8007` / `8008` print the difficulty / time / sound now set (config window 1C). Their words are in bank `$00`, in fixed slots of tile codes, `0001` = blank:
+
+| Code | Handler | Words | Slot | Loop draws |
+|---|---|---|---|---|
+| 8006 | `$00:F5F5`, setting `$078A` | `$00:F65A`: へなちょこ, まだまだ, ひどい, もうしない | 7 codes (stride `ADC #$0E`) | 5 letters (`$F60D`), 8004 not counted |
+| 8007 | `$00:F692`, setting `$0788` | `$00:F6E1`: 30, 60, 99, ∞ | 2 codes | 2 |
+| 8008 | `$00:F6F1`, setting `$7F:001F` | `$00:F731`: ステレオ, モノラル | 4 codes | 4 (`$F70A`) |
+
+- Longer English needs those three routines changed (stride, letter count, address); the bank's free tail starts at `$00:F741`, not trapped yet.
+- Font: set 02, tiles from `0C3A00`. A-Z and 0-9 are there twice: see-through (02-25) and on the panel (6B-83: 0-9 and A B C E L M N O P R S T V X Y only; `tbl/jp.tbl` writes them as fullwidth digits and small letters). The panel set lacks D F G H I J K Q U W Z.
 - Windows 00-05, 2B: Latin debug menus (level debug, key config, sound test, animation test), reachable by a debug flag. Leave them.
 - Windows 1F, 26, 27, 2A, 2C are message boxes: their text header stops at byte +6, so it is 7 bytes.
 - Item lists run `$02:C198`-`$02:CB1F` back to back, 26 lists for 45 windows. Two more, `$02:C578` (140 bytes, fighter names) and `$02:C864` (64 bytes), are pointed at by nothing: `tools/repack.py` keeps them, drop them if room runs out.

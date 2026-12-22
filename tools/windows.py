@@ -1,4 +1,7 @@
 """List the menu windows of the table at $02:C000 with their items (8x8 menu font, docs/re/text.md)."""
+import re
+import unicodedata
+
 from msgtext import BANK, load_pages, rom
 
 TABLE, COUNT = 0x014000, 45
@@ -38,16 +41,35 @@ def windows(data):
     return out
 
 
-def show(words, menu):
-    out, skip = "", False
-    for c in words:
-        out += f"{{{c:04X}}}" if skip or c not in menu and c not in (0x8004, 0x8005) else menu.get(c) or "゛゜"[c - 0x8004]
-        skip = c in NUMBER
+def item_text(words, menu):
+    """One item as script text: か + 8004 reads が, a letter with no such form keeps ﾞ / ﾟ; "{8002 0060}" = the number at 0060."""
+    out, at = "", 0
+    while at < len(words):
+        c, at = words[at], at + 1
+        if c in NUMBER:
+            out, at = f"{out}{{{c:04X} {words[at]:04X}}}", at + 1
+        else:
+            out += {0x8004: "\u3099", 0x8005: "\u309a"}.get(c) or menu.get(c) or f"{{{c:04X}}}"
+    return unicodedata.normalize("NFC", out).replace("\u3099", "ﾞ").replace("\u309a", "ﾟ")
+
+
+def item_words(text, menu):
+    """The codes of item_text()'s text; KeyError on a character the menu font lacks."""
+    back = {ch: code for code, ch in menu.items()} | dict.fromkeys("\u3099ﾞ", 0x8004) | dict.fromkeys("\u309aﾟ", 0x8005)
+    out = []
+    for code, ch in re.findall(r"\{([^}]*)\}|(.)", unicodedata.normalize("NFD", text)):
+        out += [int(c, 16) for c in code.split()] if code else [back[ch]]
     return out
 
 
+def menu_font(items):
+    """{tile: char} for one list. Its space "　" is the panel's tile 1, or the clear tile 0 in lists that use no tile 1."""
+    space = 1 if items is None or any(1 in it for it in items) else 0
+    return load_pages()["menu"] | {space: "　"}
+
+
 if __name__ == "__main__":
-    R, menu = rom(), load_pages()["menu"]
+    R = rom()
     seen = {}
     for i, pos, wd, ht, text, items in windows(R):
         head = f"{i:02X} at {pos:04X} {wd}x{ht} {text:04X}"
@@ -57,4 +79,4 @@ if __name__ == "__main__":
             print(head, f"= window {seen[text]:02X}")
         else:
             seen[text] = i
-            print(head, f"ends {items_at(R, text)[1] - BANK:04X}", " | ".join(show(it, menu) for it in items))
+            print(head, f"ends {items_at(R, text)[1] - BANK:04X}", " | ".join(item_text(it, menu_font(items)) for it in items))

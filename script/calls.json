@@ -1,0 +1,245 @@
+[
+ {
+  "id": "C00",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MAKENDO",
+  "en": ""
+ },
+ {
+  "id": "C01",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MASOCCER",
+  "en": ""
+ },
+ {
+  "id": "C02",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MAKKEY",
+  "en": ""
+ },
+ {
+  "id": "C03",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MADONNA",
+  "en": ""
+ },
+ {
+  "id": "C04",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "GAREKKY",
+  "en": ""
+ },
+ {
+  "id": "C05",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MARIRIN",
+  "en": ""
+ },
+ {
+  "id": "C06",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MACHO",
+  "en": ""
+ },
+ {
+  "id": "C07",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MAKENKA",
+  "en": ""
+ },
+ {
+  "id": "C08",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MAKENRO",
+  "en": ""
+ },
+ {
+  "id": "C09",
+  "scene": "fight, 8x8 name",
+  "box": "name",
+  "jp": "MAKENPO",
+  "en": ""
+ },
+ {
+  "id": "C0A",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "一本！　",
+  "en": ""
+ },
+ {
+  "id": "C0B",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "引き分け",
+  "en": ""
+ },
+ {
+  "id": "C0C",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "　完　勝",
+  "en": "",
+  "notes": "完勝, spread over 4 cells"
+ },
+ {
+  "id": "C0D",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "　　　　　　　",
+  "en": ""
+ },
+ {
+  "id": "C0E",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "時　間",
+  "en": "",
+  "notes": "時間, spread over 3 cells"
+ },
+ {
+  "id": "C0F",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "元　気",
+  "en": "",
+  "notes": "元気, spread over 3 cells"
+ },
+ {
+  "id": "C10",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "魔剣気",
+  "en": ""
+ },
+ {
+  "id": "C11",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "合　計",
+  "en": "",
+  "notes": "合計, spread over 3 cells"
+ },
+ {
+  "id": "C12",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "本目",
+  "en": ""
+ },
+ {
+  "id": "C13",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "一",
+  "en": ""
+ },
+ {
+  "id": "C14",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "二",
+  "en": ""
+ },
+ {
+  "id": "C15",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "三",
+  "en": ""
+ },
+ {
+  "id": "C16",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "四",
+  "en": ""
+ },
+ {
+  "id": "C17",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "勝負！",
+  "en": ""
+ },
+ {
+  "id": "C18",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "レベルＵＰ！",
+  "en": ""
+ },
+ {
+  "id": "C19",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "レベルが　になった！",
+  "en": "",
+  "notes": "the blank holds the new level"
+ },
+ {
+  "id": "C1A",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "元気がＵＰした！",
+  "en": ""
+ },
+ {
+  "id": "C1B",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "魔剣気がＵＰした！",
+  "en": ""
+ },
+ {
+  "id": "C1C",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "防御力がＵＰした！",
+  "en": ""
+ },
+ {
+  "id": "C1D",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "まった！",
+  "en": ""
+ },
+ {
+  "id": "C1E",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "乱入者だ！",
+  "en": ""
+ },
+ {
+  "id": "C1F",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "魔剣時間",
+  "en": ""
+ },
+ {
+  "id": "C20",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "気",
+  "en": ""
+ },
+ {
+  "id": "C21",
+  "scene": "fight, 16x16 letters",
+  "box": "call",
+  "jp": "　　　　　　　　　　",
+  "en": ""
+ }
+]

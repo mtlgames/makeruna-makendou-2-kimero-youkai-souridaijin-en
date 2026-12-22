@@ -1,5 +1,5 @@
 id	addr	bytes	fonts	where	jp
-00	CC5D	8	kana	blank; scene A	□□
+00	CC5D	8	kana	blank; scene A	　　
 01	CC6D	50	kana,c0	before fight 1 f0	ワーイ！Ｊリーグだぁー！{nl}パフーッ！パフーッ！
 02	CC9F	48	kana,c0	before fight 2 f0	ねえねえ。変なおじさん。{nl}タコやきたべるー？
 03	CCCF	44	kana,c0	before fight 3 f0	ドロさん。私・・・。{nl}おなかすいたァー！
@@ -85,7 +85,7 @@ id	addr	bytes	fonts	where	jp
 53	DDEF	68	kana,c6	versus win f6	どうかしら。あたしの{nl}技の味は？ちょっと{nl}ハードすぎたかしらん。
 54	DE33	58	kana,s1	scene 1	妖怪総理大臣・・・{nl}決定トーナメント！？{nl}い・や・だ！
 55	DE6D	64	kana,s1	scene 1	こらーっ！まちなさい！{nl}光ーっ！おぼえてなさいよ{nl}ドロさん！
-56	DEAD	24	intro	scene 0	■妖怪総理大臣・・・
+56	DEAD	24	intro	scene 0	　妖怪総理大臣・・・
 57	DEC5	44	intro	scene 0	それは、日本妖怪の頂点に{nl}君臨する妖怪。
 58	DEF1	46	intro	scene 0	魔界を統括し人間界との{nl}パイプ役を勤める。
 59	DF1F	66	intro	scene 0	だが今、人間に対し悪意を{nl}抱く者が、総理の座を{nl}ねらっていた。
@@ -131,30 +131,30 @@ id	addr	bytes	fonts	where	jp
 81	E737	54	kana,s5	scene A	ひょ、ひょっとして・・・{nl}おねーちゃんが最終ボス？
 82	E76D	48	kana,s5	scene A	私を妖怪といっしょに{nl}するなぁーーーーっ！！
 83	E79D	22	kana,s5	scene A	ひぇーーーーっ！！
-84	CC65	8	intro	scene 0; scene C; scene D; scene E	■■
-85	E7B3	18	ending	scene C; scene E	■■■ところで
-86	E7C5	42	ending	scene C; scene E	■■新総理となった{nl}■■光の初仕事は、
+84	CC65	8	intro	scene 0; scene C; scene D; scene E	　　
+85	E7B3	18	ending	scene C; scene E	　　　ところで
+86	E7C5	42	ending	scene C; scene E	　　新総理となった{nl}　　光の初仕事は、
 87	E7EF	66	ending	scene C; scene E	「妖怪さんと人間さんは、{nl}友達だ」法の施行だった{nl}・・・とさ。
-88	E831	58	staff	scene D	ＭＡＫＥＲＵＮＡ！ＭＡＫＥＮＤＯ2■ＡＬＬ■ＳＴＡＦＦ
-89	E86B	88	staff	scene D	■■■■ＥＸＥＣＴＩＶＥ■ＰＲＯＤＵＣＥＲ{nl}■■■■■■■■ＹＵＫＩＯ■ＫＡＫＥＨＩ
-8A	E8C3	74	staff	scene D	■■■■ＰＲＯＤＵＣＥＲ{nl}■■■■■■■■ＫＡＮＡＹＡＭＡ■68000
-8B	E90D	88	staff	scene D	■■■■ＣＨＡＲＡＣＴＥＲ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■■■ＡＮＯ■ＳＨＩＭＩＺＵ
-8C	E965	110	staff	scene D	■■■ＰＲＯＧＲＡＭＥＲ{nl}■■■■■■■ＮＩＣＥ■ＧＵＹ{nl}■■■■■■■ＨＩＲＯＳＨＩ■ＴＡＫＡＨＡＳＨＩ
-8D	E9D3	102	staff	scene D	■■■ＣＧ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■ＫＯＴＡＲＯ{nl}■■■■■■ＫＹＯＫＯ■ＹＯＳＨＩＮＡＧＡ
-8E	EA39	96	staff	scene D	■■■■■ＡＳＳＩＳＴＡＮＴ■ＰＬＡＮＮＥＲ{nl}■■■■■■■■■ＭＯＭＩＩ■ＫＵＳＡＫＡＢＥ
-8F	EA99	90	staff	scene D	■■■■■■■ＳＯＵＮＤ■ＤＥＳＩＧＮＥＲ{nl}■■■■■■■■■■■ＯＰＵＳ■ＣＯＲＰ.
-90	EAF3	274	staff	scene D	ＣＡＳＴ{nl}■■■■ＭＡＫＥＮＤＯ■■■ＭＩＫＡ■ＫＡＮＡＩ{nl}■■■■ＭＡＫＥＮＲＯ■■■ＭＩＫＡ■ＫＡＮＡＩ{nl}■■■■ＭＡＤＯＮＮＡ■■■ＣＨＩＬＤ■ＡＫＩＥ{nl}■■■■ＭＡＲＩＲＩＮ■■■ＢＵＮＮＹ■ＴＯＭＩＫＡＷＡ{nl}■■■■ＭＡＳＯＣＣＥＲ■■ＫＯＩＣＨＩ■ＩＷＡＴＡ
-91	EC05	250	staff	scene D	ＣＡＳＴ{nl}■■■■ＭＡＫＫＥＹ■■■■ＴＡＤ{nl}■■■■ＭＡＣＨＯ■■■■■ＡＤＵＬＴ■ＡＫＩＯ{nl}■■■■ＭＡＫＥＮＰＯ■■■ＡＤＵＬＴ■ＡＫＩＯ{nl}■■■■ＭＡＫＥＮＫＡ■■■ＦＵＪＩＯ■ＷＡＴＡＲＩ{nl}■■■■ＪＵＤＧＥ■■■■■ＪＵＮ■ＥＮＯＫＩ
-92	ECFF	126	staff	scene D	■■■■ＴＥＳＴ■ＰＬＡＹＥＲ{nl}■■■■■■■■ＪＵＮＩＣＨＩ■ＳＡＴＯ{nl}■■■■■■■■ＣＯＮＧＡ■ＭＡＮ(ＦＵＰＡＣ)
-93	ED7D	180	staff	scene D	■■ＳＰＥＣＩＡＬ■ＴＨＡＮＫＳ{nl}■■■■■■ＴＯＭＯ■ＡＯＫＩ{nl}■■■■■■ＭＩＹＵＫＩ■ＴＡＫＡＤＡ{nl}■■■■■■ＰＡＣ(ＦＵＰＡＣ){nl}■■■■■■ＰＥＡＣＨ(ＦＵＰＡＣ)
-94	EE31	168	staff	scene D	■■ＳＰＥＣＩＡＬ■ＴＨＡＮＫＳ{nl}■■■■■■ＳＵＣＣＥＳＳ■ＣＯＲＰ.{nl}■■■■■■ＡＫＩＲＡ■ＫＩＴＡＺＡＷＡ{nl}■■■■■■ＡＮＤ■ＭＡＮＹ■ＯＴＨＥＲＳ・・・
-95	EED9	110	staff	scene D	■■ＴＨＡＮＫ■ＹＯＵ■ＦＯＲ■ＰＬＡＹＩＮＧ{nl}■■ＳＥＥ■ＹＯＵ■ＮＥＸＴ■ＧＡＭＥ{nl}■■ＴＨＥ■ＥＮＤ
+88	E831	58	staff	scene D	ＭＡＫＥＲＵＮＡ！ＭＡＫＥＮＤＯ2　ＡＬＬ　ＳＴＡＦＦ
+89	E86B	88	staff	scene D	　　　　ＥＸＥＣＴＩＶＥ　ＰＲＯＤＵＣＥＲ{nl}　　　　　　　　ＹＵＫＩＯ　ＫＡＫＥＨＩ
+8A	E8C3	74	staff	scene D	　　　　ＰＲＯＤＵＣＥＲ{nl}　　　　　　　　ＫＡＮＡＹＡＭＡ　68000
+8B	E90D	88	staff	scene D	　　　　ＣＨＡＲＡＣＴＥＲ　ＤＥＳＩＧＮＥＲ{nl}　　　　　　　　ＡＮＯ　ＳＨＩＭＩＺＵ
+8C	E965	110	staff	scene D	　　　ＰＲＯＧＲＡＭＥＲ{nl}　　　　　　　ＮＩＣＥ　ＧＵＹ{nl}　　　　　　　ＨＩＲＯＳＨＩ　ＴＡＫＡＨＡＳＨＩ
+8D	E9D3	102	staff	scene D	　　　ＣＧ　ＤＥＳＩＧＮＥＲ{nl}　　　　　　ＫＯＴＡＲＯ{nl}　　　　　　ＫＹＯＫＯ　ＹＯＳＨＩＮＡＧＡ
+8E	EA39	96	staff	scene D	　　　　　ＡＳＳＩＳＴＡＮＴ　ＰＬＡＮＮＥＲ{nl}　　　　　　　　　ＭＯＭＩＩ　ＫＵＳＡＫＡＢＥ
+8F	EA99	90	staff	scene D	　　　　　　　ＳＯＵＮＤ　ＤＥＳＩＧＮＥＲ{nl}　　　　　　　　　　　ＯＰＵＳ　ＣＯＲＰ.
+90	EAF3	274	staff	scene D	ＣＡＳＴ{nl}　　　　ＭＡＫＥＮＤＯ　　　ＭＩＫＡ　ＫＡＮＡＩ{nl}　　　　ＭＡＫＥＮＲＯ　　　ＭＩＫＡ　ＫＡＮＡＩ{nl}　　　　ＭＡＤＯＮＮＡ　　　ＣＨＩＬＤ　ＡＫＩＥ{nl}　　　　ＭＡＲＩＲＩＮ　　　ＢＵＮＮＹ　ＴＯＭＩＫＡＷＡ{nl}　　　　ＭＡＳＯＣＣＥＲ　　ＫＯＩＣＨＩ　ＩＷＡＴＡ
+91	EC05	250	staff	scene D	ＣＡＳＴ{nl}　　　　ＭＡＫＫＥＹ　　　　ＴＡＤ{nl}　　　　ＭＡＣＨＯ　　　　　ＡＤＵＬＴ　ＡＫＩＯ{nl}　　　　ＭＡＫＥＮＰＯ　　　ＡＤＵＬＴ　ＡＫＩＯ{nl}　　　　ＭＡＫＥＮＫＡ　　　ＦＵＪＩＯ　ＷＡＴＡＲＩ{nl}　　　　ＪＵＤＧＥ　　　　　ＪＵＮ　ＥＮＯＫＩ
+92	ECFF	126	staff	scene D	　　　　ＴＥＳＴ　ＰＬＡＹＥＲ{nl}　　　　　　　　ＪＵＮＩＣＨＩ　ＳＡＴＯ{nl}　　　　　　　　ＣＯＮＧＡ　ＭＡＮ(ＦＵＰＡＣ)
+93	ED7D	180	staff	scene D	　　ＳＰＥＣＩＡＬ　ＴＨＡＮＫＳ{nl}　　　　　　ＴＯＭＯ　ＡＯＫＩ{nl}　　　　　　ＭＩＹＵＫＩ　ＴＡＫＡＤＡ{nl}　　　　　　ＰＡＣ(ＦＵＰＡＣ){nl}　　　　　　ＰＥＡＣＨ(ＦＵＰＡＣ)
+94	EE31	168	staff	scene D	　　ＳＰＥＣＩＡＬ　ＴＨＡＮＫＳ{nl}　　　　　　ＳＵＣＣＥＳＳ　ＣＯＲＰ.{nl}　　　　　　ＡＫＩＲＡ　ＫＩＴＡＺＡＷＡ{nl}　　　　　　ＡＮＤ　ＭＡＮＹ　ＯＴＨＥＲＳ・・・
+95	EED9	110	staff	scene D	　　ＴＨＡＮＫ　ＹＯＵ　ＦＯＲ　ＰＬＡＹＩＮＧ{nl}　　ＳＥＥ　ＹＯＵ　ＮＥＸＴ　ＧＡＭＥ{nl}　　ＴＨＥ　ＥＮＤ
 96	EF47	18	kana	extra screen	おまけのおわび
 97	EF59	30	kana	extra screen	これでせいいっぱいなんです
 98	EF77	20	kana	extra screen	ゆるしてください
 99	EF8B	16	kana	extra screen	えっ！だめ？
 9A	EF9B	24	kana	extra screen	そんなこといわないで
 9B	EFB3	20	kana	extra screen	おねがいしますよ
-9C	EFC7	30	kana	extra screen	つぎは□ちゃんとしますから
+9C	EFC7	30	kana	extra screen	つぎは　ちゃんとしますから
 9D	EFE5	18	kana	extra screen	やくそくします
 9E	EFF7	74	kana	extra screen end	もういっかいするなら{nl}すたーと{nl}ここでやめるなら{nl}せれくとを{nl}おしてね

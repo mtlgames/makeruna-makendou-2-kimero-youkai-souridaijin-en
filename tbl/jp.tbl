@@ -95,9 +95,14 @@
 30 せたちつてとなひへほまもよりわん
 40 っょウオカキクケコサシスタチテト
 50 ナノハフホマムモラリルレロンィッ
-60 ゛゜ー＜＞Ⓟ小大○ャョ①②③④⑤
-70 ⑥⑦⑧⑨⑩ａｂｃｅｌｍｎｏｐｒｓ
-80 ｔｖｘｙふ┌─│〈〉ｽﾄｰﾘﾓだ
+# 6B-83: capitals and digits with the panel's background (02-25 have none). 8A-97: title menu, no background; tile 94 is
+# a second ン, 98 a second ゛ that nothing uses.
+60 ゛゜ー＜＞Ⓟ小大○ャョ０１２３４
+70 ５６７８９ａｂｃｅｌｍｎｏｐｒｓ
+80 ｔｖｘｙふ┌─│〈〉ｽﾄｰﾘﾓﾀ
+90 ｲｾﾝｺ
+95 ﾌｨｸ
+99 ©
 @staff 0C6690 8x8, tile = code (font set 2A)
 00 ■0123456789ＡＢＣＤＥ
 10 ＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵ

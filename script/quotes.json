@@ -1,0 +1,521 @@
+[
+ {
+  "id": "M00",
+  "scene": "blank; scene A",
+  "box": "quote",
+  "jp": "　　",
+  "en": ""
+ },
+ {
+  "id": "M01",
+  "scene": "before fight 1 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "ワーイ！Ｊリーグだぁー！{nl}パフーッ！パフーッ！",
+  "en": ""
+ },
+ {
+  "id": "M02",
+  "scene": "before fight 2 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "ねえねえ。変なおじさん。{nl}タコやきたべるー？",
+  "en": ""
+ },
+ {
+  "id": "M03",
+  "scene": "before fight 3 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "ドロさん。私・・・。{nl}おなかすいたァー！",
+  "en": ""
+ },
+ {
+  "id": "M04",
+  "scene": "before fight 4 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "かっちょいー！ねえねえ{nl}ドロさん。このおっきい{nl}ロボットのおもちゃ{nl}もらってもいいー？",
+  "en": ""
+ },
+ {
+  "id": "M05",
+  "scene": "before fight 5 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "わぁーっ！きれーな{nl}ゆうやけー！！",
+  "en": ""
+ },
+ {
+  "id": "M06",
+  "scene": "before fight 6 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "ひょっとして？おじさん{nl}オカマさん？",
+  "en": ""
+ },
+ {
+  "id": "M07",
+  "scene": "before fight 7 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "わーい！遊園地だァー！{nl}あとでジェットコースター{nl}のーろおっと！",
+  "en": ""
+ },
+ {
+  "id": "M08",
+  "scene": "before fight 8 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "すっげー！このお城、空に{nl}うかんでるー。{nl}かっちょいー！！",
+  "en": ""
+ },
+ {
+  "id": "M09",
+  "scene": "before fight 9 f0; versus 1P f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "悪い妖怪には、ぜったいに{nl}負けないからね！",
+  "en": ""
+ },
+ {
+  "id": "M0A",
+  "scene": "before fight 9 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "あー！ムシしたなー！！",
+  "en": ""
+ },
+ {
+  "id": "M0B",
+  "scene": "versus 2P f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "私はダレの挑戦でも{nl}受けるのだ！",
+  "en": ""
+ },
+ {
+  "id": "M0C",
+  "scene": "won fight 1 f0; versus win f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "わはははは・・・。{nl}正義は勝つのだ！",
+  "en": ""
+ },
+ {
+  "id": "M0D",
+  "scene": "continue? f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "このまま負けたく{nl}ないよーっ！",
+  "en": ""
+ },
+ {
+  "id": "M0E",
+  "scene": "continue: yes f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "こんどは、負けない{nl}からねーっ！！",
+  "en": ""
+ },
+ {
+  "id": "M0F",
+  "scene": "continue: no f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "もうしなァーい！",
+  "en": ""
+ },
+ {
+  "id": "M10",
+  "scene": "before fight 1 f1",
+  "speaker": "Masoccer",
+  "box": "quote",
+  "jp": "妖怪総理大臣の座は、{nl}このオレが、かならず{nl}ゲットしてみせるぜ！",
+  "en": ""
+ },
+ {
+  "id": "M11",
+  "scene": "before fight 1 f1",
+  "speaker": "Masoccer",
+  "box": "quote",
+  "jp": "オレの話を、きけぇーっ！",
+  "en": ""
+ },
+ {
+  "id": "M12",
+  "scene": "versus 1P f1",
+  "speaker": "Masoccer",
+  "box": "quote",
+  "jp": "オレのスーパーシュートで{nl}あの世までふっとびな！",
+  "en": ""
+ },
+ {
+  "id": "M13",
+  "scene": "versus 2P f1",
+  "speaker": "Masoccer",
+  "box": "quote",
+  "jp": "フィールドの魔術師とは{nl}オレの事さ！",
+  "en": ""
+ },
+ {
+  "id": "M14",
+  "scene": "lost fight 1 f1; versus win f1",
+  "speaker": "Masoccer",
+  "box": "quote",
+  "jp": "みたか！これが{nl}エースストライカーの{nl}スーパーシュートだ！",
+  "en": ""
+ },
+ {
+  "id": "M15",
+  "scene": "before fight 2 f2; versus 2P f2",
+  "speaker": "Makkey",
+  "box": "quote",
+  "jp": "ワイが日本一のギャグ王{nl}マッキー様や。{nl}お笑いの恐さと面白さを{nl}たっぷりと教えたるでぇ！",
+  "en": ""
+ },
+ {
+  "id": "M16",
+  "scene": "before fight 2 f2",
+  "speaker": "Makkey",
+  "box": "quote",
+  "jp": "おお！こりゃすまんな{nl}・・・って{nl}人の話をきけ！ボケー！！",
+  "en": ""
+ },
+ {
+  "id": "M17",
+  "scene": "versus 1P f2",
+  "speaker": "Makkey",
+  "box": "quote",
+  "jp": "ワイのお笑いは・・・{nl}きっついでぇ！",
+  "en": ""
+ },
+ {
+  "id": "M18",
+  "scene": "lost fight 2 f2; versus win f2",
+  "speaker": "Makkey",
+  "box": "quote",
+  "jp": "お笑いを、なめたら{nl}あかんでぇー！",
+  "en": ""
+ },
+ {
+  "id": "M19",
+  "scene": "before fight 3 f3; versus 2P f3",
+  "speaker": "Madonna",
+  "box": "quote",
+  "jp": "私は・・・美しい・・・。{nl}そして美しいものがすき。{nl}だから、あなたも美しく{nl}してあげる。血の色で{nl}そめてさしあげるわ。",
+  "en": ""
+ },
+ {
+  "id": "M1A",
+  "scene": "before fight 3 f3",
+  "speaker": "Madonna",
+  "box": "quote",
+  "jp": "・・・おねがいだから{nl}人の話をきいてね・・・。",
+  "en": ""
+ },
+ {
+  "id": "M1B",
+  "scene": "versus 1P f3",
+  "speaker": "Madonna",
+  "box": "quote",
+  "jp": "私の芸術を、あなたに{nl}うけとめられるかしら？",
+  "en": ""
+ },
+ {
+  "id": "M1C",
+  "scene": "lost fight 3 f3; versus win f3",
+  "speaker": "Madonna",
+  "box": "quote",
+  "jp": "美しさは、強さ・・・{nl}だから私は、この世で{nl}一番強いのよ・・・。",
+  "en": ""
+ },
+ {
+  "id": "M1D",
+  "scene": "before fight 4 f4",
+  "speaker": "Garekky",
+  "box": "quote",
+  "jp": "ガオーーーン！！おろかな{nl}人間よ！パワーアップした{nl}おれのすがたをみよ！！",
+  "en": ""
+ },
+ {
+  "id": "M1E",
+  "scene": "before fight 4 f4",
+  "speaker": "Garekky",
+  "box": "quote",
+  "jp": "ガオーーーン！おれを{nl}バカにするなァーー！！",
+  "en": ""
+ },
+ {
+  "id": "M1F",
+  "scene": "lost fight 4 f4",
+  "speaker": "Garekky",
+  "box": "quote",
+  "jp": "ガオーーーン！おれの{nl}身体を、ながれるオイルは{nl}血よりもアツイのだ！！",
+  "en": ""
+ },
+ {
+  "id": "M20",
+  "scene": "before fight 5 f5; versus 2P f5",
+  "speaker": "Maririn",
+  "box": "quote",
+  "jp": "主婦だからって{nl}あまくみると恐いリン。{nl}家事できたえた技を{nl}みせてあげるリン！",
+  "en": ""
+ },
+ {
+  "id": "M21",
+  "scene": "before fight 5 f5",
+  "speaker": "Maririn",
+  "box": "quote",
+  "jp": "あなた学校で、人の話は{nl}ちゃんとききなさいって{nl}おそわらなかったリン？",
+  "en": ""
+ },
+ {
+  "id": "M22",
+  "scene": "versus 1P f5",
+  "speaker": "Maririn",
+  "box": "quote",
+  "jp": "母の力を見せるリン！",
+  "en": ""
+ },
+ {
+  "id": "M23",
+  "scene": "lost fight 5 f5; versus win f5",
+  "speaker": "Maririn",
+  "box": "quote",
+  "jp": "生活かかってるんですもの{nl}負けられないリン！！",
+  "en": ""
+ },
+ {
+  "id": "M24",
+  "scene": "before fight 6 f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "なーに？こむすめ。{nl}あたしとやるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。",
+  "en": ""
+ },
+ {
+  "id": "M25",
+  "scene": "before fight 6 f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "むきーっ！おじさんって{nl}言ったわね！{nl}ゆるさないわよ！！",
+  "en": ""
+ },
+ {
+  "id": "M26",
+  "scene": "versus 2P f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "なーに？このあたしと{nl}やるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。",
+  "en": ""
+ },
+ {
+  "id": "M27",
+  "scene": "versus 1P f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "あーら？あたしと戦う{nl}なんて１０年は・や・い{nl}わよーん。",
+  "en": ""
+ },
+ {
+  "id": "M28",
+  "scene": "lost fight 6 f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "どうかしら。あたしの{nl}技の味は？こむすめには{nl}ちょっとハードすぎた{nl}かしらん。",
+  "en": ""
+ },
+ {
+  "id": "M29",
+  "scene": "before fight 7 f7; versus 2P f7",
+  "speaker": "Makenka",
+  "box": "quote",
+  "jp": "すべての妖怪たちを{nl}退治するまでおれは戦う！{nl}おれは！孤独のヒーロー！{nl}マケンカー",
+  "en": ""
+ },
+ {
+  "id": "M2A",
+  "scene": "before fight 7 f7",
+  "speaker": "Makenka",
+  "box": "quote",
+  "jp": "人の話をきけーーーぇ！！",
+  "en": ""
+ },
+ {
+  "id": "M2B",
+  "scene": "lost fight 7 f7",
+  "speaker": "Makenka",
+  "box": "quote",
+  "jp": "まっていろ妖怪ども。{nl}おれが妖怪総理大臣に{nl}なって、おまえたちを{nl}ほろぼしてやる！！",
+  "en": ""
+ },
+ {
+  "id": "M2C",
+  "scene": "versus 1P f7",
+  "speaker": "Makenka",
+  "box": "quote",
+  "jp": "お前を退治してやる！",
+  "en": ""
+ },
+ {
+  "id": "M2D",
+  "scene": "versus win f7",
+  "speaker": "Makenka",
+  "box": "quote",
+  "jp": "まっていろ妖怪ども。{nl}おれが、おまえたちを{nl}ほろぼしてやる！！",
+  "en": ""
+ },
+ {
+  "id": "M2E",
+  "scene": "before fight 8 f8",
+  "speaker": "Makenro",
+  "box": "quote",
+  "jp": "あら？舞じゃないのね。{nl}あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！",
+  "en": ""
+ },
+ {
+  "id": "M2F",
+  "scene": "before fight 8 f8",
+  "speaker": "Makenro",
+  "box": "quote",
+  "jp": "きーーーっ！この私を{nl}無視したわね！{nl}ゆるさなくってよ！！",
+  "en": ""
+ },
+ {
+  "id": "M30",
+  "scene": "versus 2P f8",
+  "speaker": "Makenro",
+  "box": "quote",
+  "jp": "あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！",
+  "en": ""
+ },
+ {
+  "id": "M31",
+  "scene": "versus 1P f8",
+  "speaker": "Makenro",
+  "box": "quote",
+  "jp": "おーほほほほほ・・・。{nl}光栄に思いなさい。{nl}私と戦えるなんてめったに{nl}無いことよ。",
+  "en": ""
+ },
+ {
+  "id": "M32",
+  "scene": "lost fight 8 f8; versus win f8",
+  "speaker": "Makenro",
+  "box": "quote",
+  "jp": "安心なさい。私の球ひろい{nl}として、一生つかって{nl}さしあげるわ。",
+  "en": ""
+ },
+ {
+  "id": "M33",
+  "scene": "before fight 9 f9",
+  "speaker": "Makenpo",
+  "box": "quote",
+  "jp": "・・・・・・。",
+  "en": ""
+ },
+ {
+  "id": "M34",
+  "scene": "versus win f9",
+  "speaker": "Makenpo",
+  "box": "quote",
+  "jp": "滅ぶがよい・・・。",
+  "en": ""
+ },
+ {
+  "id": "M35",
+  "scene": "versus 1P f9",
+  "speaker": "Makenpo",
+  "box": "quote",
+  "jp": "我に、はむかうおろか者よ{nl}その罪を自らの死で{nl}あがなうがよい！",
+  "en": ""
+ },
+ {
+  "id": "M36",
+  "scene": "versus 2P f9",
+  "speaker": "Makenpo",
+  "box": "quote",
+  "jp": "身のほど知らずとは、{nl}お前のような者の事を{nl}言うのだ。",
+  "en": ""
+ },
+ {
+  "id": "M37",
+  "scene": "lost fight 9 f9",
+  "speaker": "Makenpo",
+  "box": "quote",
+  "jp": "ふははははは・・・・{nl}滅びろ！人間たちよ！！",
+  "en": ""
+ },
+ {
+  "id": "M38",
+  "scene": "won fight 2 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "えー？もう終りー！{nl}変なおじさん、よわーい！",
+  "en": ""
+ },
+ {
+  "id": "M39",
+  "scene": "won fight 3 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "マッカダッシュは、{nl}無敵なのだ！",
+  "en": ""
+ },
+ {
+  "id": "M3A",
+  "scene": "won fight 4 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "あーびっくりした。{nl}今回は、ちょっと{nl}あぶなかったなー。",
+  "en": ""
+ },
+ {
+  "id": "M3B",
+  "scene": "won fight 5 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "よーし！次いってみよー！",
+  "en": ""
+ },
+ {
+  "id": "M3C",
+  "scene": "won fight 6 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "やっぱりオカマさん{nl}だったのか・・・？",
+  "en": ""
+ },
+ {
+  "id": "M3D",
+  "scene": "won fight 7 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "ねえドロさん！はやく{nl}ジェットコースターのりに{nl}いこう！！",
+  "en": ""
+ },
+ {
+  "id": "M3E",
+  "scene": "won fight 8 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "魔剣道は、ぜったいに{nl}負けないのだ！",
+  "en": ""
+ },
+ {
+  "id": "M3F",
+  "scene": "won fight 9 f0",
+  "speaker": "Hikari",
+  "box": "quote",
+  "jp": "やったーーーーっ！{nl}かっちぃーーーーっ！！",
+  "en": ""
+ },
+ {
+  "id": "M53",
+  "scene": "versus win f6",
+  "speaker": "Macho",
+  "box": "quote",
+  "jp": "どうかしら。あたしの{nl}技の味は？ちょっと{nl}ハードすぎたかしらん。",
+  "en": ""
+ }
+]

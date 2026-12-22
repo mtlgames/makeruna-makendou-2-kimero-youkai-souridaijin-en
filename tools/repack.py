@@ -14,7 +14,10 @@ WINDOWS = (0x014198, 0x014B1F)
 CALLS = (0x02806C, 0x0281EA)
 STRAY = {0x2A: b"\x0e\x00"}  # two bytes nothing points to, in front of this message
 UNUSED_WINDOWS = {0xC578: 140, 0xC864: 64}  # old menu lists nothing points to: drop them if the pool runs out of room
-PICTURES, PICTURE_COUNT = 0x02923A, 13  # [tiles: 2][address: 3] each: stages, logo, others
+# words the menu codes 8006 (difficulty), 8007 (time), 8008 (sound) print: (file offset, count, codes in each fixed slot)
+VALUES = {0x8006: (0x00765A, 4, 7), 0x8007: (0x0076E1, 4, 2), 0x8008: (0x007731, 2, 4)}
+TEXT_RANGES = [MESSAGES, WINDOWS, CALLS, *((at, at + 2 * n * size) for at, n, size in VALUES.values())]
+PICTURES, PICTURE_COUNT =0x02923A, 13  # [tiles: 2][address: 3] each: stages, logo, others
 PLATES = (0x0D8000, 0x20)  # versus menu plates: the address is in code, not in a table
 
 
@@ -41,9 +44,10 @@ def picture_at(data, record):
 
 def unpack(data):
     """messages: [(text, {code: char})] by id; windows: [(tilemap offset, width, height, frame, text key)] by id;
-    window_texts: {key: (header, items or None)}; calls: [(big glyphs?, codes)] by id; pictures: {file offset: 4bpp tiles}"""
+    window_texts: {key: (header, items or None)}; calls: [(big glyphs?, codes)] by id; values: {menu code: [codes]};
+    pictures: {file offset: 4bpp tiles}"""
     pages, use = msgtext.load_pages(), scenescript.usage(data)
-    parts = {"messages": [], "windows": [], "window_texts": {}, "calls": [], "pictures": {}}
+    parts = {"messages": [], "windows": [], "window_texts": {}, "calls": [], "values": {}, "pictures": {}}
     for i, addr in enumerate(msgtext.pointers(data)):
         codes = msgtext.slot_maps(pages, use[i][1])
         parts["messages"].append((msgtext.decode(data, BANK + addr, codes)[0], codes))
@@ -54,6 +58,8 @@ def unpack(data):
     for _, addr, size, _ in battletext.entries(data):
         at = battletext.BANK + addr
         parts["calls"].append((data[at] >> 7, [w(data, a) for a in range(at + 1, at + size, 2)]))
+    for code, (at, count, size) in VALUES.items():
+        parts["values"][code] = [[w(data, at + 2 * (i * size + k)) for k in range(size)] for i in range(count)]
     sizes = {picture_at(data, r): w(data, r) for r in picture_pointers(data)} | dict([PLATES])
     for at, tiles in sizes.items():
         parts["pictures"][at] = packtiles.unpack(data, at, tiles)[0]
@@ -108,8 +114,16 @@ def pack(data, parts):
     for i in range(len(addrs)):
         out[battletext.TABLE + 2 * i:battletext.TABLE + 2 * i + 2] = words([places[i] - battletext.BANK])
 
+    for code, (at, count, size) in VALUES.items():
+        out[at:at + 2 * count * size] = b"\xff" * (2 * count * size)
+        for i, value in enumerate(parts["values"][code]):
+            if len(value) > size:
+                raise ValueError(f"value {code:04X}.{i}: {len(value) - size} codes too many")
+            blob = words(value + [1] * (size - len(value)))  # 1 = the panel's space
+            out[at + 2 * i * size:at + 2 * (i + 1) * size] = blob
+
     for at, tiles in parts["pictures"].items():
-        end = packtiles.unpack(data, at, len(tiles) // 32)[1]
+        end = packtiles.block_end(data, at, len(tiles) // 32)
         blob = packtiles.pack(tiles)
         # shortcut: a picture must fit its old slot; move it to free space and rewrite its records when one outgrows it
         if len(blob) > end - at:
