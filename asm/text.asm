@@ -152,9 +152,9 @@ org $00A9F7
 org $00AA0D
 	lda #$0316				; FIGHT!, centred in 10 letters that cover ROUND 1, was $031A
 org $00ABC4
-	lda #$0310				; a second player joins, was $031A
+	lda #$0312				; a second player joins, was $031A
 org $00AC2E
-	lda #$0316				; pause, was $031A
+	lda #$0318				; pause, was $031A
 org $00B3A8
 	lda #$0316				; draw, as it was
 org $00B3F8
@@ -176,7 +176,7 @@ org $00B578
 org $00B678
 	lda #$02E8				; the new level, after the text, was $02D6
 org $00B6B0
-	lda #$0214				; versus: rush total, was $0218
+	lda #$0216				; versus: rush total, was $0218
 
 ; ---- versus: wins in a row, over the energy bars; 8x8 letters WIN, was tiles 8C-8E (人抜き)
 org $018ED3

@@ -2,7 +2,8 @@
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='win3'" --frames 6000 --smoke
 --   options, each --var NAME=..: PAGE=n (stop at the scene's nth message box), HOLD=n (run n frames past the scene),
 --   PICTURES=1 (log every packed picture the game unpacks),
---   GOD=1 (player 1 keeps full energy), PAGES=1 (msg_<n>_<id>.png of every message box on the way), LEVEL=0..3
+--   GOD=1 (player 1 keeps full energy), PAGES=1 (f<frame>.png of every message box and fight call), LEVEL=0..3,
+--   COVER='strings.tsv' (id, file offset: log "TEXT <offset>" when the game reads a string there, for textcover.py)
 -- String viewers, one shot per string, from one cold boot; VIEW='1A 40' limits the ids:
 --   messages (docs/re/strings.tsv: quotes, scenes, extra mode), intro, ending_text, staff (the messages without a box),
 --   windows (menus), calls (fight names and calls)
@@ -55,7 +56,15 @@ local S = {
   continue_yes = { stage = 1, finish = "lose", answer = "yes", page = 3, wait = 20 },
   continue_no  = { stage = 1, finish = "lose", answer = "no", page = 3, wait = 20 },
   ending   = { stage = 9, finish = "win", page = 2, wait = 20 }, -- the last win runs on into scene A
+  -- numbers at their widest
+  levelup_high = { stage = 1, finish = "win", rounds = 0, exp = 9000, level = 9, call = 0x19, wait = 20 },
+  vs_streak = { versus = true, go = true, call = 0x17, wait = 60, poke = { 0x018230, { 0x0D1D, 0x0D7D } } },
+  vs_tally_high = { versus = true, go = true, finish = "win", rounds = 0, call = 0x1F, wait = 40, poke = { 0x00B6A7, { 0x0D1C, 0x0D7C } } },
+  -- whole modes without input, for tools/tour.py: every round is won, quotes and scenes play at their own pace
+  story = { stage = 1, quotes = true, finish = "win", rounds = 0, last = 0x95, wait = 60 }, -- 95 = THE END, stays up
+  extra_run = { extra = true, go = true, quotes = true, finish = "win", last = 0x95, wait = 60 },
 }
+for i = 0, 3 do S["cfg_set" .. i] = { config = "", at = 0x01D501, nth = 20, wait = 20, settings = i } end
 for i, name in ipairs({ "level", "time", "keys", "sound", "stereo" }) do
   S["cfg_" .. name] = { config = i - 1, at = 0x01D501, wait = 60 }
 end
@@ -167,6 +176,7 @@ if s.finish then
     pages = 0
     if s.rounds ~= 0 then w(s.finish == "lose" and 0x0D78 or 0x0D18, 1) end
     if s.exp then w16(0x0816, s.exp) end
+    if s.level then w(0x0815, s.level) end
     if s.finish == "win" then w16(0x0804, 0x2000); w16(0x0864, 0)
     elseif s.finish == "perfect" then w16(0x0864, 0)
     elseif s.finish == "lose" then w16(0x0804, 0); w16(0x0864, 0x2000)
@@ -184,6 +194,15 @@ if s.press then
     if n == 60 then w(s.press == "join" and 0xA7 or 0xA5, STARTKEY) end
   end)
 end
+if s.poke then
+  L.on_exec(s.poke[1], s.poke[1], function() for _, a in ipairs(s.poke[2]) do w(a, 99) end end)
+end
+if s.settings then -- difficulty, time, sound and the magic button (L or R), just before the summary draws them
+  L.on_exec(0x00F5F5, 0x00F5F5, function()
+    w(0x078A, s.settings); w(0x0788, ({ 30, 60, 99, 0x80 })[s.settings + 1]); w(0x1001F, s.settings % 2)
+    w16(0x0825, s.settings % 2 == 0 and 0x0020 or 0x0010)
+  end)
+end
 if s.side then -- scroll speed, 4 pixels a frame; the game stops at the stage's ends
   L.on_exec(0x018493, 0x018493, function() w16(emu.getState()["cpu.d"] + 0x45, s.side == "left" and 0xFC00 or 0x0400) end)
 end
@@ -195,20 +214,20 @@ if s.answer then
 end
 
 -- Message boxes ($07FD = id) and fight calls ($07B7 = id * 2)
+local shots = {} -- PAGES: frames to shoot
+if PAGES then L.on_frame(function(n) if shots[n] then L.shot(string.format("f%06d.png", n)) end end) end
 if not s.viewer then
   L.on_exec(0x00F2F3, 0x00F2F3, function()
     check_sheet()
     if r(0x07FD) == 0 then return end -- blanks the box
     pages = pages + 1
     L.log(string.format("MSG %02X page %d f%d", r(0x07FD), pages, L.frame))
-    if PAGES and not reached then
-      local name, due = string.format("msg_%02d_%02X.png", pages, r(0x07FD)), L.frame + 6
-      L.on_frame(function(n) if n == due then L.shot(name) end end)
-    end
-    if pages == (PAGE or s.page) then land("message box " .. pages) end
+    shots[L.frame + 6] = true
+    if pages == (PAGE or s.page) or r(0x07FD) == s.last then land("message box " .. pages) end
   end)
   L.on_exec(0x01901A, 0x01901A, function()
     L.log(string.format("CALL %02X f%d", r(0x07B7) >> 1, L.frame))
+    if r(0x07B7) >> 1 ~= 0x21 and r(0x07B7) >> 1 ~= 0x0D then shots[L.frame + 6] = true end -- these two wipe
     if r(0x07B7) >> 1 == s.call then land("fight call") end
   end)
 end
@@ -274,7 +293,7 @@ if s.viewer then
   end
   local function drawn()
     if k == 0 or due then return end
-    L.log(string.format("TEXT %s %s f%d", s.viewer, list[k].id, L.frame))
+    L.log(string.format("SHOW %s %s f%d", s.viewer, list[k].id, L.frame)) -- "TEXT" is COVER's
     due = L.frame + 6
   end
   if s.viewer == "messages" then
@@ -319,6 +338,19 @@ if TRAP then -- "START-END ..." file offsets, END not included: log every piece 
       local pc = c["cpu.k"] << 16 | c["cpu.pc"]
       if not seen[pc] then seen[pc] = true; L.log(string.format("TRAP pc=%06X read file %06X", pc, addr)) end
     end, emu.callbackType.read, tonumber(a, 16), tonumber(b, 16) - 1, emu.cpuType.snes, prg)
+  end
+end
+
+if COVER then
+  local want, spans = {}, {} -- one callback per 4 KB that holds strings: also sees DMA and every bank mirror
+  for hex in L.read_file(ROOT .. COVER):gmatch("\t(%x+)") do
+    local at = tonumber(hex, 16)
+    want[at], spans[at >> 12] = true, true
+  end
+  for span in pairs(spans) do
+    emu.addMemoryCallback(function(at)
+      if want[at] then want[at] = nil; L.log(string.format("TEXT %06X f%d", at, L.frame)) end
+    end, emu.callbackType.read, span << 12, (span << 12) + 0xFFF, emu.cpuType.snes, prg)
   end
 end
 

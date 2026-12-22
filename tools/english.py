@@ -55,11 +55,11 @@ CODE_WIDTH = {0x8001: 5, 0x8002: 1}  # letters a menu code draws; the settings c
 
 # ---- fight calls: letters that fit, from the place in asm/text.asm to the screen's edge or the next thing on the row
 CALLS = {0x0A: 10, 0x0B: 10, 0x0C: 8, 0x0E: 8, 0x0F: 8, 0x10: 8, 0x11: 8, 0x12: 5, 0x13: 1, 0x14: 1, 0x15: 1, 0x16: 1,
-         0x17: 10, 0x18: 11, 0x19: 16, 0x1A: 20, 0x1B: 20, 0x1C: 20, 0x1D: 10, 0x1E: 16, 0x1F: 12, 0x20: 1}
+         0x17: 10, 0x18: 11, 0x19: 16, 0x1A: 20, 0x1B: 20, 0x1C: 20, 0x1D: 10, 0x1E: 15, 0x1F: 12, 0x20: 1}
 ERASE = {0x0D: 16, 0x21: 20}  # blanks written over a call
-# drawn over the call before without a wipe, so blanks fill them up to their limit: FIGHT! over ROUND 1, the others over
-# LEVEL UP!; the new level follows call 19, so its blanks go in front
-PADDED = {0x17: str.center, 0x19: str.rjust, 0x1A: str.ljust, 0x1B: str.ljust, 0x1C: str.ljust}
+# drawn over the call before without a wipe, so blanks fill them up to their limit: FIGHT! over ROUND 1, 19-1C over
+# LEVEL UP!; the new level follows call 19, so its blanks go in front. DRAW only needs them to stand in the middle.
+PADDED = {0x0B: str.center, 0x17: str.center, 0x19: str.rjust, 0x1A: str.center, 0x1B: str.center, 0x1C: str.center}
 CALL_TILES = [t for t in (*range(0x54, 0x8C, 4), *range(0xC0, 0xF8, 4))]  # the old kanji in both fight font sets, 4 tiles each
 
 LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"

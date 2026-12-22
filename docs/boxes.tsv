@@ -40,6 +40,6 @@ C1A	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; f
 C1B	none	20	docs/boxes/calls.png	what the level raised
 C1C	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; from the string viewer
 C1D	none	10	docs/boxes/calls.png	pause
-C1E	none	16	docs/boxes/calls.png	a second player joins
+C1E	none	15	docs/boxes/calls.png	a second player joins; measured with 16, moved one letter to the right since
 C1F	none	12	docs/boxes/calls.png	versus: rush total
 C20	none	1	docs/boxes/calls.png	versus: letter before the player's number
