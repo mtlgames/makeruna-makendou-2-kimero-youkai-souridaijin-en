@@ -28,6 +28,27 @@ Fight quotes: tables at `$02:9170` (before a story fight: foe, player, foe), `$0
 
 Sprites: 16x16 small size, tiles at word `4000`.
 
-## Debug hooks for later phases
+## Fight state - verified (poked by `tools/debug/warp.lua`)
 
-`tools/debug/survey.lua` (used for all recon shots): `SCENE=n` plays a cutscene first, `STAGE=n` starts a fight. It is the base for `warp.lua` in phase 2. Player and foe energy addresses are not found yet: a fight has to be won or lost by play until then.
+- Direct page `$0800`; side 1 at `$0800`, side 2 at `$0860` (add `$60` to each address below).
+- `$0800` character (0-9), `$0804` energy (word; 0 ends the round, tested at `$00:ADE2`), `$0812` magic (word), `$0815` level, `$0816` experience (word), `$0D17` 1 = played by the computer, `$0D18` rounds won (bit 1 = match won).
+- `$0788` clock (bit 7 set = no limit), `$078A` difficulty 0-3 (kept in `$7F:0009`), `$078B` round, `$0789` mode: bit 0 versus, bits 1-2 the computer plays side 1 / 2 (kept in `$7F:000A`, which the lists reload).
+- `$07B5` match result: bit 7 = left the fight loop / quit, 0 = next stage, positive = stage again (continue).
+- After the match: `$01:C003` win or lose quote, then the continue countdown (`$0A81` seconds; Start = yes).
+
+## Menus - verified
+
+- `$01:C00C` title, `$01:C006` main menu (cursor `$0A8A`), `$01:D3D4` settings (cursor `$0A8C`, opened window `$0A92` = 17 + row), `$01:C009` versus lists (`$0A8C` / `$0A8D` rows, `$0A8E` / `$0A8F` bit 7 = ready).
+- New button presses: pad 1 `$A4`/`$A5`, pad 2 `$A6`/`$A7` (Start = `$A5` bit 4, A = `$A4` bit 7).
+
+## Hidden modes - verified by poking the flag, the button codes only read from the code
+
+| Flag | Code read on the title screen | What it opens |
+|---|---|---|
+| `$0EAE` | `$01:CB9B`: Select 8 times | the extra mode: `$01:C018` one list, message 95 + stage before each fight (`$01:C01B`), 9E after a loss (`$01:C01E`) |
+| `$0EAD` | `$01:CB4A`: Up Down Left Right L R Up Down | "DISP DEBUG MODE": plays any cutscene (`$01:C015`) |
+| `$7F:0022` | `$01:CB01`: X Y A B X Y A B | versus lists show a ninth fighter and stage, Makenpo (windows 21-24 instead of 08, 09, 0E, 0F) |
+
+## Debug tool
+
+`tools/debug/warp.lua` lands on any scene of `tools/debug/scenes.tsv` from a cold boot and shows every string: scenes `messages`, `intro`, `ending_text`, `staff` (messages), `windows` (menus), `calls` (fight names and calls). Usage in its header. States and proof shots: `work/states/`.

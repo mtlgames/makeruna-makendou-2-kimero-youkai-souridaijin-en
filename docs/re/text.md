@@ -17,7 +17,7 @@ Four text systems, all in banks `$02` and `$05`, all 16-bit BG3 tile codes, no c
 - **One story beat is several messages**: 41 repeats 40 with more rows, and so on. The box is redrawn with the longer text, so EN rows must stay in the same place from one to the next.
 - Text bytes run `$02:CC5D`-`$02:F040` (9,188 bytes); the last message ends in `$02:F041`.
 - Verified by: decoded text matches the screen (scenes 0, 1, 4, 7, 9, A, C, D, fight quotes), every glyph resolves in the font set its scene loads (`scenescript.py`), 0 unresolved of 159.
-- Unseen on screen: 96-9E ("extra screen", おまけのおわび: an apology for the short bonus, then "Start to play again, Select to quit"). Guess: after the versus/story end. Find its trigger in phase 2.
+- 96-9E belong to the hidden extra mode (`engine.md`): 96 up before each fight, 9E ("Start to play again, Select to quit") after a loss. Drawn in window 2C. Verified on screen.
 
 ## Fonts - verified
 

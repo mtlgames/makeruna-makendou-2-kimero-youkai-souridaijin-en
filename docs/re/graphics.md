@@ -26,7 +26,9 @@ Exact ranges in `graphics.tsv`. All are packed.
 | kuimakuri | くいまくり | "Eat Like Mad" (after Cui-daore) | stage 2, right |
 | ranger | レンジャーショウ | "Ranger Show" | stage 7, left poster |
 | makeranger | マケラレンジャー (cut at the edge) | "Makeranger", hero-team pun | stage 7, right poster |
-| board | brush writing ending in 禁止 | a no-dumping sign; the rest is a guess | stage 4, tilted grey board |
+| board | brush writing, likely 絶対立入禁止 under one or two unread characters (guess, from a zoomed shot of warp scene `sign4_left`) | "Absolutely No Entry" | stage 4, tilted grey board |
+
+Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
 
 ## Looked at, nothing to redraw
 

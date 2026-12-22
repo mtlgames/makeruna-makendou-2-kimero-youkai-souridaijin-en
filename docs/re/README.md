@@ -6,7 +6,7 @@ No earlier translation, disassembly or notes for this game were found (web searc
 
 | File | Covers | State |
 |---|---|---|
-| `engine.md` | boot flow, story order, cutscene scripts, quote tables, video layout | verified; energy addresses missing |
+| `engine.md` | boot flow, story order, cutscene scripts, quote tables, fight state, menus, hidden modes, video layout | verified |
 | `text.md` | message boxes, menu windows, fight calls, fonts, free space | verified; free space is a candidate list |
 | `graphics.md`, `graphics.tsv` | packed tile format, block pointers, list of Japanese drawn as graphics | verified; stage 4 board only partly read |
 | `strings.tsv` | all 159 messages with font set, place and text | made by `tools/scenescript.py --tsv`; don't edit |
