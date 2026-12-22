@@ -44,7 +44,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "わぁーっ！きれーな{nl}ゆうやけー！！",
-  "en": "Wooow! What a pretty{nl}sunset!!"
+  "en": "Wooow! What a{nl}pretty sunset!!"
  },
  {
   "id": "M06",
@@ -340,7 +340,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "人の話をきけーーーぇ！！",
-  "en": "Listen when I'm{nl}talkiiiiing!!"
+  "en": "Listen when{nl}I'm talkiiiiing!!"
  },
  {
   "id": "M2B",
@@ -492,7 +492,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ねえドロさん！はやく{nl}ジェットコースターのりに{nl}いこう！！",
-  "en": "Hey, Doro-san! Let's hurry{nl}and go ride the roller{nl}coaster!!"
+  "en": "Hey, Doro-san!{nl}Let's hurry and go ride{nl}the roller coaster!!"
  },
  {
   "id": "M3E",

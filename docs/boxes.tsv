@@ -35,7 +35,7 @@ C15	none	1	docs/boxes/calls.png	round number
 C16	none	1	docs/boxes/calls_all.png	round number 4, same place as the others; from the string viewer
 C17	none	10	docs/boxes/calls.png	start of a round, centred over the round number
 C18	none	11	docs/boxes/calls_all.png	level up, one second before the two lines below; from the string viewer
-C19	none	16	docs/boxes/calls.png	level reached, the number follows
+C19	none	15	docs/boxes/calls.png	level reached, the number follows; measured with 16, the number moved closer since
 C1A	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; from the string viewer
 C1B	none	20	docs/boxes/calls.png	what the level raised
 C1C	none	20	docs/boxes/calls_all.png	what the level raised, same place as C1B; from the string viewer

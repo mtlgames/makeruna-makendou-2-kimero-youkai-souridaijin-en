@@ -1,7 +1,7 @@
 # scene	RAM byte = value (hex) that holds there	most frames the run may take (warp.lua ends it as soon as the scene shows)
 # $07FD message id, $07C9 window id, $07B7 fight call id * 2, $078C stage, $0EAB cutscene, $0A92 opened config window, $0A8C row
 # the longest runs go first, so that a parallel regen doesn't end waiting for them
-tenasure	7E07FD=52	12000
+tenasure	7E07FD=52	40000
 messages	7E07FD=9E	6000
 windows	7E07C9=2B	3000
 calls	7E078C=01	4000

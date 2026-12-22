@@ -51,6 +51,10 @@ def test_sheet_puts_a_letter_where_the_cells_show_it():
     assert changed and changed <= {3 * 32, 3 * 32 + 1, 3 * 32 + 16, 3 * 32 + 17}
 
 
+def test_outline():
+    assert english.outline([0b000, 0b100, 0b000, 0b000]) == [0b1110, 0b1010, 0b1110, 0]
+
+
 def test_no_japanese_is_left_out():
     assert not [i for i, entry in SCRIPT.items() if not english.latin(entry) and i not in TEXTS]
 
@@ -104,10 +108,10 @@ def test_calls(rom):
     assert len({*codes.values(), *(c + 2 for c in codes.values())}) == 2 * len(codes)
     at = battletext.BANK + repack.w(rom, battletext.TABLE + 2 * 0x17)
     words = [repack.w(rom, at + 1 + 2 * k) for k in range(rom[at])]
-    assert words == [0x3800 | codes[c] if c != " " else 0 for c in TEXTS["C17"]]
+    assert words == [english.call_word(c, codes) for c in TEXTS["C17"]]
     short = english.apply(repack.unpack(R), TEXTS | {"C17": "FIGHT!", "C19": "LEVEL"}, SCRIPT)["calls"]
     assert [bool(word) for word in short[0x17][1]] == [False] * 2 + [True] * 6 + [False] * 2
-    assert [bool(word) for word in short[0x19][1]] == [False] * 11 + [True] * 5
+    assert [bool(word) for word in short[0x19][1]] == [False] * 10 + [True] * 5
 
 
 def test_hooks_replace_what_the_comments_say():

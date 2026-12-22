@@ -149,7 +149,8 @@ def test_no_japanese_in_reach(rom):
                 assert codes[:end] == was, name
             slot, seen = slot + 2 * english.VALUE, seen + 1
     assert seen == sum(i[0] == "V" for i in SCRIPT)
-    letters = {0x3800 | c: ch for ch, c in english.call_codes().items()} | {0: " "}
+    codes = english.call_codes()
+    letters = {english.call_word(ch, codes): ch for ch in [*codes, " "]}
     for i in range(battletext.COUNT):
         if f"C{i:02X}" in texts:
             at = battletext.BANK + repack.w(rom, battletext.TABLE + 2 * i)

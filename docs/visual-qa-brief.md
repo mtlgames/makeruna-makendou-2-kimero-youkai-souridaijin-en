@@ -27,4 +27,6 @@ Standing non-bugs, `ok`:
 - a scene shot at a slightly different moment from its JP twin;
 - in `flow_` sheets of the story each round ends at once and the winner stands in place: a debug tool wins it; EXP numbers are then odd;
 - illegible squiggles on shop fronts, billboards, price plates and wall plates: the original's have no real text;
+- a fight call with an odd number of letters (PERFECT, ROUND 1) up to 5 game pixels off centre: calls stand on 8-pixel columns;
+- stage lists that show only the fighters' names (the original adds ST): a ruling, the row that opens the list says STAGE;
 - menus and calls in capitals, messages in mixed case: a ruling, like every wording in the glossary.

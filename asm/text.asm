@@ -79,6 +79,16 @@ Message:
 	pla
 	bra .done
 
+; ---- the new level, one blank after LEVEL IS NOW: the game sets numbers flush right in 5 columns
+LevelPlace:
+	lda $079B				; the level, 16-bit
+	cmp #$000A
+	lda #$02E4
+	bcc +
+	lda #$02E6
++	sta $079D
+	rtl
+
 ; ---- settings shown in the config window: slots of !WORD letters, was 7, 2 and 4
 org $00F42B
 	dw Difficulty, Time, Sound
@@ -174,7 +184,8 @@ org $00B536
 org $00B578
 	lda #$04D2				; total, was $04D4
 org $00B678
-	lda #$02E8				; the new level, after the text, was $02D6
+	jsl LevelPlace				; was LDA #$02D6, STA $079D
+	nop #2
 org $00B6B0
 	lda #$0216				; versus: rush total, was $0218
 

@@ -55,7 +55,7 @@ CODE_WIDTH = {0x8001: 5, 0x8002: 1}  # letters a menu code draws; the settings c
 
 # ---- fight calls: letters that fit, from the place in asm/text.asm to the screen's edge or the next thing on the row
 CALLS = {0x0A: 10, 0x0B: 10, 0x0C: 8, 0x0E: 8, 0x0F: 8, 0x10: 8, 0x11: 8, 0x12: 5, 0x13: 1, 0x14: 1, 0x15: 1, 0x16: 1,
-         0x17: 10, 0x18: 11, 0x19: 16, 0x1A: 20, 0x1B: 20, 0x1C: 20, 0x1D: 10, 0x1E: 15, 0x1F: 12, 0x20: 1}
+         0x17: 10, 0x18: 11, 0x19: 15, 0x1A: 20, 0x1B: 20, 0x1C: 20, 0x1D: 10, 0x1E: 15, 0x1F: 12, 0x20: 1}
 ERASE = {0x0D: 16, 0x21: 20}  # blanks written over a call
 # drawn over the call before without a wipe, so blanks fill them up to their limit: FIGHT! over ROUND 1, 19-1C over
 # LEVEL UP!; the new level follows call 19, so its blanks go in front. DRAW only needs them to stand in the middle.
@@ -100,11 +100,18 @@ def message_lines(text):
     return lines
 
 
+def outline(pixels):
+    """The pixels around the letters: the ending's last line stands on a picture. `pixels`: a number for each row."""
+    wide = [0, *(row | row << 1 | row >> 1 for row in pixels), 0]
+    return [(wide[y] | wide[y + 1] | wide[y + 2]) & ~row for y, row in enumerate(pixels)]
+
+
 def sheet(lines, paper):
-    """The tiles of one message: ink is colour 1, paper 2 (the box) or 0 (text without a box)."""
+    """The tiles of one message: ink is colour 1, colour 2 the box's paper, or the letters' outline (black) without a box."""
     pixels = []
     for line in lines + [""] * (ROWS - len(lines)):
         pixels += [row << MARGIN for row in fonts.draw(line)]
+    edges = outline(pixels)
     out = bytearray()
     for glyphs in range(0, 64, 8):  # a sheet row: 8 glyphs, their upper tiles, then their lower ones
         for half in (0, 8):
@@ -112,8 +119,8 @@ def sheet(lines, paper):
                 cell = glyphs + column // 2
                 top, left = cell // COLUMNS * 16 + half, (cell % COLUMNS * 2 + column % 2) * 8
                 for y in range(top, top + 8):
-                    ink = int(f"{pixels[y] >> left & 0xFF if y < len(pixels) else 0:08b}"[::-1], 2)
-                    out += bytes([ink, ~ink & 0xFF if paper else 0])
+                    ink, edge = (int(f"{rows[y] >> left & 0xFF if y < len(rows) else 0:08b}"[::-1], 2) for rows in (pixels, edges))
+                    out += bytes([ink, ~ink & 0xFF if paper else edge])
     assert len(out) == SHEET
     return bytes(out)
 
@@ -181,6 +188,17 @@ def put_letters(data, out):
         for half in (0, 1):
             at = where[code + 2 * half]
             out[at:at + 16] = tile(tall[8 * half:8 * half + 8])
+            if ch.isdigit():  # the game has tall ones, for the clock and the bonus list
+                old = where[BIG_DIGITS + 2 * int(ch) + half]
+                out[at:at + 16] = data[old:old + 16]
+
+
+BIG_DIGITS = 0x3A  # upper tile of 0; the lower one is the next, then comes 1
+
+
+def call_word(ch, font):
+    """The map word of a call's letter; digits have the colours of the clock."""
+    return 0 if ch == " " else (0x2000 if ch.isdigit() else 0x3800) | font[ch]
 
 
 FIGHT_FONT = [(0x660, 0x26, 0x0C4280), (0x380, 0xC0, 0x0C4FC0)]  # the pieces font sets 00 and 06 share
@@ -205,8 +223,8 @@ def menu_width(text, values):
 
 
 def latin(entry):
-    """The line has no kana or kanji: it stays as it is. The dot ・ (between ヺ and ー) is neither."""
-    return not re.search(r"[぀-ヺー-ヿ一-鿿ｦ-ﾟ]", re.sub(r"\{[^}]*\}", "", entry["jp"]))
+    """The line has no kana or kanji and no English, which only moves its letters: it stays as it is. The dot ・ (between ヺ and ー) is neither."""
+    return not entry["en"] and not re.search(r"[぀-ヺー-ヿ一-鿿ｦ-ﾟ]", re.sub(r"\{[^}]*\}", "", entry["jp"]))
 
 
 def limit(entry):
@@ -287,7 +305,7 @@ def apply(parts, texts, script):
             text = texts[f"C{i:02X}"]
             if i in PADDED:
                 text = PADDED[i](text, CALLS[i])
-            calls[i] = (0, [0x3800 | font[ch] if ch != " " else 0 for ch in text])
+            calls[i] = (0, [call_word(ch, font) for ch in text])
     return new | {"calls": calls, "pools": POOLS}
 
 

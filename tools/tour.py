@@ -47,7 +47,7 @@ def flow(name, rom, runs, cover):
     where = runs / f"flow_{name}"
     shutil.rmtree(where, ignore_errors=True)
     warp = ["--script", "tools/debug/warp.lua", "--var", f"SCENE='{scene}'", *cover] if scene else []
-    code = run([*SKILL, "emu.py", rom, "--out", where, *warp, *options, "--smoke"], runs.parent / f"flow_{name}.log")
+    code = run([*SKILL, "emu.py", rom, "--out", where, *warp, *options, "--timeout", 3000], runs.parent / f"flow_{name}.log")
     if scene and not code:
         code = "REACHED" not in (where / "log.txt").read_text(encoding="utf-8")
     return code
