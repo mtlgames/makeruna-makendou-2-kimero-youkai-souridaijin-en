@@ -16,4 +16,6 @@ One line each: the reference file it belongs in, then the fact.
 - platform-snes.md §Assemblers: asar sizes `lda #!DEFINE` by the digits of the value (`10`, `$C0` give 8 bits, even after `rep #$30`): write `lda.w #!DEFINE`.
 - pipeline.md §Extract: kana drawn as letter + dakuten code reads best composed: map the code to U+3099/U+309A and normalise NFC on decode, NFD on encode; it roundtrips.
 - graphics.md §Edit and re-import: a sign on an animated background can have a second tilemap frame with its own tiles: dump video memory every few frames for some seconds, not once, before writing the layout.
+- pipeline.md §Checks: assembling the hooks onto an all-00 / all-FF image needs asar's `--no-title-check`, else it refuses the ROM because of its title.
+- pipeline.md §Checks: "no jump into a hook" needs no disassembler: read every byte of the bank as a jump, list the few hits (11 here, all operands, data or dead code) with a reason each, and fail on any new one.
 - graphics.md §Edit and re-import: a run of packed tiles can be several pictures: search the ROM for pointers to every tile start inside it, log the unpacker source addresses at run time, and test the built ROM from those addresses.
