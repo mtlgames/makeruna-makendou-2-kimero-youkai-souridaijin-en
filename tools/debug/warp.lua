@@ -290,6 +290,17 @@ if s.viewer then
   end)
 end
 
+if TRAP then -- "START-END ..." file offsets, END not included: log every piece of code that reads there (tools/trap.py)
+  local seen = {}
+  for a, b in TRAP:gmatch("(%x+)-(%x+)") do
+    emu.addMemoryCallback(function(addr)
+      local c = emu.getState()
+      local pc = c["cpu.k"] << 16 | c["cpu.pc"]
+      if not seen[pc] then seen[pc] = true; L.log(string.format("TRAP pc=%06X read file %06X", pc, addr)) end
+    end, emu.callbackType.read, tonumber(a, 16), tonumber(b, 16) - 1, emu.cpuType.snes, prg)
+  end
+end
+
 if s.at then
   L.on_exec(s.at, s.at, function()
     hits = hits + 1

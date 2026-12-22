@@ -1,0 +1,118 @@
+"""Take every text and packed picture out of the ROM and put it back: pack(rom, unpack(rom)) == rom (tests/test_identity.py).
+
+build.py edits the parts in between. pack() blanks each region before it writes, so a byte it forgets shows up in the test.
+Formats: docs/re/text.md, docs/re/graphics.md."""
+import battletext
+import msgtext
+import packtiles
+import scenescript
+import windows
+from msgtext import BANK
+
+MESSAGES = (0x014C5D, 0x017041)  # the text pools, [start, end): end = first byte the pool may not touch
+WINDOWS = (0x014198, 0x014B1F)
+CALLS = (0x02806C, 0x0281EA)
+STRAY = {0x2A: b"\x0e\x00"}  # two bytes nothing points to, in front of this message
+UNUSED_WINDOWS = {0xC578: 140, 0xC864: 64}  # old menu lists nothing points to: drop them if the pool runs out of room
+PICTURES, PICTURE_COUNT = 0x02923A, 13  # [tiles: 2][address: 3] each: stages, logo, others
+PLATES = (0x0D8000, 0x20)  # versus menu plates: the address is in code, not in a table
+
+
+def w(data, at):
+    return data[at] | data[at + 1] << 8
+
+
+def words(codes):
+    return b"".join(c.to_bytes(2, "little") for c in codes)
+
+
+def picture_pointers(data):
+    """File offsets of every [tiles: 2][address: 3] record."""
+    out = [PICTURES + 5 * i for i in range(PICTURE_COUNT)]
+    for scene in range(scenescript.SCENES):
+        first = 0x010000 + w(data, 0x018000 + 2 * scene)
+        out += [first + 8 * i for i in range(len(scenescript.blocks(data, scene)))]
+    return out
+
+
+def picture_at(data, record):
+    return (data[record + 4] & 0x7F) << 15 | w(data, record + 2) & 0x7FFF
+
+
+def unpack(data):
+    """messages: [(text, {code: char})] by id; windows: [(tilemap offset, width, height, frame, text key)] by id;
+    window_texts: {key: (header, items or None)}; calls: [(big glyphs?, codes)] by id; pictures: {file offset: 4bpp tiles}"""
+    pages, use = msgtext.load_pages(), scenescript.usage(data)
+    parts = {"messages": [], "windows": [], "window_texts": {}, "calls": [], "pictures": {}}
+    for i, addr in enumerate(msgtext.pointers(data)):
+        codes = msgtext.slot_maps(pages, use[i][1])
+        parts["messages"].append((msgtext.decode(data, BANK + addr, codes)[0], codes))
+    for i, pos, width, height, key, items in windows.windows(data):
+        parts["windows"].append((pos, width, height, w(data, windows.TABLE + 8 * i + 4), key))
+        # a message window has no items and its header stops at byte 6
+        parts["window_texts"][key] = (data[BANK + key:BANK + key + (7 if items is None else 8)], items)
+    for _, addr, size, _ in battletext.entries(data):
+        at = battletext.BANK + addr
+        parts["calls"].append((data[at] >> 7, [w(data, a) for a in range(at + 1, at + size, 2)]))
+    sizes = {picture_at(data, r): w(data, r) for r in picture_pointers(data)} | dict([PLATES])
+    for at, tiles in sizes.items():
+        parts["pictures"][at] = packtiles.unpack(data, at, tiles)[0]
+    return parts
+
+
+def pack_window_text(header, items):
+    out = bytearray(header)
+    for item in items or []:
+        length, operand = 0, False
+        for code in item:
+            length += not operand
+            operand = not operand and code in windows.NUMBER
+        out += bytes([length, 0]) + words(item)
+    return bytes(out)
+
+
+def fill(out, pool, blobs):
+    """Write [(key, bytes)] back to back; {key: file offset}."""
+    at, places = pool[0], {}
+    for key, blob in blobs:
+        places[key] = at
+        at += len(blob)
+    if at > pool[1]:
+        raise ValueError(f"pool {pool[0]:06X}: {at - pool[1]} bytes too many")
+    out[pool[0]:pool[1]] = b"".join(b for _, b in blobs).ljust(pool[1] - pool[0], b"\xff")
+    return places
+
+
+def pack(data, parts):
+    """The ROM with `parts` in place of its own; text keeps the dump's order in its pool and every pointer is rewritten."""
+    out, blobs = bytearray(data), []
+    addrs = msgtext.pointers(data)
+    for i in sorted(range(len(addrs)), key=addrs.__getitem__):
+        if i in STRAY:
+            blobs.append(("stray", STRAY[i]))
+        blobs.append((i, msgtext.encode(*parts["messages"][i])))
+    places = fill(out, MESSAGES, blobs)
+    for i in range(len(addrs)):
+        out[msgtext.TABLE + 2 * i:msgtext.TABLE + 2 * i + 2] = words([places[i] - BANK])
+
+    blobs = [(key, pack_window_text(*text)) for key, text in parts["window_texts"].items()]
+    blobs += [(key, data[BANK + key:BANK + key + size]) for key, size in UNUSED_WINDOWS.items()]
+    places = fill(out, WINDOWS, sorted(blobs))
+    for i, (pos, width, height, frame, key) in enumerate(parts["windows"]):
+        at = windows.TABLE + 8 * i
+        out[at:at + 8] = words([pos]) + bytes([width, height]) + words([frame, places[key] - BANK])
+
+    addrs = [addr for _, addr, _, _ in battletext.entries(data)]
+    places = fill(out, CALLS, [(i, bytes([parts["calls"][i][0] << 7 | len(parts["calls"][i][1])])
+                                + words(parts["calls"][i][1])) for i in sorted(range(len(addrs)), key=addrs.__getitem__)])
+    for i in range(len(addrs)):
+        out[battletext.TABLE + 2 * i:battletext.TABLE + 2 * i + 2] = words([places[i] - battletext.BANK])
+
+    for at, tiles in parts["pictures"].items():
+        end = packtiles.unpack(data, at, len(tiles) // 32)[1]
+        blob = packtiles.pack(tiles)
+        # shortcut: a picture must fit its old slot; move it to free space and rewrite its records when one outgrows it
+        if len(blob) > end - at:
+            raise ValueError(f"picture {at:06X}: {len(blob) - (end - at)} bytes too many")
+        out[at:end] = blob.ljust(end - at, b"\xff")
+    return bytes(out)

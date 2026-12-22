@@ -32,7 +32,8 @@ Four text systems, all in banks `$02` and `$05`, all 16-bit BG3 tile codes, no c
 - Codes `8000`-`8003` + operand word (not counted in the length) print a number from that WRAM address. `8004` / `8005` = dakuten / handakuten on the row above. `8006` / `8007` print the current difficulty / time (config screen, id 1C).
 - Font: set 02, tiles from `0C3A00`. A-Z, 0-9 and lowercase stand-ins are there already.
 - Windows 00-05, 2B: Latin debug menus (level debug, key config, sound test, animation test), reachable by a debug flag. Leave them.
-- Windows 1F, 26, 27, 2A, 2C are message boxes.
+- Windows 1F, 26, 27, 2A, 2C are message boxes: their text header stops at byte +6, so it is 7 bytes.
+- Item lists run `$02:C198`-`$02:CB1F` back to back, 26 lists for 45 windows. Two more, `$02:C578` (140 bytes, fighter names) and `$02:C864` (64 bytes), are pointed at by nothing: `tools/repack.py` keeps them, drop them if room runs out.
 
 ## Fight names and calls - verified
 
