@@ -27,6 +27,7 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 - `dup` = the id of the full text when a box fills up in steps: those messages stay in one batch and share their rows.
 - `box` names what limits the text: `winNN` = window id, `quote` = fight quote box, `call`, `name`, `value8006`-`value8008`.
 
+- A line that needs no translation has an empty `en` and stays as it is; with `en` it is written anew (the handicap digits `W0C.01`-`08`, moved under STRONG).
 - Limits are not in the script: `tools/english.py` has them (`LINE`, `ROWS`, `LISTS`, `CALLS`, `VALUE`) and `tools/batches.py` shows and checks them.
 
 ## English engine - verified
@@ -35,11 +36,11 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 
 - **Messages: one ready-made sheet of tiles each.** No text in this game holds a variable, so the build draws every message in a proportional font: 5 lines of 188 px, 16 px apart, into 4 KB at `$C0:8000 + id * $1000` (LoROM: 8 a bank, `$C0`-`$D3`). All pointers of `$02:CB1F` go to one list of 5 x 12 cells, which shows tiles `100`-`1FF` (VRAM word `6800`, the old kana). Staff roll `88`-`95` and the blanks `00`, `84` are the original ones.
 - `$00:F080` (open a window) jumps to `Message` in `$D4:8000`: for windows 1F, 26, 27, 2C it sends the sheet in 4 parts of 1 KB, one a frame, on DMA channel 3 (structure `$00C8`), then goes on. Not channel 5: scene 4's waves drive it by HDMA (`$01:A278`) and three of the four parts got lost. Channel 3's only other user near a box is the countdown digit of the continue screen (`$01:CD1D`), in the same task. A box therefore comes 4 frames later than in the original; rows that stay the same don't flicker.
-- Paper is colour 2 in a box, 0 without one (window 27: intro and ending).
+- Paper is colour 2 in a box. Without one (window 27: intro and ending) colour 2 is black and outlines the letters: the ending's last message stands on Hikari's face, in the original too.
 - **Menus:** capitals and digits of the game's own font, 8x8. The panel set lacked 11 letters and all punctuation: drawn into the kana tiles `26`-`38`. New window places in `LAYOUT`, text column and cursor length in `LISTS`. Player 1 may use columns 1-15, player 2 columns 16-30. Window 1C is redrawn every frame, so nothing may overlap it.
 - Windows 1D and 1E also cut the holes for the fighters' portraits (`$00:F009` clears them): they move together with the portraits (`$01:DAD7`, `$01:DBD4`, `$01:DCB1` = x).
 - **Settings words** (8006-8008): new routine at `$00:F5F5`, 10 slots of 10 letters, `FFFF` ends a shorter word.
-- **Fight calls:** the same capitals at twice the height with a shadow, one column a letter. The game draws a call's second row with tile + 2, so letters lie in pairs: upper a, upper b, lower a, lower b. Tiles `54`-`8B` and `C0`-`F7`, the same in font sets 00 and 06. Calls move by changing the place in the code (list in `asm/text.asm`); 0D and 21 are the blanks that wipe a call.
+- **Fight calls:** the same capitals at twice the height with a shadow, one column a letter. The game draws a call's second row with tile + 2, so letters lie in pairs: upper a, upper b, lower a, lower b. Tiles `54`-`8B` and `C0`-`F7`, the same in font sets 00 and 06. Calls move by changing the place in the code (list in `asm/text.asm`); 0D and 21 are the blanks that wipe a call. Digits are copies of the game's own tall ones (tiles `3A`-`4D`: upper, lower of 0, then of 1, ...; palette 0). `$01:800C` prints a number flush right in 5 columns, so `LevelPlace` moves the new level by its digits.
 - **Versus fights use font set 06** (`$00:BDA8`): there tiles `8C`-`A7` are 人抜き, Ｐ, ＲＵＳＨ, 合計. So call 1F reads ＲＵＳＨ合計 and call 20 Ｐ, and `$01:8ED3` writes 人抜き ("wins in a row") behind the count over each energy bar, now WIN.
 
 ## Message boxes - verified

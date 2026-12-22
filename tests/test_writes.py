@@ -23,7 +23,7 @@ R, SCRIPT = msgtext.rom(), extract.load()
 JUMPS = {0x10, 0x30, 0x50, 0x70, 0x80, 0x90, 0xB0, 0xD0, 0xF0}  # branches with a one-byte distance
 # bytes that only look like a jump into a hook, each one read in a disassembly: {offset: what is there}
 NOT_JUMPS = {0x00248E: "operand of LDA $62", 0x002C8C: "operand of REP #$10", 0x00343E: "operand of JSL $018009",
-             0x00354A: "operand of LDA $00C1B0,X", 0x0075EA: "operand of LDA $1000,X", 0x007726: "operand of STA $1000,Y",
+             0x00354A: "operand of LDA $00C1B0,X", 0x003739: "operand of SEP #$30", 0x0075EA: "operand of LDA $1000,X", 0x007726: "operand of STA $1000,Y",
              0x00772E: "end of the old settings code, which only the hook's own table reached",
              0x108660: "picture data", 0x1CA894: "picture data", 0x1CD892: "picture data", 0x1CD897: "picture data"}
 # operation codes with a three-byte address

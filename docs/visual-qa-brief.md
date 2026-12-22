@@ -13,7 +13,7 @@ Read every line letter by letter. An `issue` is any of:
 - broken line breaks: a word split mid-line, a message ending mid-sentence with no message after it, a one-word last line that reads badly;
 - an empty box where text belongs;
 - text left over from the previous message, menu or call;
-- a picture redrawn in English (title logo; the crayon title card; BRAVO! on the rising sun; The End; HERO on the bus; ME and FOE plates; the signs OYOSHI, CRAB HEAVEN, GORGE, RANGER SHOW, MAKERANGER, KEEP OUT!) that is illegible, clipped or in the wrong colours;
+- a picture redrawn in English (title logo; the crayon title card; BRAVO! on the rising sun; The End; HERO on the bus; ME and FOE plates; the signs OYOSHI, CRAB HEAVEN, GORGE, RANGER SHOW, MAKERANGER, KEEP OUT!; ORA on the crate beside Mai in the straw mat) that is illegible, clipped or in the wrong colours;
 - a name that differs from the glossary, a typo or wrong grammar.
 
 A defect that repeats is an `issue` on every sheet it shows on. "Minor" or "systematic" is never a reason for `ok`.
@@ -26,7 +26,9 @@ Standing non-bugs, `ok`:
 - a screen mid-fade or mid-scroll, sprites or signs cut at the screen edge, a fighter standing in front of a sign or call;
 - a scene shot at a slightly different moment from its JP twin;
 - in `flow_` sheets of the story each round ends at once and the winner stands in place: a debug tool wins it; EXP numbers are then odd;
+- BRAVO! brown or bright yellow: the letters flash, as 天晴 does; ORA cut off at the picture's edge: ORANGES, the original's みかん is cut there too; the tiny red book in Makenpo's hand in the staff roll has gold lines for a title;
 - illegible squiggles on shop fronts, billboards, price plates and wall plates: the original's have no real text;
 - a fight call with an odd number of letters (PERFECT, ROUND 1) up to 5 game pixels off centre: calls stand on 8-pixel columns;
+- the same for menus, whose letters stand on 8-pixel columns too: in the title menu <STORY MODE> (12 letters) is on the centre, <VERSUS MODE> and <CONFIG MODE> (13) are 4 game pixels left of it; in the handicap box the digits 1-8 are 4 pixels off;
 - stage lists that show only the fighters' names (the original adds ST): a ruling, the row that opens the list says STAGE;
 - menus and calls in capitals, messages in mixed case: a ruling, like every wording in the glossary.

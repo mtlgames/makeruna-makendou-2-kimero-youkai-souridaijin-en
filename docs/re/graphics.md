@@ -28,17 +28,19 @@ Exact ranges in `graphics.tsv`. All are packed.
 | ranger | レンジャーショウ | "Ranger Show" | stage 7, left poster |
 | makeranger | マケラレンジャー (cut at the edge) | "Makeranger", hero-team pun | stage 7, right poster |
 | board | brush writing, likely きけん 絶対立入禁止 (read from the enlarged tiles) | "Danger! Absolutely No Entry" | stage 4, tilted grey board |
+| crate | みか (ん is cut off) | "Mandarins" | scene 1, box beside Mai in the straw mat; found in phase 8 |
+| book | a few kana 5 pixels high, not readable with certainty | a title | staff roll (scene D), book in Makenpo's hand; found in phase 8 |
 
-Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
+Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; crate `mai`; book `staff_makenpo`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
 
 ## English pictures
 
-All 13 signs are redrawn (14 rows: the crab sign has two). Checked in video memory over 400 frames of each sign's scene: no other sign changes its tiles. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
+All 15 signs are redrawn (16 rows: the crab sign has two). Checked in video memory over 400 frames of each sign's scene: no other sign changes its tiles. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
 
 | Row | English | Note |
 |---|---|---|
 | logo | MAKERUNA! MAKENDO (2) | flames, curl, eyes and the 2 are the original's; the eyes sit on the E |
-| card | MAKERUNA! MAKENDO (2) | a letter in each crayon colour, the 2 is the original's |
+| card | MAKERUNA! MAKENDO (2) | a letter in each crayon colour, none orange over the orange panel; the 2 is the original's |
 | tenasure | BRA / VO! | only the 32 x 32 pixels of each kanji have tiles of their own, the rest of the sun is mirrored |
 | oshimai | The End | |
 | bus | HERO | room for four letters; game 1's bus ad has the full HERORIN |
@@ -48,6 +50,8 @@ All 13 signs are redrawn (14 rows: the crab sign has two). Checked in video memo
 | kuimakuri | GORGE | five cells, the first and the fourth share their tiles (く) |
 | ranger, makeranger | RANGER SHOW, MAKERANGER | the 32 pixels of RANGER are the same tiles on both posters |
 | board | KEEP OUT! | reads down the board; きけん is dropped (D13) |
+| crate | ORA | the picture's edge cuts it off as it did みか(ん): ORA(NGES), over the drawn mandarin |
+| book | two gold title lines | no room for a word |
 
 ## Looked at, nothing to redraw
 

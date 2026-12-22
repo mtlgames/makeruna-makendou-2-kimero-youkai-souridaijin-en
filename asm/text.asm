@@ -183,11 +183,17 @@ org $00B536
 	lda #$03D2				; perfect, was $03D0
 org $00B578
 	lda #$04D2				; total, was $04D4
+org $00B64C
+	lda #$0316				; LEVEL UP!, was $0314
 org $00B678
 	jsl LevelPlace				; was LDA #$02D6, STA $079D
 	nop #2
 org $00B6B0
 	lda #$0216				; versus: rush total, was $0218
+org $00B6E2
+	lda #$031A				; P of P1, now half as wide and still next to the 1, was $0318
+org $00B714
+	lda #$041A				; P of P2, was $0418
 
 ; ---- versus: wins in a row, over the energy bars; 8x8 letters WIN, was tiles 8C-8E (人抜き)
 org $018ED3

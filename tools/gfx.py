@@ -29,6 +29,8 @@ ROWS = {
     "ranger": ("sign7_right", 2, 0x178000, 0, 64, 384, 64, 40),
     "makeranger": ("sign7_right", 2, 0x178000, 0, 384, 384, 64, 40),
     "board": ("sign4_left", 2, 0x160000, 0, 152, 336, 64, 96),
+    "crate": ("mai", 2, 0x19CBB4, 0, 184, 56, 24, 24),
+    "book": ("staff_makenpo", 1, 0x1E0000, 0x200, 128, 120, 24, 16),
 }
 # the versus menu's plates are three 16x16 sprites; their upper and lower tiles are two pictures: (scene, first tile in both)
 PLATES = {"plate_1p": ("vs_me", 2), "plate_2p": ("vs_foe", 8)}

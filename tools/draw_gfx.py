@@ -160,7 +160,8 @@ def card():
     put(pic, box(0, 0, 82, 16) | box(0, 16, 162, 48), 0)
     put(pic, points(lettering("Sniglet-Regular", "MAKERUNA!", 76, 12), 3, 2), 3)
     x = 3
-    for c, width, (ink, shade) in zip("MAKENDO", (26, 23, 21, 18, 23, 22, 23), ((0xB, 0xC), (5, 6), (7, 8), (9, 0xA), (3, 4), (0xB, 0xC), (5, 6))):
+    # D is green: it stands on the orange panel
+    for c, width, (ink, shade) in zip("MAKENDO", (26, 23, 21, 18, 23, 22, 23), ((0xB, 0xC), (5, 6), (7, 8), (9, 0xA), (3, 4), (7, 8), (5, 6))):
         letter = points(lettering("Sniglet-Regular", c, width - 1, 26, 3), x, 18)
         put(pic, shifted(letter, 0, 2) | shifted(letter, 0, 1), shade)
         put(pic, letter, ink)
@@ -285,6 +286,26 @@ def board():
     return pic
 
 
+def crate():
+    """ORA(NGES) on the tilted box, cut off by the picture's edge like the original's みか(ん)."""
+    pic = original("crate")
+    put(pic, {(x, y) for x, y in box(9, 8, 24, 24) | box(11, 6, 18, 8) if pic[y][x] in (1, 2, 3)}, 8)
+    ink = {p for n, c in enumerate("ORA") for p in points(pixel_text(c, height=7), 10 + 5 * n, 8 + 2 * n)}
+    put(pic, grown(ink), 1)
+    put(pic, ink, 2)
+    return pic
+
+
+def book():
+    """The cover's 5 pixel high kana can't be read with certainty and leave no room for a word: two gold title lines instead."""
+    pic = original("book")
+    for x, y in box(4, 2, 23, 9):
+        if pic[y][x] in (8, 9):
+            pic[y][x] = 0xE if x < 12 else 0xF
+    put(pic, box(6, 4, 10, 5) | box(7, 6, 11, 7) | box(14, 4, 20, 5) | box(14, 6, 20, 7), 8)
+    return pic
+
+
 def plate(row, text, dx=0):
     """dx: FOE sits a pixel to the right, which packs smaller; the upper halves of both plates share a tight slot."""
     pic = original(row)
@@ -299,7 +320,7 @@ def plate(row, text, dx=0):
 
 DRAW = {"logo": logo, "card": card, "tenasure": tenasure, "oshimai": oshimai, "bus": bus, "oyoshi": oyoshi,
         "kani": lambda: kani("kani"), "kani2": lambda: kani("kani2"), "kuimakuri": kuimakuri, "ranger": lambda: poster("ranger", [("RANGER", 1), ("SHOW", 36)], 0, 61),
-        "makeranger": lambda: poster("makeranger", [("MAKE", 11),("RANGER", 33)], 3, 64), "board": board,
+        "makeranger": lambda: poster("makeranger", [("MAKE", 11),("RANGER", 33)], 3, 64), "board": board, "crate": crate, "book": book,
         "plate_1p": lambda: plate("plate_1p", "ME"), "plate_2p": lambda: plate("plate_2p", "FOE", 1)}
 
 if __name__ == "__main__":

@@ -52,3 +52,5 @@ Sprites: 16x16 small size, tiles at word `4000`.
 ## Debug tool
 
 `tools/debug/warp.lua` lands on any scene of `tools/debug/scenes.tsv` from a cold boot and shows every string: scenes `messages`, `intro`, `ending_text`, `staff` (messages), `windows` (menus), `calls` (fight names and calls). Usage in its header. States and proof shots: `work/states/`.
+
+`tools/tour.py` runs them all, and plays whole modes without input: `story` (fight 1 to THE END, about 43,000 frames), `extra_run` (26,000), a lost fight, four drawn rounds, a versus match, the attract loop. THE END stays up until the console is reset. The difficulty (`$078A`) picks what follows scene A, the last talk (`$00:A5BA`): 0 nothing, 1 scene D (staff roll), 2 scene D and then E, 3 scene D and then C ("By the way..."). The tour plays the story at difficulty 1 and shows C and E by warp; `SCENE='ending'` with `LEVEL=2` or `3` plays up to them (both seen: messages 85-87 after the staff roll).

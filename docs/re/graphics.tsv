@@ -13,3 +13,5 @@ kuimakuri	くいまくり	153322-153460 1534F3-1535D2	150000 x3C0 (stage 2)	red 
 ranger	レンジャーショウ	17BBEF-17BCA6 17BD0F-17BD32 17BD9F-17BE88	178000 x3C0 (stage 7)	left poster
 makeranger	マケラレンジャー	17BBEF-17BC4C 17BD0F-17BD32 17BD9F-17BE17 17E0B7-17E115 17E1F1-17E249	178000 x3C0 (stage 7)	shares tiles with ranger: split them
 board	...禁止	162FE4-16304B 163108-163191 163274-163303 163526-163552 16369F-16373A 1638C8-163930 163C33-163C71 163DC9-163E69 164007-164063 16436E-1643B1 164527-1645C5 164745-1647A4 164ABE-164B02 164CB1-164D01	160000 x380 (stage 4)	tilted about 17 degrees
+crate	みか(ん)	19DD54-19DDB5 19DF7C-19DFCF 19E134-19E19A	19CBB4 x140 (scene 1)	9 tiles at the picture's right edge, cut off there
+book	(kana 5 px high, not readable)	1E0512-1E057F 1E0654-1E06A7	1E0000 xA0 (scene D)	6 tiles, two covers of a tiny book

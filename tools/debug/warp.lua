@@ -87,6 +87,8 @@ end
 for i = 0, 14 do S[string.format("scene%X", i)] = { cut = i, page = 1, wait = 20 } end
 for _, i in ipairs({ 2, 3, 5, 6, 8, 0xB }) do S[string.format("scene%X", i)] = { cut = i, at = 0x019800, wait = 200 } end
 S.tenasure = { cut = 1, page = 21, wait = 80 }   -- 天晴
+S.mai = { cut = 1, page = 14, wait = 60 }        -- みか(ん) on the crate
+S.staff_makenpo = { cut = 0xD, page = 23, wait = 60 } -- the book in his hand
 S.oshimai = { cut = 0xC, page = 4, wait = 60 }   -- おしまい
 S.messages = { extra = true, go = true, viewer = "messages" }
 for name, cut in pairs({ intro = 0, ending_text = 0xC, staff = 0xD }) do -- full-screen text: shown in its own scene
