@@ -19,7 +19,7 @@ Read every line letter by letter. An `issue` is any of:
 A defect that repeats is an `issue` on every sheet it shows on. "Minor" or "systematic" is never a reason for `ok`.
 
 Standing non-bugs, `ok`:
-- a string viewer's surroundings: `messages_` boxes always show the same portrait or background whoever speaks, `windows_` stand alone on the debug screen, `calls_` stand over round 1 (a call may cover less or more of the screen than in play), and numbers in them can be arbitrary;
+- a string viewer's surroundings: `messages_` boxes always show the same portrait or background whoever speaks, `windows_` stand alone on the debug screen, `calls_` stand over round 1 (a call may cover less or more of the screen than in play; the viewer writes each at one fixed place, so judge where a call stands only in the other shots; `calls_20` "P" is the P of P1 and P2 in `vs_tally`, 気 is what the viewer's font set has there), and numbers in them can be arbitrary;
 - a story message that repeats the one before with more lines: the box fills up step by step, so a short one may stop mid-thought;
 - anything the original's shot shows too: LV, EXP, WIN counters' digits, fighter names over the bars, PUSH START, the copyright line and the whole staff roll (with its spellings PROGRAMER, EXECTIVE) are the original's own Latin letters;
 - debug menus in Latin letters (DISP DEBUG MODE, KEY CFG and the like): the original's;
