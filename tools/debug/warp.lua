@@ -1,6 +1,7 @@
 -- Debug tool: from a cold boot, land on any scene of tools/debug/scenes.tsv, or show any string in the game's own box.
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='win3'" --frames 6000 --smoke
 --   options, each --var NAME=..: PAGE=n (stop at the scene's nth message box), HOLD=n (run n frames past the scene),
+--   PICTURES=1 (log every packed picture the game unpacks),
 --   GOD=1 (player 1 keeps full energy), PAGES=1 (msg_<n>_<id>.png of every message box on the way), LEVEL=0..3
 -- String viewers, one shot per string, from one cold boot; VIEW='1A 40' limits the ids:
 --   messages (docs/re/strings.tsv: quotes, scenes, extra mode), intro, ending_text, staff (the messages without a box),
@@ -319,6 +320,15 @@ if TRAP then -- "START-END ..." file offsets, END not included: log every piece 
       if not seen[pc] then seen[pc] = true; L.log(string.format("TRAP pc=%06X read file %06X", pc, addr)) end
     end, emu.callbackType.read, tonumber(a, 16), tonumber(b, 16) - 1, emu.cpuType.snes, prg)
   end
+end
+
+if PICTURES then -- log every packed picture the game unpacks: file offset and tile count (docs/re/graphics.md)
+  local seen = {}
+  L.on_exec(0x008788, 0x008788, function()
+    local at = (r(0x0E04) & 0x7F) << 15 | (r(0x0E03) & 0x7F) << 8 | r(0x0E02)
+    local line = string.format("PICTURE %06X x%d", at, r(0x0E01) << 8 | r(0x0E00))
+    if not seen[line] then seen[line] = true; L.log(line) end
+  end)
 end
 
 if s.at then

@@ -15,3 +15,5 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Recon: a font set used by one mode only can put other letters into the same tiles: decode each string with the font set of the screen that shows it (call 1F read 魔剣時間, versus fights show ＲＵＳＨ合計).
 - platform-snes.md §Assemblers: asar sizes `lda #!DEFINE` by the digits of the value (`10`, `$C0` give 8 bits, even after `rep #$30`): write `lda.w #!DEFINE`.
 - pipeline.md §Extract: kana drawn as letter + dakuten code reads best composed: map the code to U+3099/U+309A and normalise NFC on decode, NFD on encode; it roundtrips.
+- graphics.md §Edit and re-import: a sign on an animated background can have a second tilemap frame with its own tiles: dump video memory every few frames for some seconds, not once, before writing the layout.
+- graphics.md §Edit and re-import: a run of packed tiles can be several pictures: search the ROM for pointers to every tile start inside it, log the unpacker source addresses at run time, and test the built ROM from those addresses.

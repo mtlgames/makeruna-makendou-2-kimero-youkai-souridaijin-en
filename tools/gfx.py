@@ -24,18 +24,21 @@ ROWS = {
     "bus": ("scene4", 1, 0x1A8000, 0, 80, 40, 48, 40),
     "oyoshi": ("sign2_left", 2, 0x150000, 0, 64, 336, 64, 48),
     "kani": ("sign2_left", 2, 0x150000, 0, 128, 336, 128, 32),
+    "kani2": ("fight2", 2, 0x150000, 0, 128, 336, 128, 32),  # the crab moves: its other tilemap frame, with own upper tiles
     "kuimakuri": ("sign2_left", 2, 0x150000, 0, 336, 328, 112, 32),
     "ranger": ("sign7_right", 2, 0x178000, 0, 64, 384, 64, 40),
     "makeranger": ("sign7_right", 2, 0x178000, 0, 384, 384, 64, 40),
     "board": ("sign4_left", 2, 0x160000, 0, 152, 336, 64, 96),
 }
-# the versus menu's plates are three 16x16 sprites, 6 x 2 tiles of the block at 0D8000: (scene, first upper, first lower tile)
-PLATES = {"plate_1p": ("vs_me", 0x02, 0x10), "plate_2p": ("vs_foe", 0x08, 0x16)}
+# the versus menu's plates are three 16x16 sprites; their upper and lower tiles are two pictures: (scene, first tile in both)
+PLATES = {"plate_1p": ("vs_me", 2), "plate_2p": ("vs_foe", 8)}
+PLATE_BLOCKS = [0x0D8000, 0x0D819B]
 PLATE_PALETTE = 2
 
 
 def make_layout(dumps):
-    """{row: {block, colours, cells}}; cells = rows of [tile of the block, palette, flips] (bit 0 left-right, bit 1 upside down)."""
+    """{row: {block, colours, cells}}; cells = rows of [tile of the block, palette, flips] (bit 0 left-right, bit 1 upside down);
+    block = a list when every row of cells has its own."""
     out = {}
     for row, (scene, bg, block, base, x0, y0, width, height) in ROWS.items():
         folder = Path(dumps) / f"d_{scene}"
@@ -51,10 +54,15 @@ def make_layout(dumps):
                 tile = (word & 0x3FF) + (x % 2 ^ flips & 1) + 16 * (y % 2 ^ flips >> 1)
                 cells[-1].append([tile - base, word >> 10 & 7, flips])
         out[row] = {"block": block, "colours": colours(folder), "cells": cells}
-    for row, (scene, *lines) in PLATES.items():
-        out[row] = {"block": 0x0D8000, "colours": colours(Path(dumps) / f"d_{scene}", 128),  # sprites use the upper half
-                    "cells": [[[first + x, PLATE_PALETTE, 0] for x in range(6)] for first in lines]}
+    for row, (scene, first) in PLATES.items():
+        out[row] = {"block": PLATE_BLOCKS, "colours": colours(Path(dumps) / f"d_{scene}", 128),  # sprites use the upper half
+                    "cells": [[[first + x, PLATE_PALETTE, 0] for x in range(6)] for _ in PLATE_BLOCKS]}
     return out
+
+
+def blocks(row):
+    """The picture block of each row of cells."""
+    return row["block"] if isinstance(row["block"], list) else [row["block"]] * len(row["cells"])
 
 
 def colours(folder, first=0):
@@ -71,8 +79,8 @@ def layout():
 def picture(pictures, row):
     """Rows of colour indices as the screen shows them; a tile outside the block is 0."""
     out = [[0] * (8 * len(row["cells"][0])) for _ in range(8 * len(row["cells"]))]
-    tiles = pictures[row["block"]]
-    for cy, line in enumerate(row["cells"]):
+    for cy, (line, block) in enumerate(zip(row["cells"], blocks(row))):
+        tiles = pictures[block]
         for cx, (tile, _, flips) in enumerate(line):
             if 0 <= tile < len(tiles) // 32:
                 for y, pixels in enumerate(packtiles.pixels(tiles[32 * tile:32 * tile + 32])):
@@ -92,20 +100,20 @@ def redraw(pictures):
     done = {}  # (block, tile): (its new pixels, the first row that drew them)
     for name, row in layout().items():
         lines, old = art(name), picture(pictures, row)
-        for cy, line in enumerate(row["cells"] if lines else []):
+        for cy, (line, block) in enumerate(zip(row["cells"], blocks(row)) if lines else []):
             for cx, (tile, _, flips) in enumerate(line):
                 new = [lines[8 * cy + y][8 * cx:8 * cx + 8] for y in range(8)]
                 if new == ["." * 8] * 8:
                     continue
-                if not 0 <= tile < len(out[row["block"]]) // 32:
+                if not 0 <= tile < len(out[block]) // 32:
                     raise ValueError(f"gfx/{name}.txt: the tile at {cx},{cy} is not in the block")
                 new = [[c if ch == "." else int(ch, 16) for ch, c in zip(text, old[8 * cy + y][8 * cx:8 * cx + 8])]
                        for y, text in enumerate(new)]
                 new = [r[::-1] if flips & 1 else r for r in (new[::-1] if flips & 2 else new)]
-                if done.setdefault((row["block"], tile), (new, name))[0] != new:
+                if done.setdefault((block, tile), (new, name))[0] != new:
                     raise ValueError(f"gfx/{name}.txt: tile {tile:X} at {cx},{cy} is drawn twice with different pixels "
-                                     f"(first in {done[row['block'], tile][1]})")
-                out[row["block"]][32 * tile:32 * tile + 32] = packtiles.planar(new)
+                                     f"(first in {done[block, tile][1]})")
+                out[block][32 * tile:32 * tile + 32] = packtiles.planar(new)
     return {at: bytes(tiles) for at, tiles in out.items()}
 
 
@@ -113,9 +121,9 @@ def shared():
     """{row: [(x, y, tile, how often the row shows it)]} of the tiles a row shows more than once."""
     out = {}
     for name, row in layout().items():
-        flat = [(x, y, c[0]) for y, line in enumerate(row["cells"]) for x, c in enumerate(line)]
+        flat = [(x, y, (block, c[0])) for y, (line, block) in enumerate(zip(row["cells"], blocks(row))) for x, c in enumerate(line)]
         numbers = [t for *_, t in flat]
-        out[name] = [(x, y, t, numbers.count(t)) for x, y, t in flat if numbers.count(t) > 1]
+        out[name] = [(x, y, t[1], numbers.count(t)) for x, y, t in flat if numbers.count(t) > 1]
     return out
 
 

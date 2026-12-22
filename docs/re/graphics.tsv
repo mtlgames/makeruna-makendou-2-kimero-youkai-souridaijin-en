@@ -4,10 +4,11 @@ card	まけるな！まけんどお２	193DC8-1948EF	193DC8 x80 (scenes 2 3 5 6 
 tenasure	天晴	191D8A-193DC8	191D8A x180 (scene 1)	letters in the sunburst, about tiles D0-120 of the block
 oshimai	おしまい	1CA6F5-1CAE3A	1C8000 x280 (scenes C E)	70 tiles
 bus	ヘロリン	1A866B-1A86ED 1A8831-1A88C7 1A8A73-1A8B01	1A8000 x1E0 (scene 4)	12 tiles, plate is slanted
-plate_1p	じぶん	0D8000-0D8389	0D8000 (packed, sprites)	tiles 2-7 over 10-15 (hex) of the first 32, 48x16 px
-plate_2p	てき	0D8000-0D8389	0D8000 (packed, sprites)	tiles 8-D over 16-1B (hex) of the same 32, 48x16 px
+plate_1p	じぶん	0D8000-0D8328	0D8000 xE, 0D819B xE (records 011931, 011938; sprites)	tiles 2-7 of both pictures, upper over lower half, 48x16 px
+plate_2p	てき	0D8000-0D8328	0D8000 xE, 0D819B xE (records 011931, 011938; sprites)	tiles 8-D of both pictures, upper over lower half, 48x16 px
 oyoshi	およし	15035C-1503A2 1504A9-150573 1505B6-15093D 150A38-150ABF	150000 x3C0 (stage 2)	two sizes; some tiles repeat
 kani	かに天国	150661-150677 150755-15076E 151858-1519C0 151BE4-151C73 151F0F-151FFC 15220A-152277	150000 x3C0 (stage 2)	board shared with its frame
+kani2	かに天国	151DAB-151DF2 151F82-1520CC 15220A-152277	150000 x3C0 (stage 2)	second frame of the moving crab: own upper tiles, lower ones shared with kani
 kuimakuri	くいまくり	153322-153460 1534F3-1535D2	150000 x3C0 (stage 2)	red cells, 20 tiles
 ranger	レンジャーショウ	17BBEF-17BCA6 17BD0F-17BD32 17BD9F-17BE88	178000 x3C0 (stage 7)	left poster
 makeranger	マケラレンジャー	17BBEF-17BC4C 17BD0F-17BD32 17BD9F-17BE17 17E0B7-17E115 17E1F1-17E249	178000 x3C0 (stage 7)	shares tiles with ranger: split them

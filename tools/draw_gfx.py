@@ -238,8 +238,8 @@ OYOSHI = THIN | {"O": "#### #..# #..# #..# ####", "S": "#### #... #### ...# ####
 CURTAIN = {"O": "### #.# #.# #.# ###", "Y": THIN["Y"], "S": "### #.. ### ..# ###", "H": "#.# #.# ### #.# #.#", "I": THIN["I"]}
 
 
-def kani():
-    pic, mask = original("kani"), pixel_text("CRAB HEAVEN", BOLD)
+def kani(row):
+    pic, mask = original(row), pixel_text("CRAB HEAVEN", BOLD)
     put(pic, box(32, 12, 96, 20), 0xB)
     put(pic, points(mask, centre(mask, 32, 96), 12), 1)
     return pic
@@ -285,21 +285,22 @@ def board():
     return pic
 
 
-def plate(row, text):
+def plate(row, text, dx=0):
+    """dx: FOE sits a pixel to the right, which packs smaller; the upper halves of both plates share a tight slot."""
     pic = original(row)
     for y in range(1, 15):
         pic[y][1:47] = [pic[y][1]] * 46
     mask = stretched(pixel_text(text, BOLD), 2, [0, 0, 1, 2, 3, 3, 4, 5, 6, 6])
-    ink = points(mask, centre(mask, 0, 48), 3)
+    ink = points(mask, centre(mask, 0, 48) + dx, 3)
     put(pic, grown(ink) & box(1, 1, 47, 15), 1)
     put(pic, ink, 2)
     return pic
 
 
-DRAW = {"logo": logo, "card": card, "tenasure": tenasure, "oshimai": oshimai, "bus": bus, "oyoshi": oyoshi, "kani": kani,
-        "kuimakuri": kuimakuri, "ranger": lambda: poster("ranger", [("RANGER", 1), ("SHOW", 36)], 0, 61),
+DRAW = {"logo": logo, "card": card, "tenasure": tenasure, "oshimai": oshimai, "bus": bus, "oyoshi": oyoshi,
+        "kani": lambda: kani("kani"), "kani2": lambda: kani("kani2"), "kuimakuri": kuimakuri, "ranger": lambda: poster("ranger", [("RANGER", 1), ("SHOW", 36)], 0, 61),
         "makeranger": lambda: poster("makeranger", [("MAKE", 11),("RANGER", 33)], 3, 64), "board": board,
-        "plate_1p": lambda: plate("plate_1p", "ME"), "plate_2p": lambda: plate("plate_2p", "FOE")}
+        "plate_1p": lambda: plate("plate_1p", "ME"), "plate_2p": lambda: plate("plate_2p", "FOE", 1)}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or DRAW:

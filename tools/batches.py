@@ -51,7 +51,7 @@ TOKEN = re.compile(r"\{[^}\n]*\}")  # control codes and placeholders; must survi
 FREE = {"{nl}", "{0094}"}  # layout codes the English may place freely ({0094} = a letter of コンフィグ on the title menu)
 VARIABLE = r"\{800[0-37][^}]*\}"  # a number the game draws: "1st" comes out as "1th"
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text: EN keeps JP's conversions in order
-HONORIFICS = {}  # per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped
+HONORIFICS = {"さん": "-san"}  # D1; per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped
 NEWLINE = "{nl}"  # how the script writes a line break inside en, e.g. "[nl]"
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)

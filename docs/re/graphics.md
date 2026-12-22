@@ -4,6 +4,7 @@
 
 - **Packed 4bpp tiles** (unpacker `$00:8788`, called as `JSL $00:8033` with `$0E00` = tile count, `$0E02` = source, `$0E05` = WRAM target). Per tile: 4 bytes = the 8 pixels of row 0, low nibble first; then for rows 1-7 a mask byte and one nibble per set bit (padded to a byte), a clear bit repeats row 0. `tools/packtiles.py` packs and unpacks, byte-exact on every block of all 15 scenes.
 - **Block pointers**: `$05:923A`, 5 bytes each `[count][24-bit address]`: 0-9 fight stages, A title logo, B-C others. Scenes: `$03:8000` (`tools/scenescript.py` lists them). Both hold full 24-bit addresses, so a block that grows can move to free space.
+- **Versus plates**: upload records `[tiles: 2][VRAM: 2][address: 3]` at file `11931`, `11938`, `11943`, `1194A` cut the run at `0D8000` into four pictures of 14 tiles (`0D8000`, `0D819B`, `0D8328`, `0D84EA`; the last two are the continue screen's countdown). Each must stay at its address, so each has its own slot (`repack.PLATE_RECORDS`). `warp.lua` with `PICTURES=1` logs every address the game unpacks from; in all 109 scenes no other one points into the middle of a picture.
 - `tools/packscan.py OUTDIR` finds and unpacks every packed run in the ROM; `tools/findtiles.py` finds the ROM source of tiles in a video memory dump.
 - Fonts are raw 2bpp (`text.md`). Some sprites are raw 4bpp.
 - Tile order in a 16x16 BG block: t, t+1 over t+16, t+17.
@@ -22,17 +23,17 @@ Exact ranges in `graphics.tsv`. All are packed.
 | plate_1p | じぶん | "You" | versus menu, red plate over the portrait (sprites) |
 | plate_2p | てき | "Foe" | versus menu, blue plate over the portrait (sprites) |
 | oyoshi | およし (neon sign, and small on the curtain below) | a bar name, "Oyoshi" | stage 2, left |
-| kani | かに天国 | "Crab Heaven" (after the Dotonbori crab restaurant) | stage 2, centre |
+| kani, kani2 | かに天国 | "Crab Heaven" (after the Dotonbori crab restaurant) | stage 2, centre; the crab moves, so there are two tilemap frames with own upper tiles |
 | kuimakuri | くいまくり | "Eat Like Mad" (after Cui-daore) | stage 2, right |
 | ranger | レンジャーショウ | "Ranger Show" | stage 7, left poster |
 | makeranger | マケラレンジャー (cut at the edge) | "Makeranger", hero-team pun | stage 7, right poster |
-| board | brush writing, likely 絶対立入禁止 under one or two unread characters (guess, from a zoomed shot of warp scene `sign4_left`) | "Absolutely No Entry" | stage 4, tilted grey board |
+| board | brush writing, likely きけん 絶対立入禁止 (read from the enlarged tiles) | "Danger! Absolutely No Entry" | stage 4, tilted grey board |
 
 Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
 
 ## English pictures
 
-All 13 rows are redrawn. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
+All 13 signs are redrawn (14 rows: the crab sign has two). Checked in video memory over 400 frames of each sign's scene: no other sign changes its tiles. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
 
 | Row | English | Note |
 |---|---|---|
@@ -41,12 +42,12 @@ All 13 rows are redrawn. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (co
 | tenasure | BRA / VO! | only the 32 x 32 pixels of each kanji have tiles of their own, the rest of the sun is mirrored |
 | oshimai | The End | |
 | bus | HERO | room for four letters; game 1's bus ad has the full HERORIN |
-| plates | ME, FOE | as MY FIGHTER / MY FOE in the versus list |
+| plates | ME, FOE | as MY FIGHTER / MY FOE in the versus list; FOE sits a pixel to the right to pack into its slot |
 | oyoshi | OYOSHI | twice, neon and curtain |
 | kani | CRAB HEAVEN | |
 | kuimakuri | GORGE | five cells, the first and the fourth share their tiles (く) |
 | ranger, makeranger | RANGER SHOW, MAKERANGER | the 32 pixels of RANGER are the same tiles on both posters |
-| board | KEEP OUT! | reads down the board |
+| board | KEEP OUT! | reads down the board; きけん is dropped (D13) |
 
 ## Looked at, nothing to redraw
 

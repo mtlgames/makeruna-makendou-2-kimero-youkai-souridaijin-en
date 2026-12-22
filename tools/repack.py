@@ -18,7 +18,8 @@ UNUSED_WINDOWS = {0xC578: 140, 0xC864: 64}  # old menu lists nothing points to: 
 VALUES = {0x8006: (0x00765A, 4, 7), 0x8007: (0x0076E1, 4, 2), 0x8008: (0x007731, 2, 4)}
 TEXT_RANGES = [MESSAGES, WINDOWS, CALLS, *((at, at + 2 * n * size) for at, n, size in VALUES.values())]
 PICTURES, PICTURE_COUNT =0x02923A, 13  # [tiles: 2][address: 3] each: stages, logo, others
-PLATES = (0x0D8000, 0x20)  # versus menu plates: the address is in code, not in a table
+# versus menu plates: four pictures back to back, each with its own upload record [tiles: 2][VRAM: 2][address: 3]
+PLATE_RECORDS = (0x011931, 0x011938, 0x011943, 0x01194A)
 
 
 def w(data, at):
@@ -42,6 +43,12 @@ def picture_at(data, record):
     return (data[record + 4] & 0x7F) << 15 | w(data, record + 2) & 0x7FFF
 
 
+def picture_sizes(data):
+    """{file offset: tiles} of every picture, at the address the game unpacks it from."""
+    return ({picture_at(data, r): w(data, r) for r in picture_pointers(data)}
+            | {picture_at(data, r + 2): w(data, r) for r in PLATE_RECORDS})
+
+
 def unpack(data):
     """messages: [(text, {code: char})] by id; windows: [(tilemap offset, width, height, frame, text key)] by id;
     window_texts: {key: (header, items or None)}; calls: [(big glyphs?, codes)] by id; values: {menu code: [codes]};
@@ -60,8 +67,7 @@ def unpack(data):
         parts["calls"].append((data[at] >> 7, [w(data, a) for a in range(at + 1, at + size, 2)]))
     for code, (at, count, size) in VALUES.items():
         parts["values"][code] = [[w(data, at + 2 * (i * size + k)) for k in range(size)] for i in range(count)]
-    sizes = {picture_at(data, r): w(data, r) for r in picture_pointers(data)} | dict([PLATES])
-    for at, tiles in sizes.items():
+    for at, tiles in picture_sizes(data).items():
         parts["pictures"][at] = packtiles.unpack(data, at, tiles)[0]
     return parts
 
