@@ -7,3 +7,4 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md: a run that seems slow may be queueing for `emu.py`'s machine-wide slots (EMU_SLOTS, shared with other repos); the "waiting for a free emulator slot" line is on stdout, so redirecting to /dev/null hides it.
 - emulator-qa.md: `L.save_state` from an exec hook saves on the next instruction, after that hook site: start a string viewer's state a few instructions before the read you override, or every reload misses the first override.
 - emulator-qa.md: a viewer that logs "159 strings" can still draw the wrong ones (repeated ids, wrong font page, half a two-row string): read its sheet against the extracted text before trusting it.
+- emulator-qa.md: a Mesen read callback on `snesPrgRom` takes file offsets, covers every mirror and also fires for DMA reads (pc = the DMA start code), so one hook proves free space; compare proof shots as well.

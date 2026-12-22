@@ -45,7 +45,7 @@ Four text systems, all in banks `$02` and `$05`, all 16-bit BG3 tile codes, no c
 
 ## Free space
 
-Fill runs with a few stray bits (EPROM noise), so these are candidates: not proven with a trap build yet (phase 3).
+Fill runs with a few stray bits (EPROM noise). Verified with `tools/trap.py` (2026-12-23): all ranges filled with `DB`, 109 warp scenes from a cold boot, no CPU or DMA read there and every proof shot unchanged. The scenes don't cover every fighter's moves; no long-address instruction in banks `$00`-`$07` points into the ranges.
 
 | Range (file) | Bytes | Note |
 |---|---|---|
