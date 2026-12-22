@@ -165,14 +165,16 @@ def width_problems(entry, en):
 
 
 def story(synopsis):
-    """[(chapter, [entries in story order])]: each `## heading` of the synopsis with a `scripts: GLOB ..` line (globs
-    under script/, in story order). Replace when chapters split inside one script file or follow a route table."""
-    out = []
+    """[(chapter, [entries in story order])]: each `## heading` of the synopsis with a `scripts: GLOB|ID ..` line (globs
+    under script/, or the id of one entry: fight quotes are filed by speaker, not in story order)."""
+    out, by_id = [], index()
     for line in synopsis.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             out.append((line[3:].strip(), []))
         elif out and line.lower().startswith("scripts:"):
             for g in line.split(":", 1)[1].split():
+                if g in by_id:
+                    out[-1][1].append(by_id[g])
                 for path in sorted(SCRIPT.glob(g)):
                     doc = json.loads(path.read_text(encoding="utf-8"))
                     out[-1][1].extend(doc[ENTRIES] if isinstance(doc, dict) else doc)
@@ -250,8 +252,9 @@ def problems(entry, en, terms):
         out.append(f"unencodable characters {bad}")
     padded = [TOKEN.sub(lambda m: " " if m[0] in PADS else m[0], t) for t in (jp, en)]
     # PADS count only as leading: a centring pad code; trailing pads of a fixed-width field are the build's job
+    placed = "box" in entry and entry["id"][0] in "WC"  # menus and calls: tools/english.py places them, JP's blanks say nothing
     for side, cut, (j, e) in (("leading", str.lstrip, padded), ("trailing", str.rstrip, (jp, en))):
-        if cut(j, BLANK) != j and cut(e, BLANK) == e:  # a pad the layout needs was lost; an added one centres
+        if not placed and cut(j, BLANK) != j and cut(e, BLANK) == e:  # a pad the layout needs was lost; an added one centres
             out.append(f"{side} blank differs from the JP")
     if re.search(r"\\u[0-9a-fA-F]{4}", en) or "\t" in en:
         out.append("escape sequence or tab in the English")

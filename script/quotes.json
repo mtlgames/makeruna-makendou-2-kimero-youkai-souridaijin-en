@@ -12,7 +12,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ワーイ！Ｊリーグだぁー！{nl}パフーッ！パフーッ！",
-  "en": ""
+  "en": "Yaaay! It's the J.League!{nl}Toot toot! Toot toot!"
  },
  {
   "id": "M02",
@@ -20,7 +20,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ねえねえ。変なおじさん。{nl}タコやきたべるー？",
-  "en": ""
+  "en": "Hey, hey, weird mister!{nl}Want some takoyaki?"
  },
  {
   "id": "M03",
@@ -28,7 +28,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ドロさん。私・・・。{nl}おなかすいたァー！",
-  "en": ""
+  "en": "Doro-san, I...{nl}I'm so hungryyy!"
  },
  {
   "id": "M04",
@@ -36,7 +36,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "かっちょいー！ねえねえ{nl}ドロさん。このおっきい{nl}ロボットのおもちゃ{nl}もらってもいいー？",
-  "en": ""
+  "en": "So cool! Hey, hey, Doro-san!{nl}Can I keep this great big{nl}toy robot?"
  },
  {
   "id": "M05",
@@ -44,7 +44,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "わぁーっ！きれーな{nl}ゆうやけー！！",
-  "en": ""
+  "en": "Wooow! What a pretty{nl}sunset!!"
  },
  {
   "id": "M06",
@@ -52,7 +52,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ひょっとして？おじさん{nl}オカマさん？",
-  "en": ""
+  "en": "Say, mister...{nl}Are you maybe a drag queen?"
  },
  {
   "id": "M07",
@@ -60,7 +60,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "わーい！遊園地だァー！{nl}あとでジェットコースター{nl}のーろおっと！",
-  "en": ""
+  "en": "Yaaay! An amusement park!{nl}I'm gonna ride the roller{nl}coaster later!"
  },
  {
   "id": "M08",
@@ -68,7 +68,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "すっげー！このお城、空に{nl}うかんでるー。{nl}かっちょいー！！",
-  "en": ""
+  "en": "Whoaaa! This castle's floating{nl}in the sky!{nl}So cool!!"
  },
  {
   "id": "M09",
@@ -76,7 +76,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "悪い妖怪には、ぜったいに{nl}負けないからね！",
-  "en": ""
+  "en": "I'll never, ever lose{nl}to a bad yokai!"
  },
  {
   "id": "M0A",
@@ -84,7 +84,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "あー！ムシしたなー！！",
-  "en": ""
+  "en": "Hey! You just ignored me!!"
  },
  {
   "id": "M0B",
@@ -92,7 +92,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "私はダレの挑戦でも{nl}受けるのだ！",
-  "en": ""
+  "en": "I'll take on any challenger!"
  },
  {
   "id": "M0C",
@@ -100,7 +100,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "わはははは・・・。{nl}正義は勝つのだ！",
-  "en": ""
+  "en": "Wahahahaha...{nl}Justice always wins!"
  },
  {
   "id": "M0D",
@@ -108,7 +108,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "このまま負けたく{nl}ないよーっ！",
-  "en": ""
+  "en": "I don't wanna lose{nl}like thiiis!"
  },
  {
   "id": "M0E",
@@ -116,7 +116,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "こんどは、負けない{nl}からねーっ！！",
-  "en": ""
+  "en": "I won't lose{nl}this tiiime!!"
  },
  {
   "id": "M0F",
@@ -124,7 +124,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "もうしなァーい！",
-  "en": ""
+  "en": "I quiiit!"
  },
  {
   "id": "M10",
@@ -132,7 +132,7 @@
   "speaker": "Masoccer",
   "box": "quote",
   "jp": "妖怪総理大臣の座は、{nl}このオレが、かならず{nl}ゲットしてみせるぜ！",
-  "en": ""
+  "en": "The Yokai Prime Minister's{nl}seat is my goal, and I always{nl}score my goals!"
  },
  {
   "id": "M11",
@@ -140,7 +140,7 @@
   "speaker": "Masoccer",
   "box": "quote",
   "jp": "オレの話を、きけぇーっ！",
-  "en": ""
+  "en": "Listen when I'm talkiiing!"
  },
  {
   "id": "M12",
@@ -148,7 +148,7 @@
   "speaker": "Masoccer",
   "box": "quote",
   "jp": "オレのスーパーシュートで{nl}あの世までふっとびな！",
-  "en": ""
+  "en": "My super shot's gonna send you{nl}flying to the next world!"
  },
  {
   "id": "M13",
@@ -156,7 +156,7 @@
   "speaker": "Masoccer",
   "box": "quote",
   "jp": "フィールドの魔術師とは{nl}オレの事さ！",
-  "en": ""
+  "en": "The wizard of the field?{nl}That's me!"
  },
  {
   "id": "M14",
@@ -164,7 +164,7 @@
   "speaker": "Masoccer",
   "box": "quote",
   "jp": "みたか！これが{nl}エースストライカーの{nl}スーパーシュートだ！",
-  "en": ""
+  "en": "See that? That's the super{nl}shot of an ace striker!"
  },
  {
   "id": "M15",
@@ -172,7 +172,7 @@
   "speaker": "Makkey",
   "box": "quote",
   "jp": "ワイが日本一のギャグ王{nl}マッキー様や。{nl}お笑いの恐さと面白さを{nl}たっぷりと教えたるでぇ！",
-  "en": ""
+  "en": "I'm the great Makkey, the{nl}number one gag king in Japan!{nl}I'm gonna teach ya good just{nl}how scary and how funny{nl}comedy can be!"
  },
  {
   "id": "M16",
@@ -180,7 +180,7 @@
   "speaker": "Makkey",
   "box": "quote",
   "jp": "おお！こりゃすまんな{nl}・・・って{nl}人の話をきけ！ボケー！！",
-  "en": ""
+  "en": "Oh! Well, ain't that nice{nl}of ya...{nl}Hey, listen when I'm talkin',{nl}ya dummy!!"
  },
  {
   "id": "M17",
@@ -188,7 +188,7 @@
   "speaker": "Makkey",
   "box": "quote",
   "jp": "ワイのお笑いは・・・{nl}きっついでぇ！",
-  "en": ""
+  "en": "My jokes...{nl}They're gonna hit ya hard!"
  },
  {
   "id": "M18",
@@ -196,7 +196,7 @@
   "speaker": "Makkey",
   "box": "quote",
   "jp": "お笑いを、なめたら{nl}あかんでぇー！",
-  "en": ""
+  "en": "Don't ya go takin'{nl}comedy lightly!"
  },
  {
   "id": "M19",
@@ -204,7 +204,7 @@
   "speaker": "Madonna",
   "box": "quote",
   "jp": "私は・・・美しい・・・。{nl}そして美しいものがすき。{nl}だから、あなたも美しく{nl}してあげる。血の色で{nl}そめてさしあげるわ。",
-  "en": ""
+  "en": "I am... beautiful...{nl}And I love beautiful things.{nl}So I'll make you beautiful{nl}too. I shall dye you in the{nl}color of blood."
  },
  {
   "id": "M1A",
@@ -212,7 +212,7 @@
   "speaker": "Madonna",
   "box": "quote",
   "jp": "・・・おねがいだから{nl}人の話をきいてね・・・。",
-  "en": ""
+  "en": "...I beg of you...{nl}Listen when I'm talking..."
  },
  {
   "id": "M1B",
@@ -220,7 +220,7 @@
   "speaker": "Madonna",
   "box": "quote",
   "jp": "私の芸術を、あなたに{nl}うけとめられるかしら？",
-  "en": ""
+  "en": "Can you truly take in{nl}my art, I wonder?"
  },
  {
   "id": "M1C",
@@ -228,7 +228,7 @@
   "speaker": "Madonna",
   "box": "quote",
   "jp": "美しさは、強さ・・・{nl}だから私は、この世で{nl}一番強いのよ・・・。",
-  "en": ""
+  "en": "Beauty is strength...{nl}And so I am the strongest{nl}in all the world..."
  },
  {
   "id": "M1D",
@@ -236,7 +236,7 @@
   "speaker": "Garekky",
   "box": "quote",
   "jp": "ガオーーーン！！おろかな{nl}人間よ！パワーアップした{nl}おれのすがたをみよ！！",
-  "en": ""
+  "en": "Graaawr!! Foolish human!{nl}Look upon me in my{nl}powered-up form!!"
  },
  {
   "id": "M1E",
@@ -244,7 +244,7 @@
   "speaker": "Garekky",
   "box": "quote",
   "jp": "ガオーーーン！おれを{nl}バカにするなァーー！！",
-  "en": ""
+  "en": "Graaawr! Don't you make{nl}fun of meee!!"
  },
  {
   "id": "M1F",
@@ -252,7 +252,7 @@
   "speaker": "Garekky",
   "box": "quote",
   "jp": "ガオーーーン！おれの{nl}身体を、ながれるオイルは{nl}血よりもアツイのだ！！",
-  "en": ""
+  "en": "Graaawr! The oil that runs{nl}through my body is{nl}hotter than blood!!"
  },
  {
   "id": "M20",
@@ -260,7 +260,7 @@
   "speaker": "Maririn",
   "box": "quote",
   "jp": "主婦だからって{nl}あまくみると恐いリン。{nl}家事できたえた技を{nl}みせてあげるリン！",
-  "en": ""
+  "en": "Underestimate me because I'm a{nl}housewife and you'll be sorry,{nl}rin. I'll show you the moves I{nl}honed doing housework, rin!"
  },
  {
   "id": "M21",
@@ -268,7 +268,7 @@
   "speaker": "Maririn",
   "box": "quote",
   "jp": "あなた学校で、人の話は{nl}ちゃんとききなさいって{nl}おそわらなかったリン？",
-  "en": ""
+  "en": "Didn't they teach you at school{nl}to listen when people are{nl}talking, rin?"
  },
  {
   "id": "M22",
@@ -276,7 +276,7 @@
   "speaker": "Maririn",
   "box": "quote",
   "jp": "母の力を見せるリン！",
-  "en": ""
+  "en": "I'll show you a mother's{nl}power, rin!"
  },
  {
   "id": "M23",
@@ -284,7 +284,7 @@
   "speaker": "Maririn",
   "box": "quote",
   "jp": "生活かかってるんですもの{nl}負けられないリン！！",
-  "en": ""
+  "en": "I've got a family to feed!{nl}I can't afford to lose, rin!!"
  },
  {
   "id": "M24",
@@ -292,7 +292,7 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "なーに？こむすめ。{nl}あたしとやるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。",
-  "en": ""
+  "en": "Whaaat, little girl?{nl}You want to take me on?{nl}Oooh, fine. I'll give you{nl}a good thrashing, swee-tie."
  },
  {
   "id": "M25",
@@ -300,7 +300,7 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "むきーっ！おじさんって{nl}言ったわね！{nl}ゆるさないわよ！！",
-  "en": ""
+  "en": "Grrrr! You called me MISTER!{nl}I'll never forgive you!!"
  },
  {
   "id": "M26",
@@ -308,7 +308,7 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "なーに？このあたしと{nl}やるっていうの？{nl}いいわよん。こてんぱんに{nl}してあ・げ・る。",
-  "en": ""
+  "en": "Whaaat? You want to take on{nl}little old me?{nl}Oooh, fine. I'll give you{nl}a good thrashing, swee-tie."
  },
  {
   "id": "M27",
@@ -316,7 +316,7 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "あーら？あたしと戦う{nl}なんて１０年は・や・い{nl}わよーん。",
-  "en": ""
+  "en": "Oh, myyy! You're ten years{nl}too ea-a-arly to fight me, hon."
  },
  {
   "id": "M28",
@@ -324,7 +324,7 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "どうかしら。あたしの{nl}技の味は？こむすめには{nl}ちょっとハードすぎた{nl}かしらん。",
-  "en": ""
+  "en": "So, how did my moves taste?{nl}Maybe they were a teensy bit{nl}too strong for a little girl?"
  },
  {
   "id": "M29",
@@ -332,7 +332,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "すべての妖怪たちを{nl}退治するまでおれは戦う！{nl}おれは！孤独のヒーロー！{nl}マケンカー",
-  "en": ""
+  "en": "I'll fight until every last{nl}yokai is vanquished!{nl}I am the lone hero!{nl}Makenka!"
  },
  {
   "id": "M2A",
@@ -340,7 +340,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "人の話をきけーーーぇ！！",
-  "en": ""
+  "en": "Listen when I'm{nl}talkiiiiing!!"
  },
  {
   "id": "M2B",
@@ -348,7 +348,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "まっていろ妖怪ども。{nl}おれが妖怪総理大臣に{nl}なって、おまえたちを{nl}ほろぼしてやる！！",
-  "en": ""
+  "en": "Just you wait, yokai scum.{nl}I'll become the Yokai Prime{nl}Minister, and then I'll{nl}destroy you all!!"
  },
  {
   "id": "M2C",
@@ -356,7 +356,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "お前を退治してやる！",
-  "en": ""
+  "en": "I will vanquish you!"
  },
  {
   "id": "M2D",
@@ -364,7 +364,7 @@
   "speaker": "Makenka",
   "box": "quote",
   "jp": "まっていろ妖怪ども。{nl}おれが、おまえたちを{nl}ほろぼしてやる！！",
-  "en": ""
+  "en": "Just you wait, yokai scum.{nl}I'll destroy you all!!"
  },
  {
   "id": "M2E",
@@ -372,7 +372,7 @@
   "speaker": "Makenro",
   "box": "quote",
   "jp": "あら？舞じゃないのね。{nl}あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！",
-  "en": ""
+  "en": "Oh? You're not Mai, I see.{nl}You're hardly a worthy foe,{nl}but very well! I myself shall{nl}be your opponent!"
  },
  {
   "id": "M2F",
@@ -380,7 +380,7 @@
   "speaker": "Makenro",
   "box": "quote",
   "jp": "きーーーっ！この私を{nl}無視したわね！{nl}ゆるさなくってよ！！",
-  "en": ""
+  "en": "Eeeeergh! How dare you{nl}ignore me!{nl}I shall not forgive this!!"
  },
  {
   "id": "M30",
@@ -388,7 +388,7 @@
   "speaker": "Makenro",
   "box": "quote",
   "jp": "あなたじゃ役不足だけど。{nl}よくってよ！この私が{nl}お相手してさしあげるわ！",
-  "en": ""
+  "en": "You're hardly a worthy foe,{nl}but very well! I myself shall{nl}be your opponent!"
  },
  {
   "id": "M31",
@@ -396,7 +396,7 @@
   "speaker": "Makenro",
   "box": "quote",
   "jp": "おーほほほほほ・・・。{nl}光栄に思いなさい。{nl}私と戦えるなんてめったに{nl}無いことよ。",
-  "en": ""
+  "en": "Oh-ho-ho-ho-ho...{nl}Consider it an honor.{nl}It isn't every day that{nl}one gets to fight me."
  },
  {
   "id": "M32",
@@ -404,7 +404,7 @@
   "speaker": "Makenro",
   "box": "quote",
   "jp": "安心なさい。私の球ひろい{nl}として、一生つかって{nl}さしあげるわ。",
-  "en": ""
+  "en": "Rest assured. I shall keep you{nl}as my ball girl for the rest{nl}of your life."
  },
  {
   "id": "M33",
@@ -412,7 +412,7 @@
   "speaker": "Makenpo",
   "box": "quote",
   "jp": "・・・・・・。",
-  "en": ""
+  "en": "......"
  },
  {
   "id": "M34",
@@ -420,7 +420,7 @@
   "speaker": "Makenpo",
   "box": "quote",
   "jp": "滅ぶがよい・・・。",
-  "en": ""
+  "en": "Perish..."
  },
  {
   "id": "M35",
@@ -428,7 +428,7 @@
   "speaker": "Makenpo",
   "box": "quote",
   "jp": "我に、はむかうおろか者よ{nl}その罪を自らの死で{nl}あがなうがよい！",
-  "en": ""
+  "en": "Fool who dares defy me,{nl}atone for that sin{nl}with your own death!"
  },
  {
   "id": "M36",
@@ -436,7 +436,7 @@
   "speaker": "Makenpo",
   "box": "quote",
   "jp": "身のほど知らずとは、{nl}お前のような者の事を{nl}言うのだ。",
-  "en": ""
+  "en": "Those who know not their{nl}place: that is what{nl}the likes of you are."
  },
  {
   "id": "M37",
@@ -444,7 +444,7 @@
   "speaker": "Makenpo",
   "box": "quote",
   "jp": "ふははははは・・・・{nl}滅びろ！人間たちよ！！",
-  "en": ""
+  "en": "Fwahahahaha...{nl}Perish, humans!!"
  },
  {
   "id": "M38",
@@ -452,7 +452,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "えー？もう終りー！{nl}変なおじさん、よわーい！",
-  "en": ""
+  "en": "Huuuh? Over already?{nl}That weird mister's so weak!"
  },
  {
   "id": "M39",
@@ -460,7 +460,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "マッカダッシュは、{nl}無敵なのだ！",
-  "en": ""
+  "en": "My Makka Dash{nl}is invincible!"
  },
  {
   "id": "M3A",
@@ -468,7 +468,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "あーびっくりした。{nl}今回は、ちょっと{nl}あぶなかったなー。",
-  "en": ""
+  "en": "Phew, that scared me.{nl}That one was kinda close."
  },
  {
   "id": "M3B",
@@ -476,7 +476,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "よーし！次いってみよー！",
-  "en": ""
+  "en": "All right! On to the next one!"
  },
  {
   "id": "M3C",
@@ -484,7 +484,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "やっぱりオカマさん{nl}だったのか・・・？",
-  "en": ""
+  "en": "So he really was{nl}a drag queen...?"
  },
  {
   "id": "M3D",
@@ -492,7 +492,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "ねえドロさん！はやく{nl}ジェットコースターのりに{nl}いこう！！",
-  "en": ""
+  "en": "Hey, Doro-san! Let's hurry{nl}and go ride the roller{nl}coaster!!"
  },
  {
   "id": "M3E",
@@ -500,7 +500,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "魔剣道は、ぜったいに{nl}負けないのだ！",
-  "en": ""
+  "en": "Makendo never, ever loses!"
  },
  {
   "id": "M3F",
@@ -508,7 +508,7 @@
   "speaker": "Hikari",
   "box": "quote",
   "jp": "やったーーーーっ！{nl}かっちぃーーーーっ！！",
-  "en": ""
+  "en": "Yaaaaaay!!{nl}Victoryyyyy!!"
  },
  {
   "id": "M53",
@@ -516,6 +516,6 @@
   "speaker": "Macho",
   "box": "quote",
   "jp": "どうかしら。あたしの{nl}技の味は？ちょっと{nl}ハードすぎたかしらん。",
-  "en": ""
+  "en": "So, how did my moves taste?{nl}Maybe they were a teensy bit{nl}too stro-o-ong, hon?"
  }
 ]

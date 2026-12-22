@@ -2,37 +2,42 @@
  {
   "id": "M56",
   "scene": "scene 0",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "　妖怪総理大臣・・・",
-  "en": ""
+  "en": " Yokai Prime Minister..."
  },
  {
   "id": "M57",
   "scene": "scene 0",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "それは、日本妖怪の頂点に{nl}君臨する妖怪。",
-  "en": ""
+  "en": "The yokai who reigns{nl}above all others in Japan."
  },
  {
   "id": "M58",
   "scene": "scene 0",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "魔界を統括し人間界との{nl}パイプ役を勤める。",
-  "en": ""
+  "en": "The one who governs the yokai{nl}world and serves as its link{nl}to the human world."
  },
  {
   "id": "M59",
   "scene": "scene 0",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "だが今、人間に対し悪意を{nl}抱く者が、総理の座を{nl}ねらっていた。",
-  "en": ""
+  "en": "But now, someone who bears{nl}malice toward humans has set{nl}their sights on the position."
  },
  {
   "id": "M5A",
   "scene": "scene 0",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "全立候補者による{nl}格闘トーナメントそれが{nl}選挙方法である。",
-  "en": ""
+  "en": "A fighting tournament among{nl}all the candidates: that is how{nl}the election is decided."
  },
  {
   "id": "M84",

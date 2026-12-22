@@ -30,6 +30,24 @@ Exact ranges in `graphics.tsv`. All are packed.
 
 Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
 
+## English pictures
+
+All 13 rows are redrawn. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
+
+| Row | English | Note |
+|---|---|---|
+| logo | MAKERUNA! MAKENDO (2) | flames, curl, eyes and the 2 are the original's; the eyes sit on the E |
+| card | MAKERUNA! MAKENDO (2) | a letter in each crayon colour, the 2 is the original's |
+| tenasure | BRA / VO! | only the 32 x 32 pixels of each kanji have tiles of their own, the rest of the sun is mirrored |
+| oshimai | The End | |
+| bus | HERO | room for four letters; game 1's bus ad has the full HERORIN |
+| plates | ME, FOE | as MY FIGHTER / MY FOE in the versus list |
+| oyoshi | OYOSHI | twice, neon and curtain |
+| kani | CRAB HEAVEN | |
+| kuimakuri | GORGE | five cells, the first and the fourth share their tiles (く) |
+| ranger, makeranger | RANGER SHOW, MAKERANGER | the 32 pixels of RANGER are the same tiles on both posters |
+| board | KEEP OUT! | reads down the board |
+
 ## Looked at, nothing to redraw
 
 - Illegible squiggles: the side strip, far billboard, price plates and menus of stage 2, wall plates of tileset `168000`.

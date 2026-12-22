@@ -2,64 +2,73 @@
  {
   "id": "M96",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "おまけのおわび",
-  "en": ""
+  "en": "Our apology for this bonus"
  },
  {
   "id": "M97",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "これでせいいっぱいなんです",
-  "en": ""
+  "en": "This is the best we could do"
  },
  {
   "id": "M98",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "ゆるしてください",
-  "en": ""
+  "en": "Please forgive us"
  },
  {
   "id": "M99",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "えっ！だめ？",
-  "en": ""
+  "en": "Huh? You won't?"
  },
  {
   "id": "M9A",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "そんなこといわないで",
-  "en": ""
+  "en": "Aw, don't be like that"
  },
  {
   "id": "M9B",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "おねがいしますよ",
-  "en": ""
+  "en": "Come on, pleeease"
  },
  {
   "id": "M9C",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "つぎは　ちゃんとしますから",
-  "en": ""
+  "en": "We'll do it right next time"
  },
  {
   "id": "M9D",
   "scene": "extra screen",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "やくそくします",
-  "en": ""
+  "en": "We promise"
  },
  {
   "id": "M9E",
   "scene": "extra screen end",
+  "speaker": "Developers",
   "box": "win2C",
   "jp": "もういっかいするなら{nl}すたーと{nl}ここでやめるなら{nl}せれくとを{nl}おしてね",
-  "en": ""
+  "en": "Press Start{nl}to play again{nl}or Select{nl}to quit here"
  }
 ]

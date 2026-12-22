@@ -2,106 +2,120 @@
  {
   "id": "M76",
   "scene": "scene A",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M79",
   "jp": "バカな・・・",
-  "en": ""
+  "en": "Impossible..."
  },
  {
   "id": "M77",
   "scene": "scene A",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M79",
   "jp": "バカな・・・{nl}この俺が負けた？",
-  "en": ""
+  "en": "Impossible...{nl}I... was defeated?"
  },
  {
   "id": "M78",
   "scene": "scene A",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M79",
   "jp": "バカな・・・{nl}この俺が負けた？{nl}格闘妖怪の頂点に{nl}君臨する、この俺が・・・",
-  "en": ""
+  "en": "Impossible...{nl}I... was defeated?{nl}I, who reign at the summit{nl}of all the fighting yokai..."
  },
  {
   "id": "M79",
   "scene": "scene A",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M79",
   "jp": "バカな・・・{nl}この俺が負けた？{nl}格闘妖怪の頂点に{nl}君臨する、この俺が・・・{nl}人間ごときに負けたァ！？",
-  "en": ""
+  "en": "Impossible...{nl}I... was defeated?{nl}I, who reign at the summit{nl}of all the fighting yokai...{nl}defeated by a mere human!?"
  },
  {
   "id": "M7A",
   "scene": "scene A",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "jp": "なぜだぁーーーーっ！！",
-  "en": ""
+  "en": "Whyyyyyyy!!"
  },
  {
   "id": "M7B",
   "scene": "scene A",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M7D",
   "jp": "マケンポーの兄が首謀者{nl}だったのか。",
-  "en": ""
+  "en": "So Makenpo's older brother was{nl}the ringleader."
  },
  {
   "id": "M7C",
   "scene": "scene A",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M7D",
   "jp": "マケンポーの兄が首謀者{nl}だったのか。格闘妖怪の{nl}頂点に立つ種族として",
-  "en": ""
+  "en": "So Makenpo's older brother was{nl}the ringleader. Their kind{nl}rules all the fighting yokai."
  },
  {
   "id": "M7D",
   "scene": "scene A",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M7D",
   "jp": "マケンポーの兄が首謀者{nl}だったのか。格闘妖怪の{nl}頂点に立つ種族として{nl}弟が舞さんに倒された事が{nl}許せなかったんでしょう。",
-  "en": ""
+  "en": "So Makenpo's older brother was{nl}the ringleader. Their kind{nl}rules all the fighting yokai.{nl}He must not have forgiven{nl}Mai-san for beating Makenpo."
  },
  {
   "id": "M7E",
   "scene": "scene A",
+  "speaker": "Mai",
   "box": "win26",
   "jp": "光っ！ドロさん！",
-  "en": ""
+  "en": "Hikari! Doro-san!"
  },
  {
   "id": "M7F",
   "scene": "scene A",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "ゲッ！",
-  "en": ""
+  "en": "Yikes!"
  },
  {
   "id": "M80",
   "scene": "scene A",
+  "speaker": "Doro",
   "box": "win26",
   "jp": "まっ・・舞さん！！",
-  "en": ""
+  "en": "M-Mai-san!!"
  },
  {
   "id": "M81",
   "scene": "scene A",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "ひょ、ひょっとして・・・{nl}おねーちゃんが最終ボス？",
-  "en": ""
+  "en": "D-Does this mean...{nl}Sis is the final boss?"
  },
  {
   "id": "M82",
   "scene": "scene A",
+  "speaker": "Mai",
   "box": "win26",
   "jp": "私を妖怪といっしょに{nl}するなぁーーーーっ！！",
-  "en": ""
+  "en": "Don't lump me in with{nl}the yokaiiii!!"
  },
  {
   "id": "M83",
   "scene": "scene A",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "ひぇーーーーっ！！",
-  "en": ""
+  "en": "Eeeeeeek!!"
  }
 ]

@@ -12,6 +12,7 @@ import subprocess
 import battletext
 import extract
 import fonts
+import gfx
 import msgtext
 import repack
 import windows
@@ -276,6 +277,7 @@ def apply(parts, texts, script):
         new["window_texts"][key] = (header, items)
     new["windows"] = [(2 * (32 * LAYOUT[i][0] + LAYOUT[i][1]), *LAYOUT[i][2:], *old[3:]) if i in LAYOUT else old
                       for i, old in enumerate(parts["windows"])]
+    new["pictures"] = gfx.redraw(parts["pictures"])
     new["values"] = {}  # asm/text.asm has its own table
     calls, font = list(parts["calls"]), call_codes()
     for i in range(len(calls)):

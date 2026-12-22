@@ -2,22 +2,25 @@
  {
   "id": "M85",
   "scene": "scene C; scene E",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "　　　ところで",
-  "en": ""
+  "en": "      By the way..."
  },
  {
   "id": "M86",
   "scene": "scene C; scene E",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "　　新総理となった{nl}　　光の初仕事は、",
-  "en": ""
+  "en": "  Hikari's very first act as{nl}  the new Prime Minister was"
  },
  {
   "id": "M87",
   "scene": "scene C; scene E",
+  "speaker": "Narrator",
   "box": "win27",
   "jp": "「妖怪さんと人間さんは、{nl}友達だ」法の施行だった{nl}・・・とさ。",
-  "en": ""
+  "en": "to enact the \"Yokai-san and{nl}Human-san Are Friends\" Law...{nl}or so the story goes."
  }
 ]

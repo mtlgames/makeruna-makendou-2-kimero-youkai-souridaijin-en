@@ -74,21 +74,21 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "一本！　",
-  "en": ""
+  "en": "IPPON!"
  },
  {
   "id": "C0B",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "引き分け",
-  "en": ""
+  "en": "DRAW"
  },
  {
   "id": "C0C",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "　完　勝",
-  "en": "",
+  "en": "PERFECT",
   "notes": "完勝, spread over 4 cells"
  },
  {
@@ -103,7 +103,7 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "時　間",
-  "en": "",
+  "en": "TIME",
   "notes": "時間, spread over 3 cells"
  },
  {
@@ -111,7 +111,7 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "元　気",
-  "en": "",
+  "en": "HEALTH",
   "notes": "元気, spread over 3 cells"
  },
  {
@@ -119,14 +119,14 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "魔剣気",
-  "en": ""
+  "en": "SPIRIT"
  },
  {
   "id": "C11",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "合　計",
-  "en": "",
+  "en": "TOTAL",
   "notes": "合計, spread over 3 cells"
  },
  {
@@ -134,7 +134,7 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "本目",
-  "en": "",
+  "en": "ROUND",
   "notes": "round number: the English word stands before the figure (C13-C16), so ROUND here and 1 there"
  },
  {
@@ -142,49 +142,49 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "一",
-  "en": ""
+  "en": "1"
  },
  {
   "id": "C14",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "二",
-  "en": ""
+  "en": "2"
  },
  {
   "id": "C15",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "三",
-  "en": ""
+  "en": "3"
  },
  {
   "id": "C16",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "四",
-  "en": ""
+  "en": "4"
  },
  {
   "id": "C17",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "勝負！",
-  "en": ""
+  "en": "FIGHT!"
  },
  {
   "id": "C18",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "レベルＵＰ！",
-  "en": ""
+  "en": "LEVEL UP!"
  },
  {
   "id": "C19",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "レベルが　になった！",
-  "en": "",
+  "en": "LEVEL IS NOW",
   "notes": "the English ends with the level: the game draws the number after it"
  },
  {
@@ -192,42 +192,42 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "元気がＵＰした！",
-  "en": ""
+  "en": "HEALTH UP!"
  },
  {
   "id": "C1B",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "魔剣気がＵＰした！",
-  "en": ""
+  "en": "MAKENDO SPIRIT UP!"
  },
  {
   "id": "C1C",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "防御力がＵＰした！",
-  "en": ""
+  "en": "DEFENSE UP!"
  },
  {
   "id": "C1D",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "まった！",
-  "en": ""
+  "en": "HOLD IT!"
  },
  {
   "id": "C1E",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "乱入者だ！",
-  "en": ""
+  "en": "NEW CHALLENGER!"
  },
  {
   "id": "C1F",
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "魔剣時間",
-  "en": "",
+  "en": "RUSH TOTAL",
   "notes": "really ＲＵＳＨ合計 (total of rushes): only versus fights show it, and their font set 06 has other letters in these tiles"
  },
  {
@@ -235,7 +235,7 @@
   "scene": "fight, 16x16 letters",
   "box": "call",
   "jp": "気",
-  "en": "",
+  "en": "P",
   "notes": "really Ｐ, as in P1 and P2 of the rush total (font set 06, see C1F): the player's number follows"
  },
  {

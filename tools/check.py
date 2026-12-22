@@ -6,8 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 steps = [["-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/{t.name}"] for t in sorted((ROOT / "tests").glob("test_*.py"))]
 if (ROOT / "script").is_dir():
-    # shortcut: `check` lets lines without English pass; switch to `lint` when phase 6 (translate) is done
-    steps.append(["tools/batches.py", "check"])
+    steps.append(["tools/batches.py", "lint"])
 runs = [(cmd, subprocess.Popen([sys.executable, "-X", "utf8", *cmd], cwd=ROOT, text=True, encoding="utf-8",
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)) for cmd in steps]
 failed = []

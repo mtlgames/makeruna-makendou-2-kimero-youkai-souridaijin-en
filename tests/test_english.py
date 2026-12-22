@@ -61,6 +61,11 @@ def test_markers_fill_their_boxes():
     assert min(max(map(fonts.width, t.split("{nl}"))) for i, t in TEXTS.items() if i[0] == "M") > english.LINE - 40
 
 
+def test_a_box_that_fills_up_keeps_its_first_lines():
+    wrong = [i for i, entry in SCRIPT.items() if entry.get("dup") and not SCRIPT[entry["dup"]]["en"].startswith(entry["en"])]
+    assert not wrong
+
+
 def test_problems():
     box, menu, call = SCRIPT["M11"], SCRIPT["W16.00"], SCRIPT["C17"]
     assert not english.problems(box, "Listen to{nl}what I say!")

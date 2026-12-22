@@ -2,47 +2,53 @@
  {
   "id": "M63",
   "scene": "scene 7",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M64",
   "jp": "すごいですよ光さん。",
-  "en": ""
+  "en": "Amazing, Hikari-san."
  },
  {
   "id": "M64",
   "scene": "scene 7",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M64",
   "jp": "すごいですよ光さん。{nl}あと二人倒せば、あなたが{nl}妖怪総理大臣ですよ。",
-  "en": ""
+  "en": "Amazing, Hikari-san.{nl}Beat two more, and you will be{nl}the Yokai Prime Minister."
  },
  {
   "id": "M65",
   "scene": "scene 7",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "やったー！かっちい！",
-  "en": ""
+  "en": "Yaaay! Victory!"
  },
  {
   "id": "M66",
   "scene": "scene 7",
+  "speaker": "Makenka",
   "box": "win26",
   "jp": "そうは、させん！！",
-  "en": ""
+  "en": "Not so fast!!"
  },
  {
   "id": "M67",
   "scene": "scene 7",
+  "speaker": "Makenka",
   "box": "win26",
   "dup": "M68",
   "jp": "お前は、俺が倒す！",
-  "en": ""
+  "en": "I'm the one who'll defeat you!"
  },
  {
   "id": "M68",
   "scene": "scene 7",
+  "speaker": "Makenka",
   "box": "win26",
   "dup": "M68",
   "jp": "お前は、俺が倒す！{nl}俺の目的は・・・{nl}誰にも邪魔させん！！",
-  "en": ""
+  "en": "I'm the one who'll defeat you!{nl}My goal...{nl}No one will stand in its way!!"
  }
 ]

@@ -165,217 +165,217 @@
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "キャラ　じぶん",
-  "en": ""
+  "en": "MY FIGHTER"
  },
  {
   "id": "W06.01",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "キャラ　てき",
-  "en": ""
+  "en": "MY FOE"
  },
  {
   "id": "W06.02",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "ボタンせってい",
-  "en": ""
+  "en": "BUTTONS"
  },
  {
   "id": "W06.03",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "ハンデ",
-  "en": ""
+  "en": "HANDICAP"
  },
  {
   "id": "W06.04",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "ｃｏｍなんいど",
-  "en": ""
+  "en": "COM LEVEL"
  },
  {
   "id": "W06.05",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "ステージ",
-  "en": ""
+  "en": "STAGE"
  },
  {
   "id": "W06.06",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "じかん",
-  "en": ""
+  "en": "TIME"
  },
  {
   "id": "W06.07",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "ｖｓきりかえ",
-  "en": ""
+  "en": "VS MODE"
  },
  {
   "id": "W06.08",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "サウンドモード",
-  "en": ""
+  "en": "SOUND MODE"
  },
  {
   "id": "W06.09",
   "scene": "window 06, 07",
   "box": "win06",
   "jp": "おしまい",
-  "en": ""
+  "en": "DONE"
  },
  {
   "id": "W08.00",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "まけんどう",
-  "en": ""
+  "en": "MAKENDO"
  },
  {
   "id": "W08.01",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マサッカー",
-  "en": ""
+  "en": "MASOCCER"
  },
  {
   "id": "W08.02",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マッキー",
-  "en": ""
+  "en": "MAKKEY"
  },
  {
   "id": "W08.03",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マドンナー",
-  "en": ""
+  "en": "MADONNA"
  },
  {
   "id": "W08.04",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マリリン",
-  "en": ""
+  "en": "MARIRIN"
  },
  {
   "id": "W08.05",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マッチョ",
-  "en": ""
+  "en": "MACHO"
  },
  {
   "id": "W08.06",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マケンカー",
-  "en": ""
+  "en": "MAKENKA"
  },
  {
   "id": "W08.07",
   "scene": "window 08, 09",
   "box": "win08",
   "jp": "マケンロー",
-  "en": ""
+  "en": "MAKENRO"
  },
  {
   "id": "W0A.00",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "小パンチ　{8002 0000}",
-  "en": ""
+  "en": "LIGHT PUNCH {8002 0000}"
  },
  {
   "id": "W0A.01",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "大パンチ　{8002 0002}",
-  "en": ""
+  "en": "HEAVY PUNCH {8002 0002}"
  },
  {
   "id": "W0A.02",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "小キック　{8002 0004}",
-  "en": ""
+  "en": "LIGHT KICK  {8002 0004}"
  },
  {
   "id": "W0A.03",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "大キック　{8002 0006}",
-  "en": ""
+  "en": "HEAVY KICK  {8002 0006}"
  },
  {
   "id": "W0A.04",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "まほう　　{8002 0008}",
-  "en": ""
+  "en": "MAGIC       {8002 0008}"
  },
  {
   "id": "W0A.05",
   "scene": "window 0A, 19",
   "box": "win0A",
   "jp": "おしまい",
-  "en": ""
+  "en": "DONE"
  },
  {
   "id": "W0B.00",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "小パンチ　{8002 0060}",
-  "en": ""
+  "en": "LIGHT PUNCH {8002 0060}"
  },
  {
   "id": "W0B.01",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "大パンチ　{8002 0062}",
-  "en": ""
+  "en": "HEAVY PUNCH {8002 0062}"
  },
  {
   "id": "W0B.02",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "小キック　{8002 0064}",
-  "en": ""
+  "en": "LIGHT KICK  {8002 0064}"
  },
  {
   "id": "W0B.03",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "大キック　{8002 0066}",
-  "en": ""
+  "en": "HEAVY KICK  {8002 0066}"
  },
  {
   "id": "W0B.04",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "まほう　　{8002 0068}",
-  "en": ""
+  "en": "MAGIC       {8002 0068}"
  },
  {
   "id": "W0B.05",
   "scene": "window 0B",
   "box": "win0B",
   "jp": "おしまい",
-  "en": ""
+  "en": "DONE"
  },
  {
   "id": "W0C.00",
   "scene": "window 0C, 0D",
   "box": "win0C",
   "jp": "よわい",
-  "en": ""
+  "en": "WEAK"
  },
  {
   "id": "W0C.01",
@@ -438,63 +438,63 @@
   "scene": "window 0C, 0D",
   "box": "win0C",
   "jp": "つよい",
-  "en": ""
+  "en": "STRONG"
  },
  {
   "id": "W0E.00",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "まけんどうｓｔ",
-  "en": ""
+  "en": "MAKENDO"
  },
  {
   "id": "W0E.01",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マサッカーｓｔ",
-  "en": ""
+  "en": "MASOCCER"
  },
  {
   "id": "W0E.02",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マッキー　ｓｔ",
-  "en": ""
+  "en": "MAKKEY"
  },
  {
   "id": "W0E.03",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マドンナーｓｔ",
-  "en": ""
+  "en": "MADONNA"
  },
  {
   "id": "W0E.04",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マリリン　ｓｔ",
-  "en": ""
+  "en": "MARIRIN"
  },
  {
   "id": "W0E.05",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マッチョ　ｓｔ",
-  "en": ""
+  "en": "MACHO"
  },
  {
   "id": "W0E.06",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マケンカーｓｔ",
-  "en": ""
+  "en": "MAKENKA"
  },
  {
   "id": "W0E.07",
   "scene": "window 0E, 0F",
   "box": "win0E",
   "jp": "マケンローｓｔ",
-  "en": ""
+  "en": "MAKENRO"
  },
  {
   "id": "W10.00",
@@ -571,91 +571,91 @@
   "scene": "window 14, 15, 1B",
   "box": "win14",
   "jp": "ステレオ",
-  "en": ""
+  "en": "STEREO"
  },
  {
   "id": "W14.01",
   "scene": "window 14, 15, 1B",
   "box": "win14",
   "jp": "モノラル",
-  "en": ""
+  "en": "MONO"
  },
  {
   "id": "W16.00",
   "scene": "window 16",
   "box": "win16",
   "jp": "ゲームなんいど",
-  "en": ""
+  "en": "DIFFICULTY"
  },
  {
   "id": "W16.01",
   "scene": "window 16",
   "box": "win16",
   "jp": "じかん",
-  "en": ""
+  "en": "TIME"
  },
  {
   "id": "W16.02",
   "scene": "window 16",
   "box": "win16",
   "jp": "ボタンせってい",
-  "en": ""
+  "en": "BUTTONS"
  },
  {
   "id": "W16.03",
   "scene": "window 16",
   "box": "win16",
   "jp": "サウンドテスト",
-  "en": ""
+  "en": "SOUND TEST"
  },
  {
   "id": "W16.04",
   "scene": "window 16",
   "box": "win16",
   "jp": "サウンドモード",
-  "en": ""
+  "en": "SOUND MODE"
  },
  {
   "id": "W16.05",
   "scene": "window 16",
   "box": "win16",
   "jp": "おしまい",
-  "en": ""
+  "en": "DONE"
  },
  {
   "id": "W17.00",
   "scene": "window 17, 28, 29",
   "box": "win17",
   "jp": "へなちょこモード",
-  "en": ""
+  "en": "WIMPY MODE"
  },
  {
   "id": "W17.01",
   "scene": "window 17, 28, 29",
   "box": "win17",
   "jp": "まだまだモード",
-  "en": ""
+  "en": "SO-SO MODE"
  },
  {
   "id": "W17.02",
   "scene": "window 17, 28, 29",
   "box": "win17",
   "jp": "ひどいモード",
-  "en": ""
+  "en": "CRUEL MODE"
  },
  {
   "id": "W17.03",
   "scene": "window 17, 28, 29",
   "box": "win17",
   "jp": "もうしないモード",
-  "en": ""
+  "en": "I QUIT MODE"
  },
  {
   "id": "W1A.00",
   "scene": "window 1A",
   "box": "win1A",
   "jp": "きょく　{8001 0A80}",
-  "en": "",
+  "en": "SONG{8001 0A80}",
   "notes": "four letters before the number, like SE and its blanks in the line below, keep the numbers in one column"
  },
  {
@@ -670,7 +670,7 @@
   "scene": "window 1C",
   "box": "win1C",
   "jp": "なんいど　　{8006}",
-  "en": "",
+  "en": "LEVEL {8006}",
   "notes": "13 letters with the longest of V8006.0-V8006.3; LEVEL leaves the most room"
  },
  {
@@ -678,14 +678,14 @@
   "scene": "window 1C",
   "box": "win1C",
   "jp": "じかん　　　{8007}",
-  "en": ""
+  "en": "TIME  {8007}"
  },
  {
   "id": "W1C.02",
   "scene": "window 1C",
   "box": "win1C",
   "jp": "ボタン　　　小パンチ{8002 0000}",
-  "en": "",
+  "en": "LIGHT PUNCH {8002 0000}",
   "notes": "ボタン (buttons) only heads this row and the four below; the English rows have no room for it, the button names say it"
  },
  {
@@ -693,56 +693,56 @@
   "scene": "window 1C",
   "box": "win1C",
   "jp": "　　　　　　大パンチ{8002 0002}",
-  "en": ""
+  "en": "HEAVY PUNCH {8002 0002}"
  },
  {
   "id": "W1C.04",
   "scene": "window 1C",
   "box": "win1C",
   "jp": "　　　　　　小キック{8002 0004}",
-  "en": ""
+  "en": "LIGHT KICK  {8002 0004}"
  },
  {
   "id": "W1C.05",
   "scene": "window 1C",
   "box": "win1C",
   "jp": "　　　　　　大キック{8002 0006}",
-  "en": ""
+  "en": "HEAVY KICK  {8002 0006}"
  },
  {
   "id": "W1C.06",
   "scene": "window 1C",
   "box": "win1C",
   "jp": "　　　　　　まほう　{8002 0008}",
-  "en": ""
+  "en": "MAGIC       {8002 0008}"
  },
  {
   "id": "W1C.07",
   "scene": "window 1C",
   "box": "win1C",
   "jp": "サウンド　　{8008}",
-  "en": ""
+  "en": "SOUND {8008}"
  },
  {
   "id": "W20.00",
   "scene": "window 20",
   "box": "win20",
   "jp": "〈ｽﾄｰﾘｰﾓｰﾄﾞ〉",
-  "en": ""
+  "en": "<STORY MODE>"
  },
  {
   "id": "W20.01",
   "scene": "window 20",
   "box": "win20",
   "jp": "〈ﾀｲｾﾝ　ﾓｰﾄﾞ〉",
-  "en": ""
+  "en": "<VERSUS MODE>"
  },
  {
   "id": "W20.02",
   "scene": "window 20",
   "box": "win20",
   "jp": "〈ｺ{0094}ﾌｨｸﾞﾓｰﾄﾞ〉",
-  "en": "",
+  "en": "<CONFIG MODE>",
   "notes": "reads コンフィグモード"
  },
  {
@@ -750,126 +750,126 @@
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "まけんどう",
-  "en": ""
+  "en": "MAKENDO"
  },
  {
   "id": "W21.01",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マサッカー",
-  "en": ""
+  "en": "MASOCCER"
  },
  {
   "id": "W21.02",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マッキー",
-  "en": ""
+  "en": "MAKKEY"
  },
  {
   "id": "W21.03",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マドンナー",
-  "en": ""
+  "en": "MADONNA"
  },
  {
   "id": "W21.04",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マリリン",
-  "en": ""
+  "en": "MARIRIN"
  },
  {
   "id": "W21.05",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マッチョ",
-  "en": ""
+  "en": "MACHO"
  },
  {
   "id": "W21.06",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マケンカー",
-  "en": ""
+  "en": "MAKENKA"
  },
  {
   "id": "W21.07",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マケンロー",
-  "en": ""
+  "en": "MAKENRO"
  },
  {
   "id": "W21.08",
   "scene": "window 21, 22",
   "box": "win21",
   "jp": "マケンポー",
-  "en": ""
+  "en": "MAKENPO"
  },
  {
   "id": "W23.00",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "まけんどうｓｔ",
-  "en": ""
+  "en": "MAKENDO"
  },
  {
   "id": "W23.01",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マサッカーｓｔ",
-  "en": ""
+  "en": "MASOCCER"
  },
  {
   "id": "W23.02",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マッキー　ｓｔ",
-  "en": ""
+  "en": "MAKKEY"
  },
  {
   "id": "W23.03",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マドンナーｓｔ",
-  "en": ""
+  "en": "MADONNA"
  },
  {
   "id": "W23.04",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マリリン　ｓｔ",
-  "en": ""
+  "en": "MARIRIN"
  },
  {
   "id": "W23.05",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マッチョ　ｓｔ",
-  "en": ""
+  "en": "MACHO"
  },
  {
   "id": "W23.06",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マケンカーｓｔ",
-  "en": ""
+  "en": "MAKENKA"
  },
  {
   "id": "W23.07",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マケンローｓｔ",
-  "en": ""
+  "en": "MAKENRO"
  },
  {
   "id": "W23.08",
   "scene": "window 23, 24",
   "box": "win23",
   "jp": "マケンポーｓｔ",
-  "en": ""
+  "en": "MAKENPO"
  },
  {
   "id": "W25.00",
@@ -897,28 +897,28 @@
   "scene": "window 1C, difficulty now set",
   "box": "value8006",
   "jp": "へなちょこ",
-  "en": ""
+  "en": "WIMPY"
  },
  {
   "id": "V8006.1",
   "scene": "window 1C, difficulty now set",
   "box": "value8006",
   "jp": "まだまだ",
-  "en": ""
+  "en": "SO-SO"
  },
  {
   "id": "V8006.2",
   "scene": "window 1C, difficulty now set",
   "box": "value8006",
   "jp": "ひどい",
-  "en": ""
+  "en": "CRUEL"
  },
  {
   "id": "V8006.3",
   "scene": "window 1C, difficulty now set",
   "box": "value8006",
   "jp": "もうしない",
-  "en": ""
+  "en": "I QUIT"
  },
  {
   "id": "V8007.0",
@@ -953,13 +953,13 @@
   "scene": "window 1C, sound now set",
   "box": "value8008",
   "jp": "ステレオ",
-  "en": ""
+  "en": "STEREO"
  },
  {
   "id": "V8008.1",
   "scene": "window 1C, sound now set",
   "box": "value8008",
   "jp": "モノラル",
-  "en": ""
+  "en": "MONO"
  }
 ]

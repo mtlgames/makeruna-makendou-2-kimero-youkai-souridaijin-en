@@ -2,61 +2,69 @@
  {
   "id": "M5B",
   "scene": "scene 4",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "ねぇドロさん。この変な{nl}バスなあに・・・？",
-  "en": ""
+  "en": "Hey, Doro-san. What's with{nl}this weird bus...?"
  },
  {
   "id": "M5C",
   "scene": "scene 4",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M5D",
   "jp": "次の試合場へつれていって{nl}くれる妖怪バスですよ。",
-  "en": ""
+  "en": "It's a yokai bus. It will take{nl}us to the next match."
  },
  {
   "id": "M5D",
   "scene": "scene 4",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M5D",
   "jp": "次の試合場へつれていって{nl}くれる妖怪バスですよ。{nl}それよりも、だいぶレベル{nl}アップしましたね。光さん",
-  "en": ""
+  "en": "It's a yokai bus. It will take{nl}us to the next match.{nl}More importantly, you've gone{nl}up quite a few levels,{nl}Hikari-san."
  },
  {
   "id": "M5E",
   "scene": "scene 4",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "うん！この調子で{nl}がんばりまぁーす！",
-  "en": ""
+  "en": "Yep! I'm gonna keep it up{nl}and do my beeest!"
  },
  {
   "id": "M5F",
   "scene": "scene 4",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M60",
   "jp": "その意気です光さん。",
-  "en": ""
+  "en": "That's the spirit, Hikari-san."
  },
  {
   "id": "M60",
   "scene": "scene 4",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M60",
   "jp": "その意気です光さん。{nl}でも油断は禁物ですよ。{nl}この先、レベルの高い{nl}妖怪達が待ち受けて{nl}いますから。",
-  "en": ""
+  "en": "That's the spirit, Hikari-san.{nl}But don't let your guard down.{nl}There are high-level yokai{nl}waiting for you up ahead."
  },
  {
   "id": "M61",
   "scene": "scene 4",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "私はダレのちょうせんでも{nl}うけるっ！{nl}ダァーーーーッ！！",
-  "en": ""
+  "en": "I'll take on any challenger!{nl}Daaaaaah!!"
  },
  {
   "id": "M62",
   "scene": "scene 4",
+  "speaker": "Doro",
   "box": "win26",
   "jp": "この娘に、こんな重大な{nl}任務を、まかせて{nl}大丈夫だろうか・・・？",
-  "en": ""
+  "en": "Is it really all right to trust{nl}this girl with such a crucial{nl}mission...?"
  }
 ]

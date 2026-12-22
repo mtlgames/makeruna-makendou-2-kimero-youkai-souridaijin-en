@@ -2,164 +2,185 @@
  {
   "id": "M40",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M41",
   "jp": "妖怪総理大臣・・・{nl}決定トーナメント！？",
-  "en": ""
+  "en": "Yokai Prime Minister...{nl}selection tournament!?"
  },
  {
   "id": "M41",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M41",
   "jp": "妖怪総理大臣・・・{nl}決定トーナメント！？{nl}い・や・だ！私は{nl}ぜったいに出ないからね！",
-  "en": ""
+  "en": "Yokai Prime Minister...{nl}selection tournament!?{nl}No! Way! I am absolutely{nl}not entering that thing!"
  },
  {
   "id": "M42",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M43",
   "jp": "舞さん。",
-  "en": ""
+  "en": "Mai-san."
  },
  {
   "id": "M43",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M43",
   "jp": "舞さん。悪い妖怪が総理に{nl}なったら人間と妖怪の{nl}戦争になってしまうの{nl}ですよ。",
-  "en": ""
+  "en": "Mai-san. If an evil yokai{nl}becomes Prime Minister, humans{nl}and yokai will end up at war."
  },
  {
   "id": "M44",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M45",
   "jp": "あなた妖怪刑事でしょう。",
-  "en": ""
+  "en": "You're a yokai detective,{nl}aren't you?"
  },
  {
   "id": "M45",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M45",
   "jp": "あなた妖怪刑事でしょう。{nl}そうならないように自分で{nl}なんとかしなさいよ。{nl}私は知らないわよ！",
-  "en": ""
+  "en": "You're a yokai detective,{nl}aren't you? Then do something{nl}yourself so it doesn't come{nl}to that. It's not my problem!"
  },
  {
   "id": "M46",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M47",
   "jp": "わかりました。",
-  "en": ""
+  "en": "Very well."
  },
  {
   "id": "M47",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M47",
   "jp": "わかりました。では彼女に{nl}出てもらいましょう。",
-  "en": ""
+  "en": "Very well. Then I shall have{nl}her enter instead."
  },
  {
   "id": "M48",
   "scene": "scene 1",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "おねーちゃん！いって{nl}くんねーっ！！",
-  "en": ""
+  "en": "Hey, Sis! I'm off nowww!!"
  },
  {
   "id": "M49",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "jp": "なんで光が出てくんのよ！",
-  "en": ""
+  "en": "Why is Hikari in this!?"
  },
  {
   "id": "M4A",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "jp": "というわけで光さんを{nl}しばらく、おかりします。",
-  "en": ""
+  "en": "And so, I will be borrowing{nl}Hikari-san for a while."
  },
  {
   "id": "M4B",
   "scene": "scene 1",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "じゃーねー！おねーちゃん{nl}おみやげかってくるからね",
-  "en": ""
+  "en": "Bye-byeee, Sis!{nl}I'll bring you a souvenir!"
  },
  {
   "id": "M4C",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M4D",
   "jp": "こらーっ！まちなさい！{nl}光ーっ！",
-  "en": ""
+  "en": "Hey! Get back here!{nl}Hikariii!"
  },
  {
   "id": "M4D",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M4D",
   "jp": "こらーっ！まちなさい！{nl}光ーっ！おぼえてなさいよ{nl}ドロさん！こんな事して{nl}ただですむとおもったら{nl}大マチガイだからねーっ！",
-  "en": ""
+  "en": "Hey! Get back here!{nl}Hikariii! You'll pay for this,{nl}Doro-san! If you think you'll{nl}get away with pulling this,{nl}you are dead wrong!!"
  },
  {
   "id": "M4E",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M4F",
   "jp": "それじゃ光さん。",
-  "en": ""
+  "en": "Now then, Hikari-san."
  },
  {
   "id": "M4F",
   "scene": "scene 1",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M4F",
   "jp": "それじゃ光さん。その{nl}マイリヤガランを使って{nl}魔剣道２号に変身してみて{nl}ください。",
-  "en": ""
+  "en": "Now then, Hikari-san. Please{nl}use that Mairiyagaran and try{nl}transforming into{nl}Makendo No. 2."
  },
  {
   "id": "M50",
   "scene": "scene 1",
+  "speaker": "Hikari",
   "box": "win26",
   "dup": "M51",
   "jp": "うん！いっくよーっ！",
-  "en": ""
+  "en": "Okay! Here I gooo!"
  },
  {
   "id": "M51",
   "scene": "scene 1",
+  "speaker": "Hikari",
   "box": "win26",
   "dup": "M51",
   "jp": "うん！いっくよーっ！{nl}マイリヤガラン！{nl}魔剣道ーーーっ！！",
-  "en": ""
+  "en": "Okay! Here I gooo!{nl}Mairiyagaran!{nl}Makendooooo!!"
  },
  {
   "id": "M52",
   "scene": "scene 1",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "かっちぃーっ！！",
-  "en": ""
+  "en": "Victoryyy!!"
  },
  {
   "id": "M54",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M41",
   "jp": "妖怪総理大臣・・・{nl}決定トーナメント！？{nl}い・や・だ！",
-  "en": ""
+  "en": "Yokai Prime Minister...{nl}selection tournament!?{nl}No! Way!"
  },
  {
   "id": "M55",
   "scene": "scene 1",
+  "speaker": "Mai",
   "box": "win26",
   "dup": "M4D",
   "jp": "こらーっ！まちなさい！{nl}光ーっ！おぼえてなさいよ{nl}ドロさん！",
-  "en": ""
+  "en": "Hey! Get back here!{nl}Hikariii! You'll pay for this,{nl}Doro-san!"
  }
 ]

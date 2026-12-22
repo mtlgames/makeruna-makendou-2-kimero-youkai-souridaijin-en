@@ -2,102 +2,115 @@
  {
   "id": "M69",
   "scene": "scene 9",
+  "speaker": "Hikari",
   "box": "win26",
   "dup": "M6A",
   "jp": "やったー！！{nl}わーい！わーい！",
-  "en": ""
+  "en": "Yaaay!!{nl}Woo-hoo! Woo-hoo!"
  },
  {
   "id": "M6A",
   "scene": "scene 9",
+  "speaker": "Hikari",
   "box": "win26",
   "dup": "M6A",
   "jp": "やったー！！{nl}わーい！わーい！{nl}ドロさん。悪い妖怪を{nl}ぜーんぶやっつけたよー！",
-  "en": ""
+  "en": "Yaaay!!{nl}Woo-hoo! Woo-hoo!{nl}Doro-san! I beat up every{nl}last one of the bad yokai!"
  },
  {
   "id": "M6B",
   "scene": "scene 9",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M6C",
   "jp": "さすがです。光さん。",
-  "en": ""
+  "en": "Well done, Hikari-san."
  },
  {
   "id": "M6C",
   "scene": "scene 9",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M6C",
   "jp": "さすがです。光さん。{nl}舞さんの妹というのは{nl}だてじゃなかったですね。",
-  "en": ""
+  "en": "Well done, Hikari-san.{nl}You're not Mai-san's little{nl}sister for nothing."
  },
  {
   "id": "M6D",
   "scene": "scene 9",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "これで妖怪さんも、人間も{nl}みんな平和にくらせるね。",
-  "en": ""
+  "en": "Now yokai-san and humans{nl}can all live in peace!"
  },
  {
   "id": "M6E",
   "scene": "scene 9",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M6F",
   "jp": "はい。",
-  "en": ""
+  "en": "Yes."
  },
  {
   "id": "M6F",
   "scene": "scene 9",
+  "speaker": "Doro",
   "box": "win26",
   "dup": "M6F",
   "jp": "はい。さて任務も無事に{nl}終ったし帰りましょう。{nl}舞さんが、待ってますよ。",
-  "en": ""
+  "en": "Yes. Well, our mission is{nl}safely over, so let's go home.{nl}Mai-san is waiting for us."
  },
  {
   "id": "M70",
   "scene": "scene 9",
+  "speaker": "Hikari",
   "box": "win26",
   "jp": "うん！",
-  "en": ""
+  "en": "Yep!"
  },
  {
   "id": "M71",
   "scene": "scene 9",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M72",
   "jp": "ふふふふふ・・・",
-  "en": ""
+  "en": "Heh heh heh heh..."
  },
  {
   "id": "M72",
   "scene": "scene 9",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M72",
   "jp": "ふふふふふ・・・{nl}その程度の奴らを倒して{nl}勝ったつもりか？人間よ。",
-  "en": ""
+  "en": "Heh heh heh heh...{nl}You beat that sorry lot and{nl}think you have won, human?"
  },
  {
   "id": "M73",
   "scene": "scene 9",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M74",
   "jp": "我が弟を、倒したという力{nl}どれほどのものかと楽しみ{nl}にしておれば・・・",
-  "en": ""
+  "en": "I had looked forward to seeing{nl}the power that defeated my{nl}younger brother, and yet..."
  },
  {
   "id": "M74",
   "scene": "scene 9",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "dup": "M74",
   "jp": "我が弟を、倒したという力{nl}どれほどのものかと楽しみ{nl}にしておれば・・・{nl}やはり人間は皆、生きる{nl}価値のない生き物よ。",
-  "en": ""
+  "en": "I had looked forward to seeing{nl}the power that defeated my{nl}younger brother, and yet...{nl}Humans are indeed creatures{nl}whose lives have no worth."
  },
  {
   "id": "M75",
   "scene": "scene 9",
+  "speaker": "Makenpo's brother",
   "box": "win26",
   "jp": "滅するがよい！人間よ！！",
-  "en": ""
+  "en": "Perish, human!!"
  }
 ]

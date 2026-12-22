@@ -15,7 +15,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 
 | Speaker | Voice |
 |---|---|
-| Hikari (f0) | hyper little sister, childish, "Yay!", drawn-out words; catchphrases かっちょいー "So cool!", かっちぃー "I win!" |
+| Hikari (f0) | hyper little sister, childish, "Yay!", drawn-out words; catchphrases かっちょいー "So cool!", かっちぃー "Victory!" (she also shouts it with a V sign right after transforming); おねーちゃん = Sis |
 | Mai | blunt older sister, loses her temper |
 | Doro | over-polite, dry |
 | Masoccer (f1) | cocky striker, football terms, オレ |
@@ -52,7 +52,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 負けるな！魔剣道２ | Makeruna! Makendo 2 | | game title | Kendo Rage 2 |
 | 妖怪 | yokai | | | ghost, monster |
 | 妖怪総理大臣 | Yokai Prime Minister | | the subtitle: 決めろ = "decide" | President |
-| 決定トーナメント | (selection) tournament | | | |
+| 決定トーナメント | selection tournament | | | |
 | 格闘妖怪 | fighting yokai | | | |
 | 妖怪刑事 | yokai detective | | as in game 1 | |
 | 魔界 / 人間界 | yokai world / human world | | | |
@@ -63,7 +63,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 完勝 | Perfect | | | |
 | 勝負！ | Fight! | | | |
 | 元気 | Health | | as in game 1 (げんき) | |
-| 魔剣気 | Makendo Spirit | | special gauge; game 1 has きあい = Spirit | |
+| 魔剣気 | Makendo Spirit / Spirit | | special gauge; game 1 has きあい = Spirit; the bonus list has room for SPIRIT only | |
 | まほう | Magic | | button name in the config | |
 
 ## Decisions from earlier batches
