@@ -9,7 +9,7 @@ Six agent players: opening and fights 1-3, fights 4-6, fights 7-8, fight 9 and t
 - [x] M15 - "teach ya good just how" was clumsy - fixed: "teach ya plenty about how"
 - [x] M2A - broken after two words though it fits one row - fixed: one row
 - [x] M7D - "must not have forgiven" read like a ban - fixed: "I suppose he couldn't forgive Mai-san"
-- [x] M96 - the colon announced text that never comes - fixed: colon dropped, the Japanese has none
+- [x] M96 - the colon announced text that never comes - fixed: "Sorry about this bonus!" (without the colon the old line looked cut off)
 - [x] Fight quotes left the screen before five English rows could be read - fixed: `QuoteWait`, time by word count
 - [x] Trash bag in fight 5 and the small board in stage 2 were still Japanese - fixed: rows `sack_*` and `notice` (`docs/re/graphics.md`)
 - [x] Window 14 - SOUND MODE's box ended on its parent's border - fixed: narrower

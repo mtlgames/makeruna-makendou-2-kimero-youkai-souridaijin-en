@@ -44,6 +44,16 @@ def test_edits_move_the_pointers():
     assert msgtext.pointers(out) != msgtext.pointers(R)
 
 
+def test_patch_copies_moved_data_whose_windows_start_inside_a_run():
+    src = bytearray((i * 37 + i // 7 * 11) % 251 for i in range(512))
+    for i in range(16, 512, 16):
+        src[i - 1] = src[i + 1] = src[i]
+    src = bytes(src)
+    built = src + src[101:301]
+    patch = bps.make(src, built)
+    assert bps.apply(src, patch) == built and not bps.rom_data(src, patch)
+
+
 def test_text_that_does_not_fit_is_refused():
     text, codes = PARTS["messages"][1]
     messages = [*PARTS["messages"][:1], (text + text[0], codes), *PARTS["messages"][2:]]

@@ -88,8 +88,9 @@ def make(src, tgt):
                     carry(a, k + 1)
                     out += num(((r - k - 2) << 2) | 3) + num(signed(k - trel))
                     trel = r - 1
-                    a = r
-                k = r
+                    a = k = r
+                else:
+                    k += 1  # not k = r: a window of the original can start inside a short run
             carry(a, j)
         i = j
     out += zlib.crc32(src).to_bytes(4, "little") + zlib.crc32(tgt).to_bytes(4, "little")

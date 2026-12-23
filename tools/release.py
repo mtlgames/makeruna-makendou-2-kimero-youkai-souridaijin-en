@@ -124,7 +124,8 @@ def make_patch(scripts, orig, built, out):
         return f"{orig} is not a dump rom.sha1 pins"
     kind, orig, built = patch_kind(orig, built), ROOT / orig, ROOT / built
     if kind == "bps":
-        cmd = PY + [f"{scripts}/bps.py", "make", str(orig), str(built), str(out)]
+        # this repo's copy finds moved data the skill's misses; the skill's own tools still apply and audit the patch
+        cmd = PY + ["tools/bps.py", "make",str(orig), str(built), str(out)]
     else:  # -B: by default xdelta only matches within 64 MB, and a disc patch came out 994 MB instead of 8 MB
         # -C: a deeper match search (large_look,large_step,small_look,small_chain,small_lchain,max_lazy,long_enough).
         # At the -9 default a patch can store blocks of redrawn tilemaps and tiles inline although the original holds
