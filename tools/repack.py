@@ -20,6 +20,7 @@ TEXT_RANGES = [MESSAGES, WINDOWS, CALLS, *((at, at + 2 * n * size) for at, n, si
 PICTURES, PICTURE_COUNT =0x02923A, 13  # [tiles: 2][address: 3] each: stages, logo, others
 # versus menu plates: four pictures back to back, each with its own upload record [tiles: 2][VRAM: 2][address: 3]
 PLATE_RECORDS = (0x011931, 0x011938, 0x011943, 0x01194A)
+SPRITES = {0x12D800: 64, 0x166800: 156}  # raw 4bpp tiles (file offset: count) with Maririn's trash bag; fighters aren't packed
 
 
 def w(data, at):
@@ -69,6 +70,8 @@ def unpack(data):
         parts["values"][code] = [[w(data, at + 2 * (i * size + k)) for k in range(size)] for i in range(count)]
     for at, tiles in picture_sizes(data).items():
         parts["pictures"][at] = packtiles.unpack(data, at, tiles)[0]
+    for at, tiles in SPRITES.items():
+        parts["pictures"][at] = data[at:at + 32 * tiles]
     return parts
 
 
@@ -132,6 +135,9 @@ def pack(data, parts):
             out[at + 2 * i * size:at + 2 * (i + 1) * size] = blob
 
     for at, tiles in parts["pictures"].items():
+        if at in SPRITES:
+            out[at:at + 32 * SPRITES[at]] = tiles
+            continue
         end = packtiles.block_end(data, at, len(tiles) // 32)
         blob = packtiles.pack(tiles)
         # shortcut: a picture must fit its old slot; move it to free space and rewrite its records when one outgrows it

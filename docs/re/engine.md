@@ -6,7 +6,7 @@ A fighting game, engine unrelated to game 1 (`../makeruna-makendou-en`): no code
 
 - Cold boot: DATAM logo, attract story (scene 0), title at about frame 1200. PUSH START, then the menu (story / versus / config); it ignores input for about 200 frames after it appears.
 - Main loop entry `$00:A05C`. `$7F:0021` != 0 skips the title and starts story mode at stage `$078C` (1-9, 10 = after the last), `$7F:0020` != 0 skips the scene before it, `$0789` = 0 one player.
-- Story: scene 1, then fights 1-9 (Masoccer, Makkey, Madonna, Garekky, Maririn, Macho, Makenka, Makenro, Makenpo) with quote boxes before and after, scenes 4 / 7 / 9 / A on the way, card scenes 2, 3, 5, 6, 8 in between, then C or E and the staff roll D.
+- Story: scene 1, then fights 1-9 (Masoccer, Makkey, Madonna, Garekky, Maririn, Macho, Makenka, Makenro, Makenpo) with quote boxes before and after, scenes 4 / 7 / 9 / A on the way, card scenes 2, 3, 5, 6, 8 in between, then the staff roll D and, by difficulty, E or C (§ below).
 - From a story start with `STAGE`, the fight itself begins at about frame 1650.
 
 ## Cutscenes
@@ -53,4 +53,4 @@ Sprites: 16x16 small size, tiles at word `4000`.
 
 `tools/debug/warp.lua` lands on any scene of `tools/debug/scenes.tsv` from a cold boot and shows every string: scenes `messages`, `intro`, `ending_text`, `staff` (messages), `windows` (menus), `calls` (fight names and calls). Usage in its header. States and proof shots: `work/states/`.
 
-`tools/tour.py` runs them all, and plays whole modes without input: `story` (fight 1 to THE END, about 43,000 frames), `extra_run` (26,000), a lost fight, four drawn rounds, a versus match, the attract loop. THE END stays up until the console is reset. The difficulty (`$078A`) picks what follows scene A, the last talk (`$00:A5BA`): 0 nothing, 1 scene D (staff roll), 2 scene D and then E, 3 scene D and then C ("By the way..."). The tour plays the story at difficulty 1 and shows C and E by warp; `SCENE='ending'` with `LEVEL=2` or `3` plays up to them (both seen: messages 85-87 after the staff roll).
+`tools/tour.py` runs them all, and plays whole modes without input: `story` (fight 1 to THE END, about 43,000 frames), `extra_run` (26,000), a lost fight, four drawn rounds, a versus match, the attract loop. THE END stays up until Start. The difficulty (`$078A`) picks what follows scene A, the last talk (`$00:A5BA`): 0 nothing, 1 scene D (staff roll), 2 scene D and then E, 3 scene D and then C ("By the way..."). The tour plays the story at difficulty 1 and shows C and E by warp; `SCENE='ending'` with `LEVEL=2` or `3` plays up to them (both seen: messages 85-87 after the staff roll).

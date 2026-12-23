@@ -24,6 +24,7 @@ JUMPS = {0x10, 0x30, 0x50, 0x70, 0x80, 0x90, 0xB0, 0xD0, 0xF0}  # branches with 
 # bytes that only look like a jump into a hook, each one read in a disassembly: {offset: what is there}
 NOT_JUMPS = {0x00248E: "operand of LDA $62", 0x002C8C: "operand of REP #$10", 0x00343E: "operand of JSL $018009",
              0x00354A: "operand of LDA $00C1B0,X", 0x003739: "operand of SEP #$30", 0x0075EA: "operand of LDA $1000,X", 0x007726: "operand of STA $1000,Y",
+             0x00C6FF: "operand of STA $80, then LDA #$09",
              0x00772E: "end of the old settings code, which only the hook's own table reached",
              0x108660: "picture data", 0x1CA894: "picture data", 0x1CD892: "picture data", 0x1CD897: "picture data"}
 # operation codes with a three-byte address
@@ -70,7 +71,8 @@ def test_writes_stay_in_their_places(rom, hooks):
     allowed += [(src + 16 * (t - first), src + 16 * (t - first + 4)) for size, first, src in english.FIGHT_FONT
                 for t in english.CALL_TILES if first <= t < first + size // 16]  # call letters in the kanji's place
     tiles = repack.picture_sizes(R)
-    allowed += [(at, packtiles.block_end(R, at, tiles[at])) for row in gfx.layout().values() for at in set(gfx.blocks(row))]
+    allowed += [(at, at + 32 * repack.SPRITES[at] if at in repack.SPRITES else packtiles.block_end(R, at, tiles[at]))
+                for row in gfx.layout().values() for at in set(gfx.blocks(row))]
     errors, changed = romdiff.check(R, rom, [range(*span) for span in allowed], [])
     assert not errors and changed
 

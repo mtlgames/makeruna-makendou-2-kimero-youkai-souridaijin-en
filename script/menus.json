@@ -585,7 +585,7 @@
   "scene": "window 16",
   "box": "win16",
   "jp": "ゲームなんいど",
-  "en": "DIFFICULTY"
+  "en": "COM LEVEL"
  },
  {
   "id": "W16.01",
@@ -648,7 +648,7 @@
   "scene": "window 17, 28, 29",
   "box": "win17",
   "jp": "もうしないモード",
-  "en": "I QUIT MODE"
+  "en": "OUCH MODE"
  },
  {
   "id": "W1A.00",
@@ -918,7 +918,7 @@
   "scene": "window 1C, difficulty now set",
   "box": "value8006",
   "jp": "もうしない",
-  "en": "I QUIT"
+  "en": "OUCH"
  },
  {
   "id": "V8007.0",

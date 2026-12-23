@@ -89,6 +89,53 @@ LevelPlace:
 +	sta $079D
 	rtl
 
+; ---- fight quotes stay as long as their English takes to read, was 120 frames for all
+QuoteWait:
+	phx
+	php
+	sep #$30
+	ldx $07FD				; the message on screen
+	lda.l QuoteTimes,x
+-	pha
+	jsl $008006				; wait A frames
+	pla
+	jsl $008006
+	plp
+	plx
+	rtl
+QuoteLast:					; the VS letters took 60 frames of the time already
+	phx
+	php
+	sep #$30
+	ldx $07FD
+	lda.l QuoteTimes,x
+	sec
+	sbc #$1E
+	bra -
+QuoteTimes:					; tools/english.py quote_times()
+	incbin "!values":200..0
+org $01C210					; before a story fight: LDA #$78, JSL $008006 at each place
+	jsl QuoteWait
+	nop #2
+org $01C225
+	jsl QuoteWait
+	nop #2
+org $01C23D
+	jsl QuoteWait
+	nop #2
+org $01C252
+	jsl QuoteWait
+	nop #2
+org $01C27E					; before a versus fight
+	jsl QuoteWait
+	nop #2
+org $01C2D7					; the last quote before any fight: LDA #$3C, after the VS letters
+	jsl QuoteLast
+	nop #2
+org $01C6A9					; after a fight
+	jsl QuoteWait
+	nop #2
+
 ; ---- settings shown in the config window: slots of !WORD letters, was 7, 2 and 4
 org $00F42B
 	dw Difficulty, Time, Sound
@@ -143,7 +190,7 @@ Word:
 Times:
 	db 30, 60, 99, $80
 Values:						; tools/english.py value_table()
-	incbin "!values"		; a file, named by assemble() there
+	incbin "!values":0..200	; a file, named by assemble() there: 10 slots of 20 bytes, then QuoteTimes
 assert pc() <= $00F741
 
 ; ---- versus and extra lists: the portrait stands beside the wider list of fighters

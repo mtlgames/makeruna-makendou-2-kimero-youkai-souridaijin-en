@@ -11,7 +11,7 @@
 
 ## Rows: Japanese drawn as graphics
 
-Exact ranges in `graphics.tsv`. All are packed.
+Exact ranges in `graphics.tsv`. All are packed, except the bag (`sack_*`: raw 4bpp).
 
 | Row | Shows | Meaning | Where |
 |---|---|---|---|
@@ -30,12 +30,14 @@ Exact ranges in `graphics.tsv`. All are packed.
 | board | brush writing, likely きけん 絶対立入禁止 (read from the enlarged tiles) | "Danger! Absolutely No Entry" | stage 4, tilted grey board |
 | crate | みか (ん is cut off) | "Mandarins" | scene 1, box beside Mai in the straw mat; found in phase 8 |
 | book | a few kana 5 pixels high, not readable with certainty | a title | staff roll (scene D), book in Makenpo's hand; found in phase 8 |
+| notice | red scribble 5 pixels high, not readable with certainty | - | stage 2, small board under kuimakuri; found in the playtest |
+| sack_up, sack_tilted, sack_down, sack_down2 | a kanji and ゴミ, by its shape | "... trash" | Maririn's trash bag in fight 5: raw 4bpp sprites, four drawings (`repack.SPRITES`, `gfx.SACKS`); found in the playtest |
 
-Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; crate `mai`; book `staff_makenpo`; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
+Warp scenes that show each: logo `title`; card `scene2`; tenasure `tenasure`; oshimai `oshimai`; bus `scene4`; plates `vs_me`, `vs_foe`; crate `mai`; book `staff_makenpo`; notice `sign2_right`; the bag only in fight 5, when Maririn swings it; stage signs `sign2_left`, `sign2_right`, `sign4_left`, `sign7_left`, `sign7_right`.
 
 ## English pictures
 
-All 15 signs are redrawn (16 rows: the crab sign has two). Checked in video memory over 400 frames of each sign's scene: no other sign changes its tiles. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
+All 17 signs are redrawn (21 rows: the crab sign has two, the bag four). Checked in video memory over 400 frames of each sign's scene: no other sign changes its tiles. `tools/draw_gfx.py` draws them into `gfx/<row>.txt` (committed), the build puts them in place of the old tiles (`tools/gfx.py`, called by `english.apply`). No tilemap changes: every picture uses the tiles the Japanese had, and each block still fits its old slot. `gfx/layout.json` says which tile sits where; it was read from video memory (`python tools/gfx.py layout DUMPS`, needs `ppudump.lua` dumps of the scenes in `ROWS`).
 
 | Row | English | Note |
 |---|---|---|
@@ -52,6 +54,8 @@ All 15 signs are redrawn (16 rows: the crab sign has two). Checked in video memo
 | board | KEEP OUT! | reads down the board; きけん is dropped (D13) |
 | crate | ORA | the picture's edge cuts it off as it did みか(ん): ORA(NGES), over the drawn mandarin |
 | book | two gold title lines | no room for a word |
+| notice | EAT | suits the food signs around it |
+| sack_* | TRASH | follows each drawing's tilt; the green name field above it stays |
 
 ## Looked at, nothing to redraw
 
@@ -61,4 +65,4 @@ All 15 signs are redrawn (16 rows: the crab sign has two). Checked in video memo
 
 ## How it was surveyed
 
-Static: all 223 packed runs (33,845 tiles) from `packscan.py` drawn and read, plus raw 2bpp and 4bpp sweeps of all 64 banks; the only lettering outside this list is the fonts. Screens: attract story, title, config and versus menus, all 15 scenes except 3, 5 and 6 (same card, other picture), full maps of stages 1-9, start of fights, both posters and signs traced to ROM. Not seen in motion: level-up, continue and game over screens and the "extra screen" (their text is in the tables, their tiles are in the sweep).
+Static: all 223 packed runs (33,845 tiles) from `packscan.py` drawn and read, plus raw 2bpp and 4bpp sweeps of all 64 banks; the only lettering outside this list is the fonts (the sweep missed the bag; the fighters' sprites were read again after the playtest, nothing else found). Screens: attract story, title, config and versus menus, all 15 scenes except 3, 5 and 6 (same card, other picture), full maps of stages 1-9, start of fights, both posters and signs traced to ROM. Not seen in motion: level-up, continue and game over screens and the "extra screen" (their text is in the tables, their tiles are in the sweep).

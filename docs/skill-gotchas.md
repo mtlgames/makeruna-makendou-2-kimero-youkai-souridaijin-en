@@ -19,3 +19,5 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Checks: assembling the hooks onto an all-00 / all-FF image needs asar's `--no-title-check`, else it refuses the ROM because of its title.
 - pipeline.md §Checks: "no jump into a hook" needs no disassembler: read every byte of the bank as a jump, list the few hits (11 here, all operands, data or dead code) with a reason each, and fail on any new one.
 - graphics.md §Edit and re-import: a run of packed tiles can be several pictures: search the ROM for pointers to every tile start inside it, log the unpacker source addresses at run time, and test the built ROM from those addresses.
+- pipeline.md §Release: run `jp_left.py` on the untouched dump first: with a paged table (16-bit tile codes, one meaning per font set) it reports 0 runs there too, so its 0 on the build means nothing. Search the build for each original row's bytes instead (`tools/leftover.py`), each found in the dump first.
+- pipeline.md §Release: the template's `.gitignore` line `release/` also hides `docs/release/` (the zip's README): write `/release/`.

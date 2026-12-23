@@ -38,8 +38,8 @@ BLANK = (0x00, 0x84)  # these only clear the box
 LAYOUT = {
     0x06: (3, 1, 10, 21), 0x07: (3, 19, 10, 21), 0x08: (4, 2, 8, 19), 0x09: (4, 20, 8, 19),
     0x0A: (10, 1, 13, 13), 0x0B: (10, 16, 13, 13), 0x0C: (10, 2, 8, 12), 0x0D: (10, 20, 8, 12),
-    0x0E: (4, 1, 13, 19), 0x0F: (4, 16, 13, 19), 0x14: (18, 2, 9, 5), 0x15: (18, 20, 9, 5),
-    0x16: (3, 1, 10, 13), 0x17: (6, 1, 13, 9), 0x19: (10, 1, 13, 13), 0x1A: (12, 2, 12, 5), 0x1B: (14, 2, 9, 5),
+    0x0E: (4, 1, 13, 19), 0x0F: (4, 16, 13, 19), 0x14: (18, 2, 8, 5), 0x15: (18, 20, 8, 5),
+    0x16: (3, 1, 10, 13), 0x17: (6, 1, 13, 9), 0x19: (10, 1, 13, 13), 0x1A: (12, 2, 12, 5), 0x1B: (14, 2, 8, 5),
     0x1C: (3, 16, 13, 17),  # redrawn every frame, so nothing may overlap it
     0x1D: (2, 12, 4, 8), 0x1E: (13, 14, 4, 8),  # the holes behind the fighters' portraits (their places: asm/text.asm)
     0x20: (17, 8, 14, 5), 0x21: (4, 2, 8, 19), 0x22: (4, 20, 8, 19),
@@ -47,7 +47,7 @@ LAYOUT = {
 }
 # {first window of a list: (first text column inside the frame, letters the green cursor covers, letters that fit)}
 LISTS = {0x06: (0, 10, 10), 0x08: (0, 8, 8), 0x0A: (0, 11, 13), 0x0B: (0, 11, 13), 0x0C: (1, 6, 6), 0x0E: (0, 13, 13),
-         0x14: (1, 6, 7), 0x16: (0, 10, 10), 0x17: (1, 11, 11), 0x1A: (1, 5, 11), 0x1C: (0, 1, 13), 0x20: (0, 14, 14),
+         0x14: (1, 6, 6), 0x16: (0, 10, 10), 0x17: (1, 11, 11), 0x1A: (1, 5, 11), 0x1C: (0, 1, 13), 0x20: (0, 14, 14),
          0x21: (0, 8, 8), 0x23: (0, 13, 13)}
 VALUE = 10  # letters in a slot of the settings words (WORD in asm/text.asm)
 VALUE_CODES = {0x8006: 0, 0x8007: 4, 0x8008: 8}  # first slot of each menu code
@@ -309,14 +309,22 @@ def apply(parts, texts, script):
     return new | {"calls": calls, "pools": POOLS}
 
 
+def quote_times(texts):
+    """How long each fight quote stays, a byte a message in units of 2 frames: 4 words a second and half a second to look,
+    never less than the original's 120 frames."""
+    words = [len(texts.get(f"M{i:02X}", "").replace("{nl}", " ").split()) for i in range(msgtext.COUNT)]
+    return bytes(max(60, min(255, (30 + 15 * n) // 2)) for n in words)
+
+
 def value_table(texts, parts):
-    """The settings words for asm/text.asm: VALUE codes each (FFFF after the last), difficulty, time, sound."""
+    """The tables of asm/text.asm: the settings words, VALUE codes each (FFFF after the last), difficulty, time, sound; then
+    quote_times()."""
     out, font = b"", panel_codes()
     for code in VALUE_CODES:
         for n, old in enumerate(parts["values"][code]):
             codes = menu_codes(texts[f"V{code:04X}.{n}"], font) if f"V{code:04X}.{n}" in texts else old
             out += repack.words(codes + [0xFFFF] * (VALUE - len(codes)))
-    return out
+    return out + quote_times(texts)
 
 
 def assemble(path, values, *options):

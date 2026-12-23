@@ -13,7 +13,7 @@ win0B	none	13	docs/boxes/windows.png	buttons, player 2
 win0C	none	6	docs/boxes/menus.png	handicap; measured with 7, the box is a letter narrower since, to centre STRONG
 win0E	none	13	docs/boxes/menus.png	stages
 win23	none	13	docs/boxes/menus.png	stages with the ninth
-win14	none	7	docs/boxes/menus.png	sound mode, versus and config
+win14	none	6	docs/boxes/menus.png	sound mode, versus and config
 win16	none	10	docs/boxes/menus.png	config list
 win17	none	11	docs/boxes/menus.png	difficulty, versus and config
 win1A	none	11	docs/boxes/menus.png	sound test; the number takes 5

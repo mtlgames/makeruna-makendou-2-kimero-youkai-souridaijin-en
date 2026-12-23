@@ -31,6 +31,16 @@ ROWS = {
     "board": ("sign4_left", 2, 0x160000, 0, 152, 336, 64, 96),
     "crate": ("mai", 2, 0x19CBB4, 0, 184, 56, 24, 24),
     "book": ("staff_makenpo", 1, 0x1E0000, 0x200, 128, 120, 24, 16),
+    "notice": ("sign2_right", 2, 0x150000, 0, 400, 384, 24, 8),
+}
+# Maririn's trash bag, four drawings of 16x16 sprites: (block of repack.SPRITES, the first tile of each sprite). A sprite's
+# lower half lies one row of its strip behind: 16 tiles, but 10 from tile 64, 12 from tile 84 and 8 from tile 140.
+# Dump "sack" = any moment of fight 5 with the sack in sight.
+SACKS = {
+    "sack_up": (0x166800, [[108, 110, 112, 114], [116, 118, 120, 122], [140, 142, 144, 146]]),
+    "sack_tilted": (0x12D800, [[0, 2, 4], [6, 8, 10], [12, 14, -99]]),  # -99 = no sprite there
+    "sack_down": (0x166800, [[0, 2, 4, 6], [8, 10, 12, 14], [64, 66, 68, 70]]),
+    "sack_down2": (0x166800, [[36, 38, 40, 42], [44, 46, 84, 86], [88, 90, 92, 94]]),
 }
 # the versus menu's plates are three 16x16 sprites; their upper and lower tiles are two pictures: (scene, first tile in both)
 PLATES = {"plate_1p": ("vs_me", 2), "plate_2p": ("vs_foe", 8)}
@@ -59,6 +69,10 @@ def make_layout(dumps):
     for row, (scene, first) in PLATES.items():
         out[row] = {"block": PLATE_BLOCKS, "colours": colours(Path(dumps) / f"d_{scene}", 128),  # sprites use the upper half
                     "cells": [[[first + x, PLATE_PALETTE, 0] for x in range(6)] for _ in PLATE_BLOCKS]}
+    for row, (block, sprites) in SACKS.items():
+        out[row] = {"block": block, "colours": colours(Path(dumps) / "d_sack", 128),
+                    "cells": [[[t + x + half * (10 if 64 <= t < 84 else 12 if 84 <= t < 108 else 8 if t >= 140 else 16), 0, 0]
+                               for t in tiles for x in (0, 1)] for tiles in sprites for half in (0, 1)]}
     return out
 
 

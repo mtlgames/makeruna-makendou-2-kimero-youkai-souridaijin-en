@@ -16,7 +16,7 @@ LAYOUT, PICTURES = layout(), repack.unpack(rom())["pictures"]
 THIN = {  # 3 or 4 pixels wide, 5 rows; `tall` repeats rows for the higher sizes
     "A": ".##. #..# #### #..# #..#", "E": "### #.. ##. #.. ###", "G": ".### #... #.## #..# .###", "H": "#..# #..# #### #..# #..#",
     "I": "# # # # #", "K": "#..# #.#. ##.. #.#. #..#", "M": "#...# ##.## #.#.# #...# #...#", "N": "#..# ##.# #.## #..# #..#",
-    "O": ".##. #..# #..# #..# .##.", "R": "###. #..# ###. #.#. #..#", "S": ".### #... .##. ...# ###.",
+    "O": ".##. #..# #..# #..# .##.", "R": "###. #..# ###. #.#. #..#", "S": ".### #... .##. ...# ###.", "T": "### .#. .#. .#. .#.",
     "W": "#...# #...# #.#.# ##.## #...#", "Y": "#.# #.# .#. .#. .#.",
 }
 BOLD = {  # 5 wide, 7 rows, strokes 2 wide
@@ -306,6 +306,25 @@ def book():
     return pic
 
 
+def notice():
+    """The small board under GORGE: its 5 pixel high scribble can't be read, EAT suits the place."""
+    pic = original("notice")
+    red, board = pic[1][2], pic[0][8]
+    put(pic, {(x, y) for y, line in enumerate(pic) for x, c in enumerate(line) if c == red}, board)
+    put(pic, points(pixel_text("EAT", height=5), 3, 1), red)
+    return pic
+
+
+def sack(row, is_text, place):
+    """TRASH on the bag Maririn hits with, below its name field. is_text(x, y): the green here is lettering, not the field's
+    lines; place(u, v): where pixel u, v of the word goes."""
+    pic, green = original(row), 14
+    put(pic, {(x, y) for y, line in enumerate(pic) for x, c in enumerate(line) if c == green and is_text(x, y)},
+        Counter(c for line in pic for c in line if c).most_common(1)[0][0])
+    put(pic, {place(u, v) for u, v in points(pixel_text("TRASH", height=7))}, green)
+    return pic
+
+
 def plate(row, text, dx=0):
     """dx: FOE sits a pixel to the right, which packs smaller; the upper halves of both plates share a tight slot."""
     pic = original(row)
@@ -321,6 +340,11 @@ def plate(row, text, dx=0):
 DRAW = {"logo": logo, "card": card, "tenasure": tenasure, "oshimai": oshimai, "bus": bus, "oyoshi": oyoshi,
         "kani": lambda: kani("kani"), "kani2": lambda: kani("kani2"), "kuimakuri": kuimakuri, "ranger": lambda: poster("ranger", [("RANGER", 1), ("SHOW", 36)], 0, 61),
         "makeranger": lambda: poster("makeranger", [("MAKE", 11),("RANGER", 33)], 3, 64), "board": board, "crate": crate, "book": book,
+        "notice": notice,
+        "sack_up": lambda: sack("sack_up", lambda x, y: y > 22, lambda u, v: (17 + u, 24 + v)),
+        "sack_tilted": lambda: sack("sack_tilted", lambda x, y: y > 25.9 - .27 * (x - 10), lambda u, v: (13 + u + v // 4, 28 + v - round(.28 * u))),
+        "sack_down": lambda: sack("sack_down", lambda x, y: x < 35 + .3 * (y - 9), lambda u, v: (33 + round(.3 * u) - v, 11 + u - v // 4)),
+        "sack_down2": lambda: sack("sack_down2", lambda x, y: x < min(42, 33.5 + .5 * (y - 8.6)), lambda u, v: (33 + round(.3 * u) - v, 12 + u - v // 4)),
         "plate_1p": lambda: plate("plate_1p", "ME"), "plate_2p": lambda: plate("plate_2p", "FOE", 1)}
 
 if __name__ == "__main__":

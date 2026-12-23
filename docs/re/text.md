@@ -52,6 +52,7 @@ Four text systems, in banks `$00`, `$02` and `$05`, all 16-bit BG3 tile codes, n
 - Text bytes run `$02:CC5D`-`$02:F040` (9,188 bytes); the last message ends in `$02:F041`.
 - Verified by: decoded text matches the screen (scenes 0, 1, 4, 7, 9, A, C, D, fight quotes), every glyph resolves in the font set its scene loads (`scenescript.py`), 0 unresolved of 159.
 - 96-9E belong to the hidden extra mode (`engine.md`): 96 up before each fight, 9E ("Start to play again, Select to quit") after a loss. Drawn in window 2C. Verified on screen.
+- Fight quotes leave by themselves: six places in `$01:C210`-`$01:C6A9` waited 120 frames (`LDA #$78`, `JSL $00:8006`). The English build calls `QuoteWait` there, which reads the time of message `$07FD` from `QuoteTimes` (`english.quote_times`: 4 words a second, 120 to 510 frames). The last quote before a fight has its own wait, 60 frames after the VS letters (`$01:C2D7`): `QuoteLast`. The continue screen's M0D-M0F keep the original waits, they are short.
 
 ## Fonts - verified
 
