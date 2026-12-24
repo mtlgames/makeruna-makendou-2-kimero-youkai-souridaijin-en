@@ -10,6 +10,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/makendou2_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/makendou2_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 8000` (stops by itself at the scene, see `final.png`; scenes: `tools/debug/scenes.tsv`; options and string viewers: header of `warp.lua`; never ask the user to play to a scene)
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/makendou2_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` (every scene from a cold boot, proof shots in `work/states/`; run it in the background)
+- Human QA: `python -X utf8 tools/skill.py humanqa.py serve --orca --rom build/makendou2_en.sfc --strings work/qa/strings.tsv --play-arg=--strings=work/qa/strings.tsv --play-arg=--hook=tools/debug/textlog.lua` (background; `humanqa.py watch` prints the reports; `strings.tsv` comes from `tools/tour.py`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
