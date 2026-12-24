@@ -23,3 +23,5 @@ One line each: the reference file it belongs in, then the fact.
 - scripts/bps.py: `make` stepped over whole runs of equal bytes (`k = r`), so a moved block whose lookup windows all start inside a short run was carried in the patch and its own audit refused it ("patch carries original ROM data"). Step one byte (`tools/bps.py`, test in `tests/test_identity.py`).
 - pipeline.md §Release: `release.py` refuses to run when the version's zip exists, so the `status.json` check needs `--force` to be repeatable.
 - pipeline.md §Release: the template's `.gitignore` line `release/` also hides `docs/release/` (the zip's README): write `/release/`.
+- human-qa.md §Start a session: `--strings` alone takes SNES CPU addresses; a `strings.tsv` of file offsets needs a `--hook` on the PRG ROM memory type (`tools/debug/textlog.lua`).
+- pipeline.md §Publish: `gh release create` right after `gh repo edit --visibility public` got a 404 on the asset upload and left a draft without files. Finish it with `gh release upload` and `gh release edit --draft=false`.
