@@ -12,7 +12,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/makendou2_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` (every scene from a cold boot, proof shots in `work/states/`; run it in the background)
 - Human QA: `python -X utf8 tools/skill.py humanqa.py serve --orca --rom build/makendou2_en.sfc --strings work/qa/strings.tsv --play-arg=--strings=work/qa/strings.tsv --play-arg=--hook=tools/debug/textlog.lua` (background; `humanqa.py watch` prints the reports; `strings.tsv` comes from `tools/tour.py`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Makeruna! Makendou 2 - Kimero! Youkai Souridaijin (Japan).sfc` (2 MiB LoROM/FastROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). All three via `python -X utf8 tools/skill.py fetch_emu.py <mesen|asar|flips> --version <tag>`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
